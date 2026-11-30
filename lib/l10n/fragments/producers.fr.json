@@ -1,0 +1,59 @@
+{
+  "producersTitle": "Producteurs",
+  "producersSubtitle": "Maisons de production, vérification et équipes",
+  "producersAdd": "Nouveau producteur",
+  "producersSearchHint": "Rechercher par nom…",
+  "producersColumnProducer": "Producteur",
+  "producersColumnVerified": "Vérification",
+  "producersVerified": "Vérifié",
+  "producersNotVerified": "Non vérifié",
+  "producersVerify": "Vérifier",
+  "producersUnverify": "Retirer la vérification",
+  "producersVerifiedSuccess": "Producteur vérifié",
+  "producersUnverifiedSuccess": "Vérification retirée",
+  "producersEmpty": "Aucun producteur trouvé",
+  "producersCreateTitle": "Nouveau producteur",
+  "producersEditTitle": "Modifier {name}",
+  "@producersEditTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "producersOriginCountry": "Pays d'origine",
+  "producersContact": "Contact",
+  "producersCreated": "Producteur créé",
+  "producersUpdated": "Producteur modifié",
+  "producersSlug": "Slug",
+  "producersContents": "Contenus",
+  "producersTeam": "Équipe ({count})",
+  "@producersTeam": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "producersNoMembers": "Aucun membre dans l'équipe",
+  "producersAddMember": "Ajouter un membre",
+  "producersMemberLastName": "Nom",
+  "producersMemberFirstName": "Prénoms",
+  "producersMemberAdded": "Membre ajouté",
+  "producersMemberRemoved": "Membre retiré",
+  "producersRemoveMember": "Retirer le membre",
+  "producersRemoveMemberTitle": "Retirer ce membre ?",
+  "producersRemoveMemberMessage": "{name} sera retiré de l'équipe du producteur.",
+  "@producersRemoveMemberMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "producersOwnerHint": "Le propriétaire est désigné via un accès dédié et remplace le propriétaire actuel.",
+  "producersRoleOwner": "Propriétaire",
+  "producersRoleManager": "Manager",
+  "producersRoleAccountant": "Comptable",
+  "producersRoleViewer": "Lecteur"
+}

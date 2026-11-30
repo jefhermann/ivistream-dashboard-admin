@@ -8,10 +8,11 @@ part of 'team_api.dart';
 // RetrofitGenerator
 // **************************************************************************
 
-// ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers,unused_element,unnecessary_string_interpolations,unused_element_parameter,avoid_unused_constructor_parameters,unreachable_from_main
+// ignore_for_file: type=lint
+// ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers,unused_element,unnecessary_string_interpolations,unused_element_parameter,avoid_unused_constructor_parameters,unreachable_from_main,avoid_redundant_argument_values
 
-class _AdminTeamApi implements AdminTeamApi {
-  _AdminTeamApi(this._dio, {this.baseUrl, this.errorLogger});
+class _TeamApi implements TeamApi {
+  _TeamApi(this._dio, {this.baseUrl, this.errorLogger});
 
   final Dio _dio;
 
@@ -22,8 +23,8 @@ class _AdminTeamApi implements AdminTeamApi {
   @override
   Future<DataResponse<AdminMemberModel>> getMembers(
     String? query,
-    int? page,
-    int? limit,
+    int page,
+    int limit,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -89,15 +90,13 @@ class _AdminTeamApi implements AdminTeamApi {
   }
 
   @override
-  Future<DataResponse<AdminMemberModel>> inviteMember(
-    Map<String, dynamic> body,
-  ) async {
+  Future<DataResponse<Object?>> inviteMember(Map<String, dynamic> body) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(body);
-    final _options = _setStreamType<DataResponse<AdminMemberModel>>(
+    final _options = _setStreamType<DataResponse<Object?>>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -108,11 +107,11 @@ class _AdminTeamApi implements AdminTeamApi {
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late DataResponse<AdminMemberModel> _value;
+    late DataResponse<Object?> _value;
     try {
-      _value = DataResponse<AdminMemberModel>.fromJson(
+      _value = DataResponse<Object?>.fromJson(
         _result.data!,
-        (json) => AdminMemberModel.fromJson(json as Map<String, dynamic>),
+        (json) => json as Object?,
       );
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
@@ -122,7 +121,7 @@ class _AdminTeamApi implements AdminTeamApi {
   }
 
   @override
-  Future<DataResponse<AdminMemberModel>> updateMember(
+  Future<DataResponse<Object?>> updateMember(
     String id,
     Map<String, dynamic> body,
   ) async {
@@ -131,7 +130,7 @@ class _AdminTeamApi implements AdminTeamApi {
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(body);
-    final _options = _setStreamType<DataResponse<AdminMemberModel>>(
+    final _options = _setStreamType<DataResponse<Object?>>(
       Options(method: 'PATCH', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -142,11 +141,11 @@ class _AdminTeamApi implements AdminTeamApi {
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late DataResponse<AdminMemberModel> _value;
+    late DataResponse<Object?> _value;
     try {
-      _value = DataResponse<AdminMemberModel>.fromJson(
+      _value = DataResponse<Object?>.fromJson(
         _result.data!,
-        (json) => AdminMemberModel.fromJson(json as Map<String, dynamic>),
+        (json) => json as Object?,
       );
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
@@ -156,12 +155,12 @@ class _AdminTeamApi implements AdminTeamApi {
   }
 
   @override
-  Future<DataResponse<AdminMemberModel>> removeMember(String id) async {
+  Future<DataResponse<Object?>> removeMember(String id) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<DataResponse<AdminMemberModel>>(
+    final _options = _setStreamType<DataResponse<Object?>>(
       Options(method: 'DELETE', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -172,11 +171,11 @@ class _AdminTeamApi implements AdminTeamApi {
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late DataResponse<AdminMemberModel> _value;
+    late DataResponse<Object?> _value;
     try {
-      _value = DataResponse<AdminMemberModel>.fromJson(
+      _value = DataResponse<Object?>.fromJson(
         _result.data!,
-        (json) => AdminMemberModel.fromJson(json as Map<String, dynamic>),
+        (json) => json as Object?,
       );
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
@@ -186,12 +185,12 @@ class _AdminTeamApi implements AdminTeamApi {
   }
 
   @override
-  Future<DataResponse<AdminInvitationModel>> cancelInvitation(String id) async {
+  Future<DataResponse<Object?>> cancelInvitation(String id) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<DataResponse<AdminInvitationModel>>(
+    final _options = _setStreamType<DataResponse<Object?>>(
       Options(method: 'DELETE', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -202,11 +201,11 @@ class _AdminTeamApi implements AdminTeamApi {
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late DataResponse<AdminInvitationModel> _value;
+    late DataResponse<Object?> _value;
     try {
-      _value = DataResponse<AdminInvitationModel>.fromJson(
+      _value = DataResponse<Object?>.fromJson(
         _result.data!,
-        (json) => AdminInvitationModel.fromJson(json as Map<String, dynamic>),
+        (json) => json as Object?,
       );
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);

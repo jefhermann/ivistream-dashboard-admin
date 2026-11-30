@@ -1,0 +1,749 @@
+{
+  "@@locale": "fr",
+  "genresTitle": "Genres",
+  "genresSubtitle": "{count, plural, =0{Aucun genre} =1{1 genre au total} other{{count} genres au total}}",
+  "@genresSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "genresNew": "Nouveau genre",
+  "genresSearch": "Rechercher un genre…",
+  "genresEmpty": "Aucun genre trouvé",
+  "genresCreateTitle": "Créer un genre",
+  "genresEditTitle": "Modifier « {name} »",
+  "@genresEditTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "genresSlug": "Slug",
+  "genresCreated": "Genre créé",
+  "genresUpdated": "Genre mis à jour",
+  "genresActivate": "Activer",
+  "genresDeactivate": "Désactiver",
+  "personsTitle": "Personnes",
+  "personsSubtitle": "{count, plural, =0{Aucune personne} =1{1 personne au total} other{{count} personnes au total}}",
+  "@personsSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "personsNew": "Nouvelle personne",
+  "personsSearch": "Rechercher une personne…",
+  "personsEmpty": "Aucune personne trouvée",
+  "personsCreateTitle": "Nouvelle personne",
+  "personsEditTitle": "Modifier « {name} »",
+  "@personsEditTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "personsBio": "Biographie",
+  "personsPhotoUrl": "URL de la photo",
+  "personsCreated": "Personne créée",
+  "personsUpdated": "Personne mise à jour",
+  "personsRoleDirector": "Réalisateur",
+  "personsRoleActor": "Acteur",
+  "personsInvalidUrl": "URL invalide",
+  "countriesTitle": "Pays",
+  "countriesSubtitle": "{count, plural, =0{Aucun pays} =1{1 pays au total} other{{count} pays au total}}",
+  "@countriesSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "countriesNew": "Nouveau pays",
+  "countriesSearch": "Rechercher un pays…",
+  "countriesEmpty": "Aucun pays trouvé",
+  "countriesCreateTitle": "Créer un pays",
+  "countriesEditTitle": "Modifier « {name} »",
+  "@countriesEditTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "countriesCode": "Code ISO",
+  "countriesCodeHint": "Ex. CI, FR",
+  "countriesCodeInvalid": "2 lettres attendues (ISO 3166-1)",
+  "countriesZone": "Zone",
+  "countriesZoneAfrica": "Afrique",
+  "countriesZoneInternational": "International",
+  "countriesCreated": "Pays créé",
+  "countriesUpdated": "Pays mis à jour",
+  "appName": "IviStream Admin",
+  "appTagline": "Espace administration",
+  "commonSave": "Enregistrer",
+  "commonCancel": "Annuler",
+  "commonConfirm": "Confirmer",
+  "commonDelete": "Supprimer",
+  "commonEdit": "Modifier",
+  "commonAdd": "Ajouter",
+  "commonCreate": "Créer",
+  "commonUpdate": "Mettre à jour",
+  "commonClose": "Fermer",
+  "commonRetry": "Réessayer",
+  "commonSearch": "Rechercher…",
+  "commonActions": "Actions",
+  "commonStatus": "Statut",
+  "commonActive": "Actif",
+  "commonInactive": "Inactif",
+  "commonAll": "Tous",
+  "commonYes": "Oui",
+  "commonNo": "Non",
+  "commonName": "Nom",
+  "commonEmail": "Email",
+  "commonPhone": "Téléphone",
+  "commonDescription": "Description",
+  "commonCountry": "Pays",
+  "commonRole": "Rôle",
+  "commonCreatedAt": "Créé le",
+  "commonDetails": "Détails",
+  "commonRefresh": "Actualiser",
+  "commonFilters": "Filtres",
+  "commonClearFilters": "Réinitialiser",
+  "commonNoData": "Aucune donnée",
+  "commonNoResults": "Aucun résultat ne correspond à votre recherche",
+  "commonLoading": "Chargement…",
+  "commonUnknown": "Inconnu",
+  "commonNotAvailable": "N/A",
+  "commonSaved": "Modifications enregistrées",
+  "commonCreated": "Élément créé avec succès",
+  "commonDeleted": "Élément supprimé",
+  "commonOperationFailed": "L'opération a échoué",
+  "commonRequiredField": "Champ obligatoire",
+  "commonInvalidEmail": "Adresse email invalide",
+  "commonInvalidNumber": "Nombre invalide",
+  "commonPageOf": "Page {page} sur {total}",
+  "@commonPageOf": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "commonTotalItems": "{count, plural, =0{Aucun élément} =1{1 élément} other{{count} éléments}}",
+  "@commonTotalItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonPickImage": "Cliquez pour ajouter une image",
+  "commonRemove": "Retirer",
+  "commonImageLoadFailed": "Impossible de charger cette image",
+  "commonSelectAtLeastOne": "Veuillez sélectionner au moins un élément",
+  "commonSearchIn": "Rechercher dans {label}…",
+  "@commonSearchIn": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "navDashboard": "Tableau de bord",
+  "navUsers": "Utilisateurs",
+  "navContents": "Contenus",
+  "navGenres": "Genres",
+  "navProducers": "Producteurs",
+  "navPersons": "Personnes",
+  "navCountries": "Pays",
+  "navRevenues": "Revenus",
+  "navTeam": "Équipe admin",
+  "navSectionCatalog": "Catalogue",
+  "navSectionCommunity": "Communauté",
+  "navSectionFinance": "Finance",
+  "navSectionAdmin": "Administration",
+  "navCollapse": "Réduire le menu",
+  "navExpand": "Déplier le menu",
+  "authTitle": "Bienvenue",
+  "authSubtitle": "Connectez-vous à l'espace d'administration IviStream",
+  "authEmail": "Adresse email",
+  "authPassword": "Mot de passe",
+  "authSignIn": "Se connecter",
+  "authSignOut": "Déconnexion",
+  "authSignOutConfirmTitle": "Se déconnecter ?",
+  "authSignOutConfirmMessage": "Vous devrez saisir à nouveau vos identifiants pour accéder au tableau de bord.",
+  "authSignedOut": "Vous êtes déconnecté",
+  "authSessionExpired": "Votre session a expiré, veuillez vous reconnecter",
+  "authShowPassword": "Afficher le mot de passe",
+  "authHidePassword": "Masquer le mot de passe",
+  "authHeroTitle": "Pilotez votre plateforme de streaming",
+  "authHeroSubtitle": "Contenus, producteurs, abonnés et revenus : tout au même endroit.",
+  "roleSuperAdmin": "Super admin",
+  "roleContentManager": "Gestionnaire de contenu",
+  "roleFinanceManager": "Gestionnaire financier",
+  "roleSupportAgent": "Agent support",
+  "roleAnalyst": "Analyste",
+  "errorNetwork": "Connexion impossible. Vérifiez votre réseau et réessayez.",
+  "errorUnauthorized": "Session expirée, veuillez vous reconnecter.",
+  "errorServer": "Le serveur a rencontré une erreur. Réessayez plus tard.",
+  "errorUnknown": "Une erreur inattendue est survenue.",
+  "errorTitle": "Oups, quelque chose s'est mal passé",
+  "themeLight": "Thème clair",
+  "themeDark": "Thème sombre",
+  "themeSystem": "Thème système",
+  "languageLabel": "Langue",
+  "uploadChooseVideo": "Choisir un fichier vidéo",
+  "uploadPreparing": "Préparation de l'envoi…",
+  "uploadProcessing": "Fichier envoyé — traitement en cours (quelques minutes selon la taille)…",
+  "uploadReady": "Vidéo prête",
+  "uploadReplace": "Remplacer",
+  "uploadFailed": "Échec de l'envoi",
+  "uploadTooLong": "Traitement trop long — vérifiez le statut plus tard.",
+  "uploadProcessingFailed": "Le traitement de la vidéo a échoué.",
+  "contentTypeMovie": "Film",
+  "contentTypeSeries": "Série",
+  "contentTypeDocumentary": "Documentaire",
+  "contentTypeShort": "Court-métrage",
+  "contentStatusDraft": "Brouillon",
+  "contentStatusProcessing": "En traitement",
+  "contentStatusPublished": "Publié",
+  "contentStatusArchived": "Archivé",
+  "trialStatusAvailable": "Disponible",
+  "trialStatusActive": "Essai en cours",
+  "trialStatusExpired": "Expiré",
+  "trialStatusConverted": "Converti",
+  "contentsAccess": "Accès",
+  "contentsActors": "Acteurs",
+  "contentsAddEpisode": "Ajouter un épisode",
+  "contentsAddPreview": "Ajouter un aperçu",
+  "contentsAddSeason": "Ajouter une saison",
+  "contentsAddSubtitle": "Renseignez les informations du film ou de la série",
+  "contentsAddTitle": "Nouveau contenu",
+  "contentsAddTrailer": "Ajouter une bande-annonce",
+  "contentsAddVideo": "Ajouter la vidéo",
+  "contentsArchive": "Archiver",
+  "contentsArchiveMessage": "Le contenu ne sera plus visible par les utilisateurs.",
+  "contentsArchiveTitle": "Archiver « {title} » ?",
+  "@contentsArchiveTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "contentsArchived": "Contenu archivé",
+  "contentsAvailability": "Zone de disponibilité",
+  "contentsAvailabilityExclusive": "Exclusif à certains pays",
+  "contentsAvailabilityGlobal": "Disponible partout",
+  "contentsBack": "Retour",
+  "contentsBanner": "Bannière",
+  "contentsColumnContent": "Contenu",
+  "contentsCreated": "Contenu créé avec succès",
+  "contentsDirectors": "Réalisation",
+  "contentsEditTitle": "Modifier le contenu",
+  "contentsEmpty": "Aucun contenu pour le moment",
+  "contentsEpisodeCount": "{count, plural, =0{Aucun épisode} =1{1 épisode} other{{count} épisodes}}",
+  "@contentsEpisodeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentsEpisodeFillFirst": "Renseignez le numéro et le titre de l'épisode pour pouvoir envoyer la vidéo.",
+  "contentsEpisodeNumber": "Numéro d'épisode",
+  "contentsEpisodeTitle": "Titre de l'épisode",
+  "contentsMainVideo": "Vidéo principale",
+  "contentsMaturity": "Public cible",
+  "contentsNew": "Nouveau contenu",
+  "contentsNewPerson": "Nouvelle personne",
+  "contentsNewPersonHint": "Ajoutez-la ensuite au casting",
+  "contentsNoRentalPrice": "Aucun prix de location défini",
+  "contentsNoRevenue": "Aucun revenu enregistré pour le moment",
+  "contentsNoSeason": "Aucune saison pour le moment",
+  "contentsNoVideo": "Aucune vidéo pour le moment",
+  "contentsOriginCountry": "Pays d'origine",
+  "contentsPayoutLine": "{minutes} min · {rentals} locations",
+  "@contentsPayoutLine": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "rentals": {
+        "type": "String"
+      }
+    }
+  },
+  "contentsPersonBio": "Biographie",
+  "contentsPersonCreated": "Personne créée",
+  "contentsPoster": "Affiche",
+  "contentsPreviews": "Aperçus",
+  "contentsProducer": "Producteur",
+  "contentsPublish": "Publier",
+  "contentsPublishMessage": "Le contenu sera visible par les utilisateurs.",
+  "contentsPublishTitle": "Publier « {title} » ?",
+  "@contentsPublishTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "contentsPublished": "Contenu publié",
+  "contentsPublishedAt": "Publié le",
+  "contentsReleaseYear": "Année de sortie",
+  "contentsRentalPrice": "Prix de location",
+  "contentsRentalPriceValue": "Prix de location : {price}",
+  "@contentsRentalPriceValue": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "contentsRentals": "Locations",
+  "contentsSearchHint": "Rechercher par titre…",
+  "contentsSeasonCreated": "Saison créée",
+  "contentsSeasonLabel": "Saison {number}",
+  "@contentsSeasonLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "contentsSeasonNumber": "Numéro de saison",
+  "contentsSectionCast": "Casting",
+  "contentsSectionDistribution": "Diffusion",
+  "contentsSectionGeneral": "Informations générales",
+  "contentsSectionInfo": "Informations",
+  "contentsSectionPromo": "Bandes-annonces & aperçus",
+  "contentsSectionRevenue": "Revenus & location",
+  "contentsSectionSeasons": "Saisons & épisodes",
+  "contentsSectionVisuals": "Visuels",
+  "contentsStatAverage": "moy. {value}",
+  "@contentsStatAverage": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "contentsStatCompletion": "Taux de complétion",
+  "contentsStatViewers": "Spectateurs uniques",
+  "contentsStatViews": "Vues totales",
+  "contentsStatWatchTime": "Temps de visionnage",
+  "contentsSynopsis": "Synopsis",
+  "contentsTitle": "Titre",
+  "contentsTitleOptional": "Titre (optionnel)",
+  "contentsTotalEarned": "Total reversé",
+  "contentsTrailers": "Bandes-annonces",
+  "contentsType": "Type",
+  "contentsUnknownPeriod": "Période inconnue",
+  "contentsVideoFile": "Fichier vidéo",
+  "contentsVideoTitleOptional": "Titre (optionnel)",
+  "contentsVideoUploaded": "Vidéo envoyée et prête",
+  "contentsAccessFree": "Gratuit",
+  "contentsAccessPremium": "Premium",
+  "contentsAccessRental": "Location",
+  "contentsMaturityAll": "Tout public",
+  "contentsVideoRoleMain": "Principale",
+  "contentsVideoRoleTrailer": "Bande-annonce",
+  "contentsVideoRolePreview": "Aperçu",
+  "contentsVideoRoleRecap": "Résumé",
+  "contentsVideoReady": "Prête",
+  "contentsVideoFailed": "Échec",
+  "contentsVideoNone": "Aucune vidéo",
+  "contentsVideoProcessing": "En traitement",
+  "contentsSourceSubscription": "Abonnements",
+  "contentsSourceRental": "Locations",
+  "contentsSourceAdvertising": "Publicité",
+  "dashboardTitle": "Vue d'ensemble",
+  "dashboardSubtitle": "Les chiffres clés de la plateforme en temps réel",
+  "dashboardUsers": "Utilisateurs",
+  "dashboardActiveUsers": "{count} actifs",
+  "@dashboardActiveUsers": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardProducers": "Producteurs",
+  "dashboardContents": "Contenus",
+  "dashboardPublished": "{count} publiés",
+  "@dashboardPublished": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardViews": "Vues totales",
+  "dashboardWatchTime": "Temps de visionnage",
+  "dashboardSubscriptions": "Abonnements actifs",
+  "dashboardRentals": "Locations",
+  "dashboardRecentUsers": "Derniers inscrits",
+  "dashboardRecentContents": "Derniers contenus",
+  "dashboardNoUsers": "Aucun inscrit pour le moment",
+  "dashboardNoContents": "Aucun contenu pour le moment",
+  "dashboardSeeAll": "Tout voir",
+  "dashboardPublicationRate": "Taux de publication",
+  "dashboardActivationRate": "Taux d'activation",
+  "producersTitle": "Producteurs",
+  "producersSubtitle": "Maisons de production, vérification et équipes",
+  "producersAdd": "Nouveau producteur",
+  "producersSearchHint": "Rechercher par nom…",
+  "producersColumnProducer": "Producteur",
+  "producersColumnVerified": "Vérification",
+  "producersVerified": "Vérifié",
+  "producersNotVerified": "Non vérifié",
+  "producersVerify": "Vérifier",
+  "producersUnverify": "Retirer la vérification",
+  "producersVerifiedSuccess": "Producteur vérifié",
+  "producersUnverifiedSuccess": "Vérification retirée",
+  "producersEmpty": "Aucun producteur trouvé",
+  "producersCreateTitle": "Nouveau producteur",
+  "producersEditTitle": "Modifier {name}",
+  "@producersEditTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "producersOriginCountry": "Pays d'origine",
+  "producersContact": "Contact",
+  "producersCreated": "Producteur créé",
+  "producersUpdated": "Producteur modifié",
+  "producersSlug": "Slug",
+  "producersContents": "Contenus",
+  "producersTeam": "Équipe ({count})",
+  "@producersTeam": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "producersNoMembers": "Aucun membre dans l'équipe",
+  "producersAddMember": "Ajouter un membre",
+  "producersMemberLastName": "Nom",
+  "producersMemberFirstName": "Prénoms",
+  "producersMemberAdded": "Membre ajouté",
+  "producersMemberRemoved": "Membre retiré",
+  "producersRemoveMember": "Retirer le membre",
+  "producersRemoveMemberTitle": "Retirer ce membre ?",
+  "producersRemoveMemberMessage": "{name} sera retiré de l'équipe du producteur.",
+  "@producersRemoveMemberMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "producersOwnerHint": "Le propriétaire est désigné via un accès dédié et remplace le propriétaire actuel.",
+  "producersRoleOwner": "Propriétaire",
+  "producersRoleManager": "Manager",
+  "producersRoleAccountant": "Comptable",
+  "producersRoleViewer": "Lecteur",
+  "revenuesTitle": "Revenus",
+  "revenuesSubtitle": "Chiffre d'affaires, répartition et reversements aux producteurs",
+  "revenuesTabOverview": "Vue d'ensemble",
+  "revenuesTabProducers": "Producteurs",
+  "revenuesTabPayouts": "Reversements",
+  "revenuesTotalGross": "Chiffre d'affaires",
+  "revenuesProducerShare": "Part producteurs",
+  "revenuesPlatformShare": "Part plateforme",
+  "revenuesPendingPayouts": "Reversements en attente",
+  "revenuesPendingCount": "{count, plural, =0{Aucun reversement} =1{1 reversement} other{{count} reversements}}",
+  "@revenuesPendingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "revenuesMonthlyTitle": "Évolution mensuelle",
+  "revenuesMonthlySubtitle": "Revenus bruts par source",
+  "revenuesBySourceTitle": "Répartition par source",
+  "revenuesNoData": "Aucune donnée de revenus pour le moment",
+  "revenuesSourceSubscription": "Abonnements",
+  "revenuesSourceRental": "Locations",
+  "revenuesSourceAdvertising": "Publicité",
+  "revenuesProducersTitle": "Revenus par producteur",
+  "revenuesNoProducers": "Aucun revenu producteur",
+  "revenuesColProducer": "Producteur",
+  "revenuesColGross": "CA brut",
+  "revenuesColProducerShare": "Part producteur",
+  "revenuesColPlatformShare": "Part plateforme",
+  "revenuesColSource": "Source",
+  "revenuesColPeriod": "Période",
+  "revenuesColAmount": "Montant",
+  "revenuesNoPayouts": "Aucun reversement ne correspond à ces filtres",
+  "revenuesFilterStatus": "Statut",
+  "revenuesFilterProducer": "Producteur",
+  "revenuesStatusPending": "En attente",
+  "revenuesStatusCalculated": "Calculé",
+  "revenuesStatusApproved": "Approuvé",
+  "revenuesStatusPaid": "Payé",
+  "revenuesStatusDisputed": "Contesté",
+  "revenuesActionApprove": "Approuver",
+  "revenuesActionPay": "Marquer payé",
+  "revenuesActionDispute": "Contester",
+  "revenuesActionDetails": "Voir le détail",
+  "revenuesApproveTitle": "Approuver ce reversement ?",
+  "revenuesApproveMessage": "Le reversement de {amount} à {producer} sera validé pour paiement.",
+  "@revenuesApproveMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "producer": {
+        "type": "String"
+      }
+    }
+  },
+  "revenuesDisputeTitle": "Contester ce reversement ?",
+  "revenuesDisputeMessage": "Le reversement sera bloqué jusqu'à résolution du litige.",
+  "revenuesPayTitle": "Marquer comme payé",
+  "revenuesPayMessage": "Confirmez le paiement de {amount} à {producer}.",
+  "@revenuesPayMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "producer": {
+        "type": "String"
+      }
+    }
+  },
+  "revenuesPaymentRef": "Référence du virement (optionnel)",
+  "revenuesApproved": "Reversement approuvé",
+  "revenuesPaid": "Reversement marqué comme payé",
+  "revenuesDisputed": "Reversement contesté",
+  "revenuesPayoutTitle": "Reversement — {producer}",
+  "@revenuesPayoutTitle": {
+    "placeholders": {
+      "producer": {
+        "type": "String"
+      }
+    }
+  },
+  "revenuesGross": "CA brut",
+  "revenuesPlatformPart": "Part plateforme",
+  "revenuesProducerPart": "Part producteur",
+  "revenuesWatchMinutes": "Minutes visionnées",
+  "revenuesRentals": "Locations",
+  "revenuesPaidAt": "Payé le",
+  "revenuesDetailsByContent": "Détail par contenu ({count})",
+  "@revenuesDetailsByContent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "revenuesDetailMinutes": "{value} min",
+  "@revenuesDetailMinutes": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "revenuesDetailRentals": "{count} locations",
+  "@revenuesDetailRentals": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "revenuesDetailAds": "{count} impressions pub",
+  "@revenuesDetailAds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "revenuesPeriod": "{start} → {end}",
+  "@revenuesPeriod": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "revenuesPlatformPct": "{pct} — {amount}",
+  "@revenuesPlatformPct": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "teamTitle": "Équipe admin",
+  "teamSubtitle": "Gérez les accès au tableau de bord",
+  "teamTabMembers": "Membres",
+  "teamTabInvitations": "Invitations",
+  "teamInvite": "Inviter un membre",
+  "teamSearchHint": "Rechercher un membre…",
+  "teamNoMembers": "Aucun membre trouvé",
+  "teamNoInvitations": "Aucune invitation en attente",
+  "teamColMember": "Membre",
+  "teamColLastLogin": "Dernière connexion",
+  "teamNever": "Jamais",
+  "teamChangeRole": "Changer le rôle",
+  "teamDeactivate": "Désactiver",
+  "teamReactivate": "Réactiver",
+  "teamRemove": "Retirer",
+  "teamRemoveTitle": "Retirer ce membre ?",
+  "teamRemoveMessage": "{name} perdra l'accès au tableau de bord admin.",
+  "@teamRemoveMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "teamDeactivateTitle": "Désactiver ce membre ?",
+  "teamDeactivateMessage": "{name} ne pourra plus se connecter tant qu'il n'est pas réactivé.",
+  "@teamDeactivateMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "teamRoleUpdated": "Rôle mis à jour",
+  "teamMemberUpdated": "Membre mis à jour",
+  "teamMemberRemoved": "Membre retiré",
+  "teamInviteTitle": "Inviter un membre",
+  "teamInviteSubtitle": "Un email d'invitation sera envoyé",
+  "teamInviteSend": "Envoyer l'invitation",
+  "teamInviteSent": "Invitation envoyée",
+  "teamCancelInvitation": "Annuler l'invitation",
+  "teamCancelInvitationTitle": "Annuler cette invitation ?",
+  "teamCancelInvitationMessage": "{email} ne pourra plus utiliser ce lien.",
+  "@teamCancelInvitationMessage": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "teamInvitationCancelled": "Invitation annulée",
+  "teamInvitationExpired": "Expirée",
+  "teamInvitationExpires": "Expire le {date}",
+  "@teamInvitationExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "teamInvitedBy": "Invité par {name}",
+  "@teamInvitedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "usersTitle": "Utilisateurs",
+  "usersSubtitle": "Gérez les comptes abonnés, leurs essais et leurs accès",
+  "usersSearchHint": "Rechercher par nom ou email…",
+  "usersColumnUser": "Utilisateur",
+  "usersColumnTrial": "Essai",
+  "usersColumnSignedUp": "Inscrit le",
+  "usersFilterStatus": "Statut",
+  "usersFilterTrial": "Essai",
+  "usersEmpty": "Aucun utilisateur trouvé",
+  "usersNoName": "Sans nom",
+  "usersActionDetails": "Voir le détail",
+  "usersActionActivate": "Activer",
+  "usersActionDeactivate": "Désactiver",
+  "usersActionExtendTrial": "Prolonger l'essai",
+  "usersActivateTitle": "Activer {name} ?",
+  "@usersActivateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "usersDeactivateTitle": "Désactiver {name} ?",
+  "@usersDeactivateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "usersActivateMessage": "L'utilisateur pourra à nouveau se connecter.",
+  "usersDeactivateMessage": "L'utilisateur ne pourra plus se connecter tant que son compte est désactivé.",
+  "usersActivated": "Utilisateur activé",
+  "usersDeactivated": "Utilisateur désactivé",
+  "usersExtendTrialTitle": "Prolonger l'essai",
+  "usersExtendTrialFor": "Pour {name}",
+  "@usersExtendTrialFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "usersExtendTrialDays": "Nombre de jours",
+  "usersExtendTrialDaysError": "Saisissez un nombre entre 1 et 365",
+  "usersExtendTrialSubmit": "Prolonger",
+  "usersTrialExtended": "{days, plural, =1{Essai prolongé d'1 jour} other{Essai prolongé de {days} jours}}",
+  "@usersTrialExtended": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "usersId": "Identifiant",
+  "usersEmailVerified": "Email vérifié",
+  "usersTrialEnd": "Fin de l'essai",
+  "usersSignedUpAt": "Inscrit le",
+  "usersLastSignIn": "Dernière connexion",
+  "usersPayments": "Paiements",
+  "usersSubscription": "Abonnement",
+  "usersSubscriptionExpires": "Expire le {date}",
+  "@usersSubscriptionExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "usersProfiles": "Profils ({count})",
+  "@usersProfiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "usersProfilePrimary": "Principal",
+  "usersProfileChild": "Enfant",
+  "usersNoSubscription": "Aucun abonnement actif"
+}

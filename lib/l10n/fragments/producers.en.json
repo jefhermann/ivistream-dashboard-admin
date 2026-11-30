@@ -1,0 +1,59 @@
+{
+  "producersTitle": "Producers",
+  "producersSubtitle": "Production companies, verification and teams",
+  "producersAdd": "New producer",
+  "producersSearchHint": "Search by name…",
+  "producersColumnProducer": "Producer",
+  "producersColumnVerified": "Verification",
+  "producersVerified": "Verified",
+  "producersNotVerified": "Not verified",
+  "producersVerify": "Verify",
+  "producersUnverify": "Remove verification",
+  "producersVerifiedSuccess": "Producer verified",
+  "producersUnverifiedSuccess": "Verification removed",
+  "producersEmpty": "No producers found",
+  "producersCreateTitle": "New producer",
+  "producersEditTitle": "Edit {name}",
+  "@producersEditTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "producersOriginCountry": "Country of origin",
+  "producersContact": "Contact",
+  "producersCreated": "Producer created",
+  "producersUpdated": "Producer updated",
+  "producersSlug": "Slug",
+  "producersContents": "Contents",
+  "producersTeam": "Team ({count})",
+  "@producersTeam": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "producersNoMembers": "No team members",
+  "producersAddMember": "Add a member",
+  "producersMemberLastName": "Last name",
+  "producersMemberFirstName": "First name",
+  "producersMemberAdded": "Member added",
+  "producersMemberRemoved": "Member removed",
+  "producersRemoveMember": "Remove member",
+  "producersRemoveMemberTitle": "Remove this member?",
+  "producersRemoveMemberMessage": "{name} will be removed from the producer's team.",
+  "@producersRemoveMemberMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "producersOwnerHint": "The owner is assigned through a dedicated access and replaces the current owner.",
+  "producersRoleOwner": "Owner",
+  "producersRoleManager": "Manager",
+  "producersRoleAccountant": "Accountant",
+  "producersRoleViewer": "Viewer"
+}

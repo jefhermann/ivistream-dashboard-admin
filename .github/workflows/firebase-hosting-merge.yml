@@ -8,13 +8,50 @@ on:
     paths-ignore:
       - '**.md'
       - 'docs/**'
+  pull_request:
+    branches:
+      - main
+      - staging
+      - dev
 
 concurrency:
   group: deploy-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          # material_ui / multi_dropdown 4 exigent Flutter 3.47+
+          flutter-version: '3.47.4'
+          cache: true
+
+      - run: flutter pub get
+
+      # .env est ignoré par git : on le recrée pour envied (URL non secrète).
+      - name: Create .env
+        run: echo "API_URL=${{ vars.API_URL || 'http://localhost:3000/api' }}" > .env
+
+      - name: Code generation
+        run: |
+          dart run tool/l10n_merge.dart
+          flutter gen-l10n
+          dart run build_runner build -d
+
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos
+
+      - name: Tests
+        run: flutter test
+
   build_and_deploy:
+    needs: quality
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     environment: ${{ github.ref == 'refs/heads/main' && 'prod' || 'staging' }}
 
@@ -24,23 +61,23 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
-          flutter-version: '3.41.9'
+          flutter-version: '3.47.4'
           cache: true
-          cache-key: 'flutter-:os:-:channel:-:version:'
-
-      - name: Cache pub dependencies
-        uses: actions/cache@v4
-        with:
-          path: ~/.pub-cache
-          key: ${{ runner.os }}-pub-${{ hashFiles('**/pubspec.lock') }}
-          restore-keys: ${{ runner.os }}-pub-
 
       - run: flutter pub get
 
-      - run: flutter build web --release --pwa-strategy=none --dart-define=API_URL=${{ vars.API_URL }}
+      - name: Create .env
+        run: echo "API_URL=${{ vars.API_URL }}" > .env
 
-      - name: Check build output
-        run: ls -la build/web/
+      - name: Code generation
+        run: |
+          dart run tool/l10n_merge.dart
+          flutter gen-l10n
+          dart run build_runner build -d
+
+      # --no-source-maps : bundle plus léger ; --pwa-strategy=none : pas de cache SW
+      # (les mises à jour sont visibles immédiatement grâce aux en-têtes no-cache).
+      - run: flutter build web --release --pwa-strategy=none --no-source-maps --dart-define=API_URL=${{ vars.API_URL }}
 
       - name: Determine Firebase Hosting target
         id: target

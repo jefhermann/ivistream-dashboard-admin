@@ -1,0 +1,57 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:fpdart/fpdart.dart';
+import 'package:mocktail/mocktail.dart';
+
+import 'package:ivistream_dashboard_admin/src/core/core.dart';
+import 'package:ivistream_dashboard_admin/src/features/person/application/application.dart';
+import 'package:ivistream_dashboard_admin/src/features/person/data/data.dart';
+
+import '../../helpers/helpers.dart';
+
+class _MockApi extends Mock implements PersonApi {}
+
+class _MockRepository extends Mock implements PersonRepository {}
+
+void main() {
+  setUpAll(() => registerFallbackValue(const PersonModel()));
+
+  group('PersonRepository', () {
+    late _MockApi api;
+    late PersonRepository repository;
+
+    setUp(() {
+      api = _MockApi();
+      repository = PersonRepository(api);
+    });
+
+    test('getAll succès', () async {
+      when(() => api.getPersons(any(), any(), any())).thenAnswer(
+        (_) async => const DataResponse(
+          items: [PersonModel(id: '1', name: 'Ama')],
+        ),
+      );
+      expect((await repository.getAll()).getOrThrow().items, hasLength(1));
+    });
+
+    test('create hasError → ServerFailure', () async {
+      when(() => api.createPerson(any())).thenAnswer((_) async => backendError('KO'));
+      expect((await repository.create(const PersonModel())).isLeft(), isTrue);
+    });
+
+    test('update exception Dio → NetworkFailure', () async {
+      when(() => api.updatePerson(any(), any())).thenThrow(networkError());
+      expect((await repository.update('1', const PersonModel())).getLeft().toNullable(), isA<NetworkFailure>());
+    });
+  });
+
+  test('PersonController.updatePerson en erreur → AsyncError', () async {
+    final repository = _MockRepository();
+    when(() => repository.update(any(), any())).thenAnswer((_) async => const Left(NetworkFailure()));
+    final container = createContainer(overrides: [personRepositoryProvider.overrideWithValue(repository)]);
+    final sub = container.listen(personControllerProvider, (_, _) {});
+
+    await container.read(personControllerProvider.notifier).updatePerson('1', const PersonModel(name: 'x'));
+
+    expect(sub.read().error, isA<NetworkFailure>());
+  });
+}

@@ -1,69 +1,19 @@
-import 'package:dio/dio.dart';
-import 'package:ivistream_dashboard_admin/src/common/common.dart';
+import 'package:fpdart/fpdart.dart';
 
-import '../../content_gender.dart';
+import 'package:ivistream_dashboard_admin/src/core/core.dart';
+import 'package:ivistream_dashboard_admin/src/features/content_gender/data/api/api.dart';
+import 'package:ivistream_dashboard_admin/src/features/content_gender/data/models/models.dart';
 
 class ContentGenderRepository {
-// On injecte l'API, pas Dio directement !
-  final ContentGenderApi _api;
-
   ContentGenderRepository(this._api);
 
-  Future<DataResponse<GenreModel>> getGenres({String? query, int? page}) async {
-    try {
-      final response = await _api.getGenres(query, page, 10);
+  final ContentGenderApi _api;
 
-      if (response.hasError == true) {
-        throw Exception(response.message);
-      }
+  Future<Result<Paginated<GenreModel>>> getAll({String? search, int page = 1, int limit = 20}) =>
+      safeApiCall(() => _api.getGenres(search, page, limit), (r) => r.paginated);
 
-      return response;
-    } on DioException catch (e) {
-      if (e.response != null && e.response!.data != null) {
-        final message = e.response!.data['message'];
-        throw Exception(message ?? "Une erreur inconnue est survenue");
-      }
-      throw Exception("Problème de connexion internet");
-    }
-  }
+  Future<Result<Unit>> create(GenreModel genre) => safeApiCall(() => _api.createGenre(genre), (_) => unit);
 
-  Future<bool> addGenres(GenreModel body) async {
-    try {
-      final response = await _api.addGenres(body);
-
-      bool value = !response.hasError!;
-
-      if (response.hasError == true) {
-        throw Exception(response.message);
-      }
-
-      return value;
-    } on DioException catch (e) {
-      if (e.response != null && e.response!.data != null) {
-        final message = e.response!.data['message'];
-        throw Exception(message ?? "Une erreur inconnue est survenue");
-      }
-      throw Exception("Problème de connexion internet");
-    }
-  }
-
-  Future<bool> updateGenre(String id,GenreModel body) async {
-    try {
-      final response = await _api.updateGenre(body, id);
-
-      bool value = !response.hasError!;
-
-      if (response.hasError == true) {
-        throw Exception(response.message);
-      }
-
-      return value;
-    } on DioException catch (e) {
-      if (e.response != null && e.response!.data != null) {
-        final message = e.response!.data['message'];
-        throw Exception(message ?? "Une erreur inconnue est survenue");
-      }
-      throw Exception("Problème de connexion internet");
-    }
-  }
+  Future<Result<Unit>> update(String id, GenreModel genre) =>
+      safeApiCall(() => _api.updateGenre(id, genre), (_) => unit);
 }

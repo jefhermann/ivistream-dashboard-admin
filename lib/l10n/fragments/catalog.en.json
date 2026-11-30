@@ -1,0 +1,85 @@
+{
+  "genresTitle": "Genres",
+  "genresSubtitle": "{count, plural, =0{No genres} =1{1 genre in total} other{{count} genres in total}}",
+  "@genresSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "genresNew": "New genre",
+  "genresSearch": "Search a genre…",
+  "genresEmpty": "No genre found",
+  "genresCreateTitle": "Create a genre",
+  "genresEditTitle": "Edit “{name}”",
+  "@genresEditTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "genresSlug": "Slug",
+  "genresCreated": "Genre created",
+  "genresUpdated": "Genre updated",
+  "genresActivate": "Activate",
+  "genresDeactivate": "Deactivate",
+  "personsTitle": "People",
+  "personsSubtitle": "{count, plural, =0{No people} =1{1 person in total} other{{count} people in total}}",
+  "@personsSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "personsNew": "New person",
+  "personsSearch": "Search a person…",
+  "personsEmpty": "No person found",
+  "personsCreateTitle": "New person",
+  "personsEditTitle": "Edit “{name}”",
+  "@personsEditTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "personsBio": "Biography",
+  "personsPhotoUrl": "Photo URL",
+  "personsCreated": "Person created",
+  "personsUpdated": "Person updated",
+  "personsRoleDirector": "Director",
+  "personsRoleActor": "Actor",
+  "personsInvalidUrl": "Invalid URL",
+  "countriesTitle": "Countries",
+  "countriesSubtitle": "{count, plural, =0{No countries} =1{1 country in total} other{{count} countries in total}}",
+  "@countriesSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "countriesNew": "New country",
+  "countriesSearch": "Search a country…",
+  "countriesEmpty": "No country found",
+  "countriesCreateTitle": "Create a country",
+  "countriesEditTitle": "Edit “{name}”",
+  "@countriesEditTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "countriesCode": "ISO code",
+  "countriesCodeHint": "E.g. CI, FR",
+  "countriesCodeInvalid": "2 letters expected (ISO 3166-1)",
+  "countriesZone": "Zone",
+  "countriesZoneAfrica": "Africa",
+  "countriesZoneInternational": "International",
+  "countriesCreated": "Country created",
+  "countriesUpdated": "Country updated"
+}

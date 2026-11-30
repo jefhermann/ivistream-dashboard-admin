@@ -1,26 +1,44 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../common/common.dart';
-import '../country.dart';
+import 'package:ivistream_dashboard_admin/src/core/core.dart';
+import 'package:ivistream_dashboard_admin/src/features/country/application/country_controller.dart';
+import 'package:ivistream_dashboard_admin/src/features/country/data/data.dart';
+import 'package:ivistream_dashboard_admin/src/shared/shared.dart';
+import 'package:hooks_riverpod/misc.dart' show FutureProviderFamily;
 
-// 1. API Provider (Couche Réseau)
-final countryApiProvider = Provider<CountryApi>((ref) {
-  final dio = ref.watch(dioProvider);
-  return CountryApi(dio);
+final countryApiProvider = Provider<CountryApi>((ref) => CountryApi(ref.watch(dioProvider)));
+
+final countryRepositoryProvider = Provider<CountryRepository>(
+  (ref) => CountryRepository(ref.watch(countryApiProvider)),
+);
+
+/// Page + recherche de la liste des pays.
+class CountryQueryNotifier extends Notifier<PageQuery> {
+  @override
+  PageQuery build() => const PageQuery();
+
+  void search(String? value) => state = state.withSearch(value);
+  void goToPage(int page) => state = state.withPage(page);
+}
+
+final countryQueryProvider = NotifierProvider<CountryQueryNotifier, PageQuery>(CountryQueryNotifier.new);
+
+final FutureProvider<Paginated<CountryModel>> countriesProvider = FutureProvider.autoDispose<Paginated<CountryModel>>((
+  ref,
+) async {
+  final query = ref.watch(countryQueryProvider);
+  final result = await ref
+      .watch(countryRepositoryProvider)
+      .getAll(search: query.search, page: query.page, limit: query.limit);
+  return result.getOrThrow();
 });
 
-// 2. Repository Provider (Couche Données)
-final countryRepositoryProvider = Provider<CountryRepository>((ref) {
-  final api = ref.watch(countryApiProvider);
-  return CountryRepository(api);
-});
+/// Recherche pour les listes déroulantes (autres features).
+final FutureProviderFamily<List<CountryModel>, String> countrySearchProvider = FutureProvider.autoDispose
+    .family<List<CountryModel>, String>((ref, search) async {
+      final result = await ref.watch(countryRepositoryProvider).getAll(search: search, limit: 30);
+      return result.getOrThrow().items;
+    });
 
-// 3. Controller Provider (Couche Logique)
-final countryControllerProvider = StateNotifierProvider<CountryController, AsyncValue<void>>((ref) {
-  final repo = ref.watch(countryRepositoryProvider);
-  return CountryController(repo);
-});
-
-final countryListProvider = AsyncNotifierProvider<CountryListNotifier, CountryListState>(() {
-  return CountryListNotifier();
-});
+final AsyncNotifierProvider<CountryController, void> countryControllerProvider =
+    AsyncNotifierProvider.autoDispose<CountryController, void>(CountryController.new);

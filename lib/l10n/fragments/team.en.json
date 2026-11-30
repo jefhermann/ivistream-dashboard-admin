@@ -1,0 +1,70 @@
+{
+  "teamTitle": "Admin team",
+  "teamSubtitle": "Manage access to the dashboard",
+  "teamTabMembers": "Members",
+  "teamTabInvitations": "Invitations",
+  "teamInvite": "Invite a member",
+  "teamSearchHint": "Search a member…",
+  "teamNoMembers": "No members found",
+  "teamNoInvitations": "No pending invitations",
+  "teamColMember": "Member",
+  "teamColLastLogin": "Last sign-in",
+  "teamNever": "Never",
+  "teamChangeRole": "Change role",
+  "teamDeactivate": "Deactivate",
+  "teamReactivate": "Reactivate",
+  "teamRemove": "Remove",
+  "teamRemoveTitle": "Remove this member?",
+  "teamRemoveMessage": "{name} will lose access to the admin dashboard.",
+  "@teamRemoveMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "teamDeactivateTitle": "Deactivate this member?",
+  "teamDeactivateMessage": "{name} won't be able to sign in until reactivated.",
+  "@teamDeactivateMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "teamRoleUpdated": "Role updated",
+  "teamMemberUpdated": "Member updated",
+  "teamMemberRemoved": "Member removed",
+  "teamInviteTitle": "Invite a member",
+  "teamInviteSubtitle": "An invitation email will be sent",
+  "teamInviteSend": "Send invitation",
+  "teamInviteSent": "Invitation sent",
+  "teamCancelInvitation": "Cancel invitation",
+  "teamCancelInvitationTitle": "Cancel this invitation?",
+  "teamCancelInvitationMessage": "{email} will no longer be able to use this link.",
+  "@teamCancelInvitationMessage": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "teamInvitationCancelled": "Invitation cancelled",
+  "teamInvitationExpired": "Expired",
+  "teamInvitationExpires": "Expires on {date}",
+  "@teamInvitationExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "teamInvitedBy": "Invited by {name}",
+  "@teamInvitedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

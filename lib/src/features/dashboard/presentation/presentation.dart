@@ -1,2 +1,2 @@
-export 'screens/dashboard_screen.dart';
-export 'screens/dashboard_shell_screen.dart';
+export 'screens/screens.dart';
+export 'widgets/widgets.dart';

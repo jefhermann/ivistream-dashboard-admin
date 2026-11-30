@@ -23,13 +23,9 @@ class ContentPayoutDetailModel {
       watchMinutes: json['watch_minutes'] ?? 0,
       rentalCount: json['rental_count'] ?? 0,
       adImpressions: json['ad_impressions'] ?? 0,
-      revenueShare: (json['revenue_share'] ?? 0).toDouble(),
-      content: json['contents'] != null
-          ? PayoutDetailContent.fromJson(json['contents'])
-          : null,
-      payout: json['producer_payouts'] != null
-          ? PayoutDetailParent.fromJson(json['producer_payouts'])
-          : null,
+      revenueShare: (json['revenue_share'] as num?)?.toDouble() ?? 0,
+      content: json['contents'] != null ? PayoutDetailContent.fromJson(json['contents']) : null,
+      payout: json['producer_payouts'] != null ? PayoutDetailParent.fromJson(json['producer_payouts']) : null,
     );
   }
 }
@@ -40,12 +36,7 @@ class PayoutDetailContent {
   final String type;
   final String? posterUrl;
 
-  PayoutDetailContent({
-    required this.id,
-    required this.title,
-    required this.type,
-    this.posterUrl,
-  });
+  PayoutDetailContent({required this.id, required this.title, required this.type, this.posterUrl});
 
   factory PayoutDetailContent.fromJson(Map<String, dynamic> json) {
     return PayoutDetailContent(
@@ -89,27 +80,25 @@ class PayoutDetailParent {
   }
 }
 
-class ContentPayoutSummary {
+class ContentPayoutSummaryModel {
   final double totalRevenue;
   final int totalWatchMinutes;
   final int totalRentals;
   final List<ContentPayoutDetailModel> details;
 
-  ContentPayoutSummary({
+  ContentPayoutSummaryModel({
     required this.totalRevenue,
     required this.totalWatchMinutes,
     required this.totalRentals,
     required this.details,
   });
 
-  factory ContentPayoutSummary.fromJson(Map<String, dynamic> json) {
-    final totals = json['totals'] ?? {};
-    final detailsList = (json['details'] as List?)
-        ?.map((d) => ContentPayoutDetailModel.fromJson(d))
-        .toList() ?? [];
+  factory ContentPayoutSummaryModel.fromJson(Map<String, dynamic> json) {
+    final totals = (json['totals'] as Map<String, dynamic>?) ?? const <String, dynamic>{};
+    final detailsList = (json['details'] as List?)?.map((d) => ContentPayoutDetailModel.fromJson(d)).toList() ?? [];
 
-    return ContentPayoutSummary(
-      totalRevenue: (totals['total_revenue'] ?? 0).toDouble(),
+    return ContentPayoutSummaryModel(
+      totalRevenue: (totals['total_revenue'] as num?)?.toDouble() ?? 0,
       totalWatchMinutes: totals['total_watch_minutes'] ?? 0,
       totalRentals: totals['total_rentals'] ?? 0,
       details: detailsList,

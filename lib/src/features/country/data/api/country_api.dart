@@ -1,22 +1,25 @@
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
-import '../../../../common/common.dart';
-import '../../country.dart';
+import 'package:ivistream_dashboard_admin/src/core/core.dart';
+import 'package:ivistream_dashboard_admin/src/features/country/data/models/models.dart';
 
-// Génération de code pour Retrofit
 part 'country_api.g.dart';
 
 @RestApi()
 abstract class CountryApi {
-  factory CountryApi(Dio dio, {String baseUrl}) = _CountryApi;
+  factory CountryApi(Dio dio, {String? baseUrl}) = _CountryApi;
 
-  @GET("/admin/countries")
-  Future<DataResponse<CountryModel>> getCountries(@Query('q') String? query, @Query('page') int? page, @Query('limit') int? limit);
+  @GET('/admin/countries')
+  Future<DataResponse<CountryModel>> getCountries(
+    @Query('q') String? query,
+    @Query('page') int page,
+    @Query('limit') int limit,
+  );
 
-  @POST("/admin/countries")
-  Future<DataResponse<CountryModel>> createCountry(@Body() CountryModel country);
+  @POST('/admin/countries')
+  Future<DataResponse<CountryModel>> createCountry(@Body() CountryModel body);
 
   @PUT('/admin/countries/{code}')
-  Future<DataResponse<CountryModel>> updateCountry(@Body() CountryModel? body, @Path('code') String code);
+  Future<DataResponse<CountryModel>> updateCountry(@Path('code') String code, @Body() CountryModel body);
 }

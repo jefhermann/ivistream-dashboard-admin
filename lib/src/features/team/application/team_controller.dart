@@ -1,31 +1,44 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'dart:async';
 
-import '../../../common/common.dart';
-import '../team.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-class CountryController extends StateNotifier<AsyncValue<void>> {
+import 'package:ivistream_dashboard_admin/src/core/core.dart';
+import 'package:ivistream_dashboard_admin/src/features/auth/auth.dart';
+import 'package:ivistream_dashboard_admin/src/features/team/application/team_providers.dart';
 
-  CountryController() : super(const AsyncValue.data(null));
-}
-
-class CountryListNotifier extends AsyncNotifier<MemberListState> {
+/// Actions sur l'équipe admin (invitations, rôles, activation).
+class TeamController extends AsyncNotifier<void> {
   @override
-  Future<MemberListState> build() async {
-    final filter = ref.watch(memberFilterProvider);
-    final repo = ref.read(adminTeamRepositoryProvider);
+  FutureOr<void> build() {}
 
-    final result = await repo.getMembers(page: filter.page, query: filter.search);
+  Future<void> invite({required String email, required AdminRole role}) => _run(() async {
+    (await ref.read(teamRepositoryProvider).invite(email: email.trim(), role: role)).getOrThrow();
+    ref.invalidate(teamInvitationsProvider);
+  });
 
-    return MemberListState(
-      members: result.items ?? [],
-      pagination: result.pagination,
-    );
+  Future<void> changeRole(String memberId, AdminRole role) => _run(() async {
+    (await ref.read(teamRepositoryProvider).updateMember(memberId, role: role)).getOrThrow();
+    ref.invalidate(teamMembersProvider);
+  });
+
+  Future<void> setActive(String memberId, {required bool isActive}) => _run(() async {
+    (await ref.read(teamRepositoryProvider).updateMember(memberId, isActive: isActive)).getOrThrow();
+    ref.invalidate(teamMembersProvider);
+  });
+
+  Future<void> remove(String memberId) => _run(() async {
+    (await ref.read(teamRepositoryProvider).removeMember(memberId)).getOrThrow();
+    ref.invalidate(teamMembersProvider);
+  });
+
+  Future<void> cancelInvitation(String invitationId) => _run(() async {
+    (await ref.read(teamRepositoryProvider).cancelInvitation(invitationId)).getOrThrow();
+    ref.invalidate(teamInvitationsProvider);
+  });
+
+  Future<void> _run(Future<void> Function() action) async {
+    if (state.isLoading) return;
+    state = const AsyncLoading();
+    state = await AsyncValue.guard(action);
   }
-}
-
-class MemberListState {
-  final List<AdminMemberModel> members;
-  final PaginationModel? pagination;
-
-  MemberListState({this.members = const [], this.pagination});
 }

@@ -1,0 +1,1467 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for French (`fr`).
+class AppLocalizationsFr extends AppLocalizations {
+  AppLocalizationsFr([String locale = 'fr']) : super(locale);
+
+  @override
+  String get genresTitle => 'Genres';
+
+  @override
+  String genresSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count genres au total',
+      one: '1 genre au total',
+      zero: 'Aucun genre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get genresNew => 'Nouveau genre';
+
+  @override
+  String get genresSearch => 'Rechercher un genre…';
+
+  @override
+  String get genresEmpty => 'Aucun genre trouvé';
+
+  @override
+  String get genresCreateTitle => 'Créer un genre';
+
+  @override
+  String genresEditTitle(String name) {
+    return 'Modifier « $name »';
+  }
+
+  @override
+  String get genresSlug => 'Slug';
+
+  @override
+  String get genresCreated => 'Genre créé';
+
+  @override
+  String get genresUpdated => 'Genre mis à jour';
+
+  @override
+  String get genresActivate => 'Activer';
+
+  @override
+  String get genresDeactivate => 'Désactiver';
+
+  @override
+  String get personsTitle => 'Personnes';
+
+  @override
+  String personsSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count personnes au total',
+      one: '1 personne au total',
+      zero: 'Aucune personne',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get personsNew => 'Nouvelle personne';
+
+  @override
+  String get personsSearch => 'Rechercher une personne…';
+
+  @override
+  String get personsEmpty => 'Aucune personne trouvée';
+
+  @override
+  String get personsCreateTitle => 'Nouvelle personne';
+
+  @override
+  String personsEditTitle(String name) {
+    return 'Modifier « $name »';
+  }
+
+  @override
+  String get personsBio => 'Biographie';
+
+  @override
+  String get personsPhotoUrl => 'URL de la photo';
+
+  @override
+  String get personsCreated => 'Personne créée';
+
+  @override
+  String get personsUpdated => 'Personne mise à jour';
+
+  @override
+  String get personsRoleDirector => 'Réalisateur';
+
+  @override
+  String get personsRoleActor => 'Acteur';
+
+  @override
+  String get personsInvalidUrl => 'URL invalide';
+
+  @override
+  String get countriesTitle => 'Pays';
+
+  @override
+  String countriesSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pays au total',
+      one: '1 pays au total',
+      zero: 'Aucun pays',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get countriesNew => 'Nouveau pays';
+
+  @override
+  String get countriesSearch => 'Rechercher un pays…';
+
+  @override
+  String get countriesEmpty => 'Aucun pays trouvé';
+
+  @override
+  String get countriesCreateTitle => 'Créer un pays';
+
+  @override
+  String countriesEditTitle(String name) {
+    return 'Modifier « $name »';
+  }
+
+  @override
+  String get countriesCode => 'Code ISO';
+
+  @override
+  String get countriesCodeHint => 'Ex. CI, FR';
+
+  @override
+  String get countriesCodeInvalid => '2 lettres attendues (ISO 3166-1)';
+
+  @override
+  String get countriesZone => 'Zone';
+
+  @override
+  String get countriesZoneAfrica => 'Afrique';
+
+  @override
+  String get countriesZoneInternational => 'International';
+
+  @override
+  String get countriesCreated => 'Pays créé';
+
+  @override
+  String get countriesUpdated => 'Pays mis à jour';
+
+  @override
+  String get appName => 'IviStream Admin';
+
+  @override
+  String get appTagline => 'Espace administration';
+
+  @override
+  String get commonSave => 'Enregistrer';
+
+  @override
+  String get commonCancel => 'Annuler';
+
+  @override
+  String get commonConfirm => 'Confirmer';
+
+  @override
+  String get commonDelete => 'Supprimer';
+
+  @override
+  String get commonEdit => 'Modifier';
+
+  @override
+  String get commonAdd => 'Ajouter';
+
+  @override
+  String get commonCreate => 'Créer';
+
+  @override
+  String get commonUpdate => 'Mettre à jour';
+
+  @override
+  String get commonClose => 'Fermer';
+
+  @override
+  String get commonRetry => 'Réessayer';
+
+  @override
+  String get commonSearch => 'Rechercher…';
+
+  @override
+  String get commonActions => 'Actions';
+
+  @override
+  String get commonStatus => 'Statut';
+
+  @override
+  String get commonActive => 'Actif';
+
+  @override
+  String get commonInactive => 'Inactif';
+
+  @override
+  String get commonAll => 'Tous';
+
+  @override
+  String get commonYes => 'Oui';
+
+  @override
+  String get commonNo => 'Non';
+
+  @override
+  String get commonName => 'Nom';
+
+  @override
+  String get commonEmail => 'Email';
+
+  @override
+  String get commonPhone => 'Téléphone';
+
+  @override
+  String get commonDescription => 'Description';
+
+  @override
+  String get commonCountry => 'Pays';
+
+  @override
+  String get commonRole => 'Rôle';
+
+  @override
+  String get commonCreatedAt => 'Créé le';
+
+  @override
+  String get commonDetails => 'Détails';
+
+  @override
+  String get commonRefresh => 'Actualiser';
+
+  @override
+  String get commonFilters => 'Filtres';
+
+  @override
+  String get commonClearFilters => 'Réinitialiser';
+
+  @override
+  String get commonNoData => 'Aucune donnée';
+
+  @override
+  String get commonNoResults =>
+      'Aucun résultat ne correspond à votre recherche';
+
+  @override
+  String get commonLoading => 'Chargement…';
+
+  @override
+  String get commonUnknown => 'Inconnu';
+
+  @override
+  String get commonNotAvailable => 'N/A';
+
+  @override
+  String get commonSaved => 'Modifications enregistrées';
+
+  @override
+  String get commonCreated => 'Élément créé avec succès';
+
+  @override
+  String get commonDeleted => 'Élément supprimé';
+
+  @override
+  String get commonOperationFailed => 'L\'opération a échoué';
+
+  @override
+  String get commonRequiredField => 'Champ obligatoire';
+
+  @override
+  String get commonInvalidEmail => 'Adresse email invalide';
+
+  @override
+  String get commonInvalidNumber => 'Nombre invalide';
+
+  @override
+  String commonPageOf(int page, int total) {
+    return 'Page $page sur $total';
+  }
+
+  @override
+  String commonTotalItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count éléments',
+      one: '1 élément',
+      zero: 'Aucun élément',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get commonPickImage => 'Cliquez pour ajouter une image';
+
+  @override
+  String get commonRemove => 'Retirer';
+
+  @override
+  String get commonImageLoadFailed => 'Impossible de charger cette image';
+
+  @override
+  String get commonSelectAtLeastOne =>
+      'Veuillez sélectionner au moins un élément';
+
+  @override
+  String commonSearchIn(String label) {
+    return 'Rechercher dans $label…';
+  }
+
+  @override
+  String get navDashboard => 'Tableau de bord';
+
+  @override
+  String get navUsers => 'Utilisateurs';
+
+  @override
+  String get navContents => 'Contenus';
+
+  @override
+  String get navGenres => 'Genres';
+
+  @override
+  String get navProducers => 'Producteurs';
+
+  @override
+  String get navPersons => 'Personnes';
+
+  @override
+  String get navCountries => 'Pays';
+
+  @override
+  String get navRevenues => 'Revenus';
+
+  @override
+  String get navTeam => 'Équipe admin';
+
+  @override
+  String get navSectionCatalog => 'Catalogue';
+
+  @override
+  String get navSectionCommunity => 'Communauté';
+
+  @override
+  String get navSectionFinance => 'Finance';
+
+  @override
+  String get navSectionAdmin => 'Administration';
+
+  @override
+  String get navCollapse => 'Réduire le menu';
+
+  @override
+  String get navExpand => 'Déplier le menu';
+
+  @override
+  String get authTitle => 'Bienvenue';
+
+  @override
+  String get authSubtitle =>
+      'Connectez-vous à l\'espace d\'administration IviStream';
+
+  @override
+  String get authEmail => 'Adresse email';
+
+  @override
+  String get authPassword => 'Mot de passe';
+
+  @override
+  String get authSignIn => 'Se connecter';
+
+  @override
+  String get authSignOut => 'Déconnexion';
+
+  @override
+  String get authSignOutConfirmTitle => 'Se déconnecter ?';
+
+  @override
+  String get authSignOutConfirmMessage =>
+      'Vous devrez saisir à nouveau vos identifiants pour accéder au tableau de bord.';
+
+  @override
+  String get authSignedOut => 'Vous êtes déconnecté';
+
+  @override
+  String get authSessionExpired =>
+      'Votre session a expiré, veuillez vous reconnecter';
+
+  @override
+  String get authShowPassword => 'Afficher le mot de passe';
+
+  @override
+  String get authHidePassword => 'Masquer le mot de passe';
+
+  @override
+  String get authHeroTitle => 'Pilotez votre plateforme de streaming';
+
+  @override
+  String get authHeroSubtitle =>
+      'Contenus, producteurs, abonnés et revenus : tout au même endroit.';
+
+  @override
+  String get roleSuperAdmin => 'Super admin';
+
+  @override
+  String get roleContentManager => 'Gestionnaire de contenu';
+
+  @override
+  String get roleFinanceManager => 'Gestionnaire financier';
+
+  @override
+  String get roleSupportAgent => 'Agent support';
+
+  @override
+  String get roleAnalyst => 'Analyste';
+
+  @override
+  String get errorNetwork =>
+      'Connexion impossible. Vérifiez votre réseau et réessayez.';
+
+  @override
+  String get errorUnauthorized => 'Session expirée, veuillez vous reconnecter.';
+
+  @override
+  String get errorServer =>
+      'Le serveur a rencontré une erreur. Réessayez plus tard.';
+
+  @override
+  String get errorUnknown => 'Une erreur inattendue est survenue.';
+
+  @override
+  String get errorTitle => 'Oups, quelque chose s\'est mal passé';
+
+  @override
+  String get themeLight => 'Thème clair';
+
+  @override
+  String get themeDark => 'Thème sombre';
+
+  @override
+  String get themeSystem => 'Thème système';
+
+  @override
+  String get languageLabel => 'Langue';
+
+  @override
+  String get uploadChooseVideo => 'Choisir un fichier vidéo';
+
+  @override
+  String get uploadPreparing => 'Préparation de l\'envoi…';
+
+  @override
+  String get uploadProcessing =>
+      'Fichier envoyé — traitement en cours (quelques minutes selon la taille)…';
+
+  @override
+  String get uploadReady => 'Vidéo prête';
+
+  @override
+  String get uploadReplace => 'Remplacer';
+
+  @override
+  String get uploadFailed => 'Échec de l\'envoi';
+
+  @override
+  String get uploadTooLong =>
+      'Traitement trop long — vérifiez le statut plus tard.';
+
+  @override
+  String get uploadProcessingFailed => 'Le traitement de la vidéo a échoué.';
+
+  @override
+  String get contentTypeMovie => 'Film';
+
+  @override
+  String get contentTypeSeries => 'Série';
+
+  @override
+  String get contentTypeDocumentary => 'Documentaire';
+
+  @override
+  String get contentTypeShort => 'Court-métrage';
+
+  @override
+  String get contentStatusDraft => 'Brouillon';
+
+  @override
+  String get contentStatusProcessing => 'En traitement';
+
+  @override
+  String get contentStatusPublished => 'Publié';
+
+  @override
+  String get contentStatusArchived => 'Archivé';
+
+  @override
+  String get trialStatusAvailable => 'Disponible';
+
+  @override
+  String get trialStatusActive => 'Essai en cours';
+
+  @override
+  String get trialStatusExpired => 'Expiré';
+
+  @override
+  String get trialStatusConverted => 'Converti';
+
+  @override
+  String get contentsAccess => 'Accès';
+
+  @override
+  String get contentsActors => 'Acteurs';
+
+  @override
+  String get contentsAddEpisode => 'Ajouter un épisode';
+
+  @override
+  String get contentsAddPreview => 'Ajouter un aperçu';
+
+  @override
+  String get contentsAddSeason => 'Ajouter une saison';
+
+  @override
+  String get contentsAddSubtitle =>
+      'Renseignez les informations du film ou de la série';
+
+  @override
+  String get contentsAddTitle => 'Nouveau contenu';
+
+  @override
+  String get contentsAddTrailer => 'Ajouter une bande-annonce';
+
+  @override
+  String get contentsAddVideo => 'Ajouter la vidéo';
+
+  @override
+  String get contentsArchive => 'Archiver';
+
+  @override
+  String get contentsArchiveMessage =>
+      'Le contenu ne sera plus visible par les utilisateurs.';
+
+  @override
+  String contentsArchiveTitle(String title) {
+    return 'Archiver « $title » ?';
+  }
+
+  @override
+  String get contentsArchived => 'Contenu archivé';
+
+  @override
+  String get contentsAvailability => 'Zone de disponibilité';
+
+  @override
+  String get contentsAvailabilityExclusive => 'Exclusif à certains pays';
+
+  @override
+  String get contentsAvailabilityGlobal => 'Disponible partout';
+
+  @override
+  String get contentsBack => 'Retour';
+
+  @override
+  String get contentsBanner => 'Bannière';
+
+  @override
+  String get contentsColumnContent => 'Contenu';
+
+  @override
+  String get contentsCreated => 'Contenu créé avec succès';
+
+  @override
+  String get contentsDirectors => 'Réalisation';
+
+  @override
+  String get contentsEditTitle => 'Modifier le contenu';
+
+  @override
+  String get contentsEmpty => 'Aucun contenu pour le moment';
+
+  @override
+  String contentsEpisodeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count épisodes',
+      one: '1 épisode',
+      zero: 'Aucun épisode',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get contentsEpisodeFillFirst =>
+      'Renseignez le numéro et le titre de l\'épisode pour pouvoir envoyer la vidéo.';
+
+  @override
+  String get contentsEpisodeNumber => 'Numéro d\'épisode';
+
+  @override
+  String get contentsEpisodeTitle => 'Titre de l\'épisode';
+
+  @override
+  String get contentsMainVideo => 'Vidéo principale';
+
+  @override
+  String get contentsMaturity => 'Public cible';
+
+  @override
+  String get contentsNew => 'Nouveau contenu';
+
+  @override
+  String get contentsNewPerson => 'Nouvelle personne';
+
+  @override
+  String get contentsNewPersonHint => 'Ajoutez-la ensuite au casting';
+
+  @override
+  String get contentsNoRentalPrice => 'Aucun prix de location défini';
+
+  @override
+  String get contentsNoRevenue => 'Aucun revenu enregistré pour le moment';
+
+  @override
+  String get contentsNoSeason => 'Aucune saison pour le moment';
+
+  @override
+  String get contentsNoVideo => 'Aucune vidéo pour le moment';
+
+  @override
+  String get contentsOriginCountry => 'Pays d\'origine';
+
+  @override
+  String contentsPayoutLine(String minutes, String rentals) {
+    return '$minutes min · $rentals locations';
+  }
+
+  @override
+  String get contentsPersonBio => 'Biographie';
+
+  @override
+  String get contentsPersonCreated => 'Personne créée';
+
+  @override
+  String get contentsPoster => 'Affiche';
+
+  @override
+  String get contentsPreviews => 'Aperçus';
+
+  @override
+  String get contentsProducer => 'Producteur';
+
+  @override
+  String get contentsPublish => 'Publier';
+
+  @override
+  String get contentsPublishMessage =>
+      'Le contenu sera visible par les utilisateurs.';
+
+  @override
+  String contentsPublishTitle(String title) {
+    return 'Publier « $title » ?';
+  }
+
+  @override
+  String get contentsPublished => 'Contenu publié';
+
+  @override
+  String get contentsPublishedAt => 'Publié le';
+
+  @override
+  String get contentsReleaseYear => 'Année de sortie';
+
+  @override
+  String get contentsRentalPrice => 'Prix de location';
+
+  @override
+  String contentsRentalPriceValue(String price) {
+    return 'Prix de location : $price';
+  }
+
+  @override
+  String get contentsRentals => 'Locations';
+
+  @override
+  String get contentsSearchHint => 'Rechercher par titre…';
+
+  @override
+  String get contentsSeasonCreated => 'Saison créée';
+
+  @override
+  String contentsSeasonLabel(int number) {
+    return 'Saison $number';
+  }
+
+  @override
+  String get contentsSeasonNumber => 'Numéro de saison';
+
+  @override
+  String get contentsSectionCast => 'Casting';
+
+  @override
+  String get contentsSectionDistribution => 'Diffusion';
+
+  @override
+  String get contentsSectionGeneral => 'Informations générales';
+
+  @override
+  String get contentsSectionInfo => 'Informations';
+
+  @override
+  String get contentsSectionPromo => 'Bandes-annonces & aperçus';
+
+  @override
+  String get contentsSectionRevenue => 'Revenus & location';
+
+  @override
+  String get contentsSectionSeasons => 'Saisons & épisodes';
+
+  @override
+  String get contentsSectionVisuals => 'Visuels';
+
+  @override
+  String contentsStatAverage(String value) {
+    return 'moy. $value';
+  }
+
+  @override
+  String get contentsStatCompletion => 'Taux de complétion';
+
+  @override
+  String get contentsStatViewers => 'Spectateurs uniques';
+
+  @override
+  String get contentsStatViews => 'Vues totales';
+
+  @override
+  String get contentsStatWatchTime => 'Temps de visionnage';
+
+  @override
+  String get contentsSynopsis => 'Synopsis';
+
+  @override
+  String get contentsTitle => 'Titre';
+
+  @override
+  String get contentsTitleOptional => 'Titre (optionnel)';
+
+  @override
+  String get contentsTotalEarned => 'Total reversé';
+
+  @override
+  String get contentsTrailers => 'Bandes-annonces';
+
+  @override
+  String get contentsType => 'Type';
+
+  @override
+  String get contentsUnknownPeriod => 'Période inconnue';
+
+  @override
+  String get contentsVideoFile => 'Fichier vidéo';
+
+  @override
+  String get contentsVideoTitleOptional => 'Titre (optionnel)';
+
+  @override
+  String get contentsVideoUploaded => 'Vidéo envoyée et prête';
+
+  @override
+  String get contentsAccessFree => 'Gratuit';
+
+  @override
+  String get contentsAccessPremium => 'Premium';
+
+  @override
+  String get contentsAccessRental => 'Location';
+
+  @override
+  String get contentsMaturityAll => 'Tout public';
+
+  @override
+  String get contentsVideoRoleMain => 'Principale';
+
+  @override
+  String get contentsVideoRoleTrailer => 'Bande-annonce';
+
+  @override
+  String get contentsVideoRolePreview => 'Aperçu';
+
+  @override
+  String get contentsVideoRoleRecap => 'Résumé';
+
+  @override
+  String get contentsVideoReady => 'Prête';
+
+  @override
+  String get contentsVideoFailed => 'Échec';
+
+  @override
+  String get contentsVideoNone => 'Aucune vidéo';
+
+  @override
+  String get contentsVideoProcessing => 'En traitement';
+
+  @override
+  String get contentsSourceSubscription => 'Abonnements';
+
+  @override
+  String get contentsSourceRental => 'Locations';
+
+  @override
+  String get contentsSourceAdvertising => 'Publicité';
+
+  @override
+  String get dashboardTitle => 'Vue d\'ensemble';
+
+  @override
+  String get dashboardSubtitle =>
+      'Les chiffres clés de la plateforme en temps réel';
+
+  @override
+  String get dashboardUsers => 'Utilisateurs';
+
+  @override
+  String dashboardActiveUsers(String count) {
+    return '$count actifs';
+  }
+
+  @override
+  String get dashboardProducers => 'Producteurs';
+
+  @override
+  String get dashboardContents => 'Contenus';
+
+  @override
+  String dashboardPublished(String count) {
+    return '$count publiés';
+  }
+
+  @override
+  String get dashboardViews => 'Vues totales';
+
+  @override
+  String get dashboardWatchTime => 'Temps de visionnage';
+
+  @override
+  String get dashboardSubscriptions => 'Abonnements actifs';
+
+  @override
+  String get dashboardRentals => 'Locations';
+
+  @override
+  String get dashboardRecentUsers => 'Derniers inscrits';
+
+  @override
+  String get dashboardRecentContents => 'Derniers contenus';
+
+  @override
+  String get dashboardNoUsers => 'Aucun inscrit pour le moment';
+
+  @override
+  String get dashboardNoContents => 'Aucun contenu pour le moment';
+
+  @override
+  String get dashboardSeeAll => 'Tout voir';
+
+  @override
+  String get dashboardPublicationRate => 'Taux de publication';
+
+  @override
+  String get dashboardActivationRate => 'Taux d\'activation';
+
+  @override
+  String get producersTitle => 'Producteurs';
+
+  @override
+  String get producersSubtitle =>
+      'Maisons de production, vérification et équipes';
+
+  @override
+  String get producersAdd => 'Nouveau producteur';
+
+  @override
+  String get producersSearchHint => 'Rechercher par nom…';
+
+  @override
+  String get producersColumnProducer => 'Producteur';
+
+  @override
+  String get producersColumnVerified => 'Vérification';
+
+  @override
+  String get producersVerified => 'Vérifié';
+
+  @override
+  String get producersNotVerified => 'Non vérifié';
+
+  @override
+  String get producersVerify => 'Vérifier';
+
+  @override
+  String get producersUnverify => 'Retirer la vérification';
+
+  @override
+  String get producersVerifiedSuccess => 'Producteur vérifié';
+
+  @override
+  String get producersUnverifiedSuccess => 'Vérification retirée';
+
+  @override
+  String get producersEmpty => 'Aucun producteur trouvé';
+
+  @override
+  String get producersCreateTitle => 'Nouveau producteur';
+
+  @override
+  String producersEditTitle(String name) {
+    return 'Modifier $name';
+  }
+
+  @override
+  String get producersOriginCountry => 'Pays d\'origine';
+
+  @override
+  String get producersContact => 'Contact';
+
+  @override
+  String get producersCreated => 'Producteur créé';
+
+  @override
+  String get producersUpdated => 'Producteur modifié';
+
+  @override
+  String get producersSlug => 'Slug';
+
+  @override
+  String get producersContents => 'Contenus';
+
+  @override
+  String producersTeam(int count) {
+    return 'Équipe ($count)';
+  }
+
+  @override
+  String get producersNoMembers => 'Aucun membre dans l\'équipe';
+
+  @override
+  String get producersAddMember => 'Ajouter un membre';
+
+  @override
+  String get producersMemberLastName => 'Nom';
+
+  @override
+  String get producersMemberFirstName => 'Prénoms';
+
+  @override
+  String get producersMemberAdded => 'Membre ajouté';
+
+  @override
+  String get producersMemberRemoved => 'Membre retiré';
+
+  @override
+  String get producersRemoveMember => 'Retirer le membre';
+
+  @override
+  String get producersRemoveMemberTitle => 'Retirer ce membre ?';
+
+  @override
+  String producersRemoveMemberMessage(String name) {
+    return '$name sera retiré de l\'équipe du producteur.';
+  }
+
+  @override
+  String get producersOwnerHint =>
+      'Le propriétaire est désigné via un accès dédié et remplace le propriétaire actuel.';
+
+  @override
+  String get producersRoleOwner => 'Propriétaire';
+
+  @override
+  String get producersRoleManager => 'Manager';
+
+  @override
+  String get producersRoleAccountant => 'Comptable';
+
+  @override
+  String get producersRoleViewer => 'Lecteur';
+
+  @override
+  String get revenuesTitle => 'Revenus';
+
+  @override
+  String get revenuesSubtitle =>
+      'Chiffre d\'affaires, répartition et reversements aux producteurs';
+
+  @override
+  String get revenuesTabOverview => 'Vue d\'ensemble';
+
+  @override
+  String get revenuesTabProducers => 'Producteurs';
+
+  @override
+  String get revenuesTabPayouts => 'Reversements';
+
+  @override
+  String get revenuesTotalGross => 'Chiffre d\'affaires';
+
+  @override
+  String get revenuesProducerShare => 'Part producteurs';
+
+  @override
+  String get revenuesPlatformShare => 'Part plateforme';
+
+  @override
+  String get revenuesPendingPayouts => 'Reversements en attente';
+
+  @override
+  String revenuesPendingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reversements',
+      one: '1 reversement',
+      zero: 'Aucun reversement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get revenuesMonthlyTitle => 'Évolution mensuelle';
+
+  @override
+  String get revenuesMonthlySubtitle => 'Revenus bruts par source';
+
+  @override
+  String get revenuesBySourceTitle => 'Répartition par source';
+
+  @override
+  String get revenuesNoData => 'Aucune donnée de revenus pour le moment';
+
+  @override
+  String get revenuesSourceSubscription => 'Abonnements';
+
+  @override
+  String get revenuesSourceRental => 'Locations';
+
+  @override
+  String get revenuesSourceAdvertising => 'Publicité';
+
+  @override
+  String get revenuesProducersTitle => 'Revenus par producteur';
+
+  @override
+  String get revenuesNoProducers => 'Aucun revenu producteur';
+
+  @override
+  String get revenuesColProducer => 'Producteur';
+
+  @override
+  String get revenuesColGross => 'CA brut';
+
+  @override
+  String get revenuesColProducerShare => 'Part producteur';
+
+  @override
+  String get revenuesColPlatformShare => 'Part plateforme';
+
+  @override
+  String get revenuesColSource => 'Source';
+
+  @override
+  String get revenuesColPeriod => 'Période';
+
+  @override
+  String get revenuesColAmount => 'Montant';
+
+  @override
+  String get revenuesNoPayouts =>
+      'Aucun reversement ne correspond à ces filtres';
+
+  @override
+  String get revenuesFilterStatus => 'Statut';
+
+  @override
+  String get revenuesFilterProducer => 'Producteur';
+
+  @override
+  String get revenuesStatusPending => 'En attente';
+
+  @override
+  String get revenuesStatusCalculated => 'Calculé';
+
+  @override
+  String get revenuesStatusApproved => 'Approuvé';
+
+  @override
+  String get revenuesStatusPaid => 'Payé';
+
+  @override
+  String get revenuesStatusDisputed => 'Contesté';
+
+  @override
+  String get revenuesActionApprove => 'Approuver';
+
+  @override
+  String get revenuesActionPay => 'Marquer payé';
+
+  @override
+  String get revenuesActionDispute => 'Contester';
+
+  @override
+  String get revenuesActionDetails => 'Voir le détail';
+
+  @override
+  String get revenuesApproveTitle => 'Approuver ce reversement ?';
+
+  @override
+  String revenuesApproveMessage(String amount, String producer) {
+    return 'Le reversement de $amount à $producer sera validé pour paiement.';
+  }
+
+  @override
+  String get revenuesDisputeTitle => 'Contester ce reversement ?';
+
+  @override
+  String get revenuesDisputeMessage =>
+      'Le reversement sera bloqué jusqu\'à résolution du litige.';
+
+  @override
+  String get revenuesPayTitle => 'Marquer comme payé';
+
+  @override
+  String revenuesPayMessage(String amount, String producer) {
+    return 'Confirmez le paiement de $amount à $producer.';
+  }
+
+  @override
+  String get revenuesPaymentRef => 'Référence du virement (optionnel)';
+
+  @override
+  String get revenuesApproved => 'Reversement approuvé';
+
+  @override
+  String get revenuesPaid => 'Reversement marqué comme payé';
+
+  @override
+  String get revenuesDisputed => 'Reversement contesté';
+
+  @override
+  String revenuesPayoutTitle(String producer) {
+    return 'Reversement — $producer';
+  }
+
+  @override
+  String get revenuesGross => 'CA brut';
+
+  @override
+  String get revenuesPlatformPart => 'Part plateforme';
+
+  @override
+  String get revenuesProducerPart => 'Part producteur';
+
+  @override
+  String get revenuesWatchMinutes => 'Minutes visionnées';
+
+  @override
+  String get revenuesRentals => 'Locations';
+
+  @override
+  String get revenuesPaidAt => 'Payé le';
+
+  @override
+  String revenuesDetailsByContent(int count) {
+    return 'Détail par contenu ($count)';
+  }
+
+  @override
+  String revenuesDetailMinutes(String value) {
+    return '$value min';
+  }
+
+  @override
+  String revenuesDetailRentals(int count) {
+    return '$count locations';
+  }
+
+  @override
+  String revenuesDetailAds(int count) {
+    return '$count impressions pub';
+  }
+
+  @override
+  String revenuesPeriod(String start, String end) {
+    return '$start → $end';
+  }
+
+  @override
+  String revenuesPlatformPct(String pct, String amount) {
+    return '$pct — $amount';
+  }
+
+  @override
+  String get teamTitle => 'Équipe admin';
+
+  @override
+  String get teamSubtitle => 'Gérez les accès au tableau de bord';
+
+  @override
+  String get teamTabMembers => 'Membres';
+
+  @override
+  String get teamTabInvitations => 'Invitations';
+
+  @override
+  String get teamInvite => 'Inviter un membre';
+
+  @override
+  String get teamSearchHint => 'Rechercher un membre…';
+
+  @override
+  String get teamNoMembers => 'Aucun membre trouvé';
+
+  @override
+  String get teamNoInvitations => 'Aucune invitation en attente';
+
+  @override
+  String get teamColMember => 'Membre';
+
+  @override
+  String get teamColLastLogin => 'Dernière connexion';
+
+  @override
+  String get teamNever => 'Jamais';
+
+  @override
+  String get teamChangeRole => 'Changer le rôle';
+
+  @override
+  String get teamDeactivate => 'Désactiver';
+
+  @override
+  String get teamReactivate => 'Réactiver';
+
+  @override
+  String get teamRemove => 'Retirer';
+
+  @override
+  String get teamRemoveTitle => 'Retirer ce membre ?';
+
+  @override
+  String teamRemoveMessage(String name) {
+    return '$name perdra l\'accès au tableau de bord admin.';
+  }
+
+  @override
+  String get teamDeactivateTitle => 'Désactiver ce membre ?';
+
+  @override
+  String teamDeactivateMessage(String name) {
+    return '$name ne pourra plus se connecter tant qu\'il n\'est pas réactivé.';
+  }
+
+  @override
+  String get teamRoleUpdated => 'Rôle mis à jour';
+
+  @override
+  String get teamMemberUpdated => 'Membre mis à jour';
+
+  @override
+  String get teamMemberRemoved => 'Membre retiré';
+
+  @override
+  String get teamInviteTitle => 'Inviter un membre';
+
+  @override
+  String get teamInviteSubtitle => 'Un email d\'invitation sera envoyé';
+
+  @override
+  String get teamInviteSend => 'Envoyer l\'invitation';
+
+  @override
+  String get teamInviteSent => 'Invitation envoyée';
+
+  @override
+  String get teamCancelInvitation => 'Annuler l\'invitation';
+
+  @override
+  String get teamCancelInvitationTitle => 'Annuler cette invitation ?';
+
+  @override
+  String teamCancelInvitationMessage(String email) {
+    return '$email ne pourra plus utiliser ce lien.';
+  }
+
+  @override
+  String get teamInvitationCancelled => 'Invitation annulée';
+
+  @override
+  String get teamInvitationExpired => 'Expirée';
+
+  @override
+  String teamInvitationExpires(String date) {
+    return 'Expire le $date';
+  }
+
+  @override
+  String teamInvitedBy(String name) {
+    return 'Invité par $name';
+  }
+
+  @override
+  String get usersTitle => 'Utilisateurs';
+
+  @override
+  String get usersSubtitle =>
+      'Gérez les comptes abonnés, leurs essais et leurs accès';
+
+  @override
+  String get usersSearchHint => 'Rechercher par nom ou email…';
+
+  @override
+  String get usersColumnUser => 'Utilisateur';
+
+  @override
+  String get usersColumnTrial => 'Essai';
+
+  @override
+  String get usersColumnSignedUp => 'Inscrit le';
+
+  @override
+  String get usersFilterStatus => 'Statut';
+
+  @override
+  String get usersFilterTrial => 'Essai';
+
+  @override
+  String get usersEmpty => 'Aucun utilisateur trouvé';
+
+  @override
+  String get usersNoName => 'Sans nom';
+
+  @override
+  String get usersActionDetails => 'Voir le détail';
+
+  @override
+  String get usersActionActivate => 'Activer';
+
+  @override
+  String get usersActionDeactivate => 'Désactiver';
+
+  @override
+  String get usersActionExtendTrial => 'Prolonger l\'essai';
+
+  @override
+  String usersActivateTitle(String name) {
+    return 'Activer $name ?';
+  }
+
+  @override
+  String usersDeactivateTitle(String name) {
+    return 'Désactiver $name ?';
+  }
+
+  @override
+  String get usersActivateMessage =>
+      'L\'utilisateur pourra à nouveau se connecter.';
+
+  @override
+  String get usersDeactivateMessage =>
+      'L\'utilisateur ne pourra plus se connecter tant que son compte est désactivé.';
+
+  @override
+  String get usersActivated => 'Utilisateur activé';
+
+  @override
+  String get usersDeactivated => 'Utilisateur désactivé';
+
+  @override
+  String get usersExtendTrialTitle => 'Prolonger l\'essai';
+
+  @override
+  String usersExtendTrialFor(String name) {
+    return 'Pour $name';
+  }
+
+  @override
+  String get usersExtendTrialDays => 'Nombre de jours';
+
+  @override
+  String get usersExtendTrialDaysError => 'Saisissez un nombre entre 1 et 365';
+
+  @override
+  String get usersExtendTrialSubmit => 'Prolonger';
+
+  @override
+  String usersTrialExtended(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Essai prolongé de $days jours',
+      one: 'Essai prolongé d\'1 jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get usersId => 'Identifiant';
+
+  @override
+  String get usersEmailVerified => 'Email vérifié';
+
+  @override
+  String get usersTrialEnd => 'Fin de l\'essai';
+
+  @override
+  String get usersSignedUpAt => 'Inscrit le';
+
+  @override
+  String get usersLastSignIn => 'Dernière connexion';
+
+  @override
+  String get usersPayments => 'Paiements';
+
+  @override
+  String get usersSubscription => 'Abonnement';
+
+  @override
+  String usersSubscriptionExpires(String date) {
+    return 'Expire le $date';
+  }
+
+  @override
+  String usersProfiles(int count) {
+    return 'Profils ($count)';
+  }
+
+  @override
+  String get usersProfilePrimary => 'Principal';
+
+  @override
+  String get usersProfileChild => 'Enfant';
+
+  @override
+  String get usersNoSubscription => 'Aucun abonnement actif';
+}

@@ -1,0 +1,34 @@
+{
+  "dashboardTitle": "Vue d'ensemble",
+  "dashboardSubtitle": "Les chiffres clés de la plateforme en temps réel",
+  "dashboardUsers": "Utilisateurs",
+  "dashboardActiveUsers": "{count} actifs",
+  "@dashboardActiveUsers": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardProducers": "Producteurs",
+  "dashboardContents": "Contenus",
+  "dashboardPublished": "{count} publiés",
+  "@dashboardPublished": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardViews": "Vues totales",
+  "dashboardWatchTime": "Temps de visionnage",
+  "dashboardSubscriptions": "Abonnements actifs",
+  "dashboardRentals": "Locations",
+  "dashboardRecentUsers": "Derniers inscrits",
+  "dashboardRecentContents": "Derniers contenus",
+  "dashboardNoUsers": "Aucun inscrit pour le moment",
+  "dashboardNoContents": "Aucun contenu pour le moment",
+  "dashboardSeeAll": "Tout voir",
+  "dashboardPublicationRate": "Taux de publication",
+  "dashboardActivationRate": "Taux d'activation"
+}

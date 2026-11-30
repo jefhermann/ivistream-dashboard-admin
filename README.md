@@ -1,16 +1,50 @@
-# ivistream_dashboard_admin
+# IviStream Admin
 
-A new Flutter project.
+Back-office web (Flutter Web) de la plateforme IviStream.
 
-## Getting Started
+L'architecture fait foi dans [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) :
+`app → features → shared → core`, Riverpod 3, auto_route, Dio + Retrofit, `Result` (fpdart), envied, l10n ARB.
 
-This project is a starting point for a Flutter application.
+> Flutter 3.47+ : Material vient du package **`material_ui`** (`import 'package:material_ui/material_ui.dart'`),
+> plus de `package:flutter/material.dart` dans le code applicatif.
 
-A few resources to get you started if this is your first Flutter project:
+## Démarrer
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+```bash
+cp .env.example .env               # API_URL=http://localhost:3000/api
+flutter pub get
+dart run tool/l10n_merge.dart && flutter gen-l10n
+dart run build_runner build -d     # retrofit, auto_route, envied, flutter_gen
+flutter run -d chrome
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+`--dart-define=API_URL=...` reste prioritaire sur `.env`.
+
+## Traductions
+
+Chaque feature a son fragment dans `lib/l10n/fragments/<feature>.<locale>.json` (clés préfixées par la feature).
+`tool/l10n_merge.dart` les fusionne dans `app_fr.arb` / `app_en.arb` (ne pas éditer ces deux fichiers à la main).
+
+## Nouvelle feature
+
+```bash
+mason get
+mason make feature --name <nom> --package ivistream_dashboard_admin
+```
+
+La route est ajoutée dans `lib/src/app/router/routes/common_routes.dart` (marqueur `// mason:routes`).
+Pour un onglet du tableau de bord, la déplacer dans `dashboard_routes.dart` et l'ajouter au menu
+(`DashboardShellScreen`).
+
+## Qualité
+
+```bash
+flutter analyze
+flutter test
+```
+
+## Déploiement
+
+GitHub Actions (`.github/workflows/firebase-hosting-merge.yml`) : analyse + tests sur chaque PR,
+build `--release --no-source-maps` et déploiement Firebase Hosting sur `main` (prod) et `staging`.
+La variable de dépôt `API_URL` alimente `.env` et `--dart-define`.

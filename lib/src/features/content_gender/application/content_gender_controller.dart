@@ -1,59 +1,28 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'dart:async';
 
-import '../../../common/common.dart';
-import '../content_gender.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-class ContentGenderController extends StateNotifier<AsyncValue<void>> {
-  final ContentGenderRepository _repo;
+import 'package:ivistream_dashboard_admin/src/core/core.dart';
+import 'package:ivistream_dashboard_admin/src/features/content_gender/application/content_gender_providers.dart';
+import 'package:ivistream_dashboard_admin/src/features/content_gender/data/data.dart';
 
-  ContentGenderController(this._repo) : super(const AsyncValue.data(null));
-}
-
-class ContentGenderListNotifier extends AsyncNotifier<ContentGenderListState> {
+class ContentGenderController extends AsyncNotifier<void> {
   @override
-  Future<ContentGenderListState> build() async {
-    final filter = ref.watch(contentGenderFilterProvider);
-    final repo = ref.read(contentGenderRepositoryProvider);
+  FutureOr<void> build() {}
 
-    final result = await repo.getGenres(page: filter.page, query: filter.search);
+  Future<void> create(String name) => _run(() async {
+    (await ref.read(contentGenderRepositoryProvider).create(GenreModel(name: name.trim()))).getOrThrow();
+  });
 
-    return ContentGenderListState(
-      genders: result.items ?? [],
-      pagination: result.pagination,
-    );
+  Future<void> updateGenre(String id, {String? name, bool? isActive}) => _run(() async {
+    final body = GenreModel(name: name?.trim(), isActive: isActive);
+    (await ref.read(contentGenderRepositoryProvider).update(id, body)).getOrThrow();
+  });
+
+  Future<void> _run(Future<void> Function() action) async {
+    if (state.isLoading) return;
+    state = const AsyncLoading();
+    state = await AsyncValue.guard(action);
+    if (!state.hasError) ref.invalidate(genresProvider);
   }
-
-  // Action : Création
-  Future<bool> createContentGender({required String name}) async {
-    try {
-      final repo = ref.read(contentGenderRepositoryProvider);
-      await repo.addGenres(GenreModel(name: name));
-
-      ref.invalidate(contentGenderFilterProvider);
-      return true;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  // Action : Mise à jour
-  Future<bool> updateContentGender(String id, {String? name, bool? isActive}) async {
-    try {
-      final repo = ref.read(contentGenderRepositoryProvider);
-      await repo.updateGenre(id,GenreModel(name: name, isActive: isActive));
-
-      // On rafraîchit la liste
-      ref.invalidate(contentGenderFilterProvider);
-      return true;
-    } catch (e) {
-      return false;
-    }
-  }
-}
-
-class ContentGenderListState {
-  final List<GenreModel> genders;
-  final PaginationModel? pagination;
-
-  ContentGenderListState({this.genders = const [], this.pagination});
 }

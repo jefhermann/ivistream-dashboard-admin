@@ -1,69 +1,19 @@
-import 'package:dio/dio.dart';
+import 'package:fpdart/fpdart.dart';
 
-import '../../../../common/common.dart';
-import '../../person.dart';
+import 'package:ivistream_dashboard_admin/src/core/core.dart';
+import 'package:ivistream_dashboard_admin/src/features/person/data/api/api.dart';
+import 'package:ivistream_dashboard_admin/src/features/person/data/models/models.dart';
 
 class PersonRepository {
-// On injecte l'API, pas Dio directement !
-  final PersonApi _api;
-
   PersonRepository(this._api);
 
-  Future<DataResponse<PersonModel>> getPersons({String? query, int? page}) async {
-    try {
-      final response = await _api.getPersons(query, page, 10);
+  final PersonApi _api;
 
-      if (response.hasError == true) {
-        throw Exception(response.message);
-      }
+  Future<Result<Paginated<PersonModel>>> getAll({String? search, int page = 1, int limit = 20}) =>
+      safeApiCall(() => _api.getPersons(search, page, limit), (r) => r.paginated);
 
-      return response;
-    } on DioException catch (e) {
-      if (e.response != null && e.response!.data != null) {
-        final message = e.response!.data['message'];
-        throw Exception(message ?? "Une erreur inconnue est survenue");
-      }
-      throw Exception("Problème de connexion internet");
-    }
-  }
+  Future<Result<Unit>> create(PersonModel person) => safeApiCall(() => _api.createPerson(person), (_) => unit);
 
-  Future<bool> addPerson(PersonModel body) async {
-    try {
-      final response = await _api.addPerson(body);
-
-      bool value = !response.hasError!;
-
-      if (response.hasError == true) {
-        throw Exception(response.message);
-      }
-
-      return value;
-    } on DioException catch (e) {
-      if (e.response != null && e.response!.data != null) {
-        final message = e.response!.data['message'];
-        throw Exception(message ?? "Une erreur inconnue est survenue");
-      }
-      throw Exception("Problème de connexion internet");
-    }
-  }
-
-  Future<bool> updatePerson(String id, PersonModel model) async {
-    try {
-      final response = await _api.updatePerson(model, id);
-
-      bool value = !response.hasError!;
-
-      if (response.hasError == true) {
-        throw Exception(response.message);
-      }
-
-      return value;
-    } on DioException catch (e) {
-      if (e.response != null && e.response!.data != null) {
-        final message = e.response!.data['message'];
-        throw Exception(message ?? "Une erreur inconnue est survenue");
-      }
-      throw Exception("Problème de connexion internet");
-    }
-  }
+  Future<Result<Unit>> update(String id, PersonModel person) =>
+      safeApiCall(() => _api.updatePerson(id, person), (_) => unit);
 }

@@ -1,67 +1,19 @@
-import 'package:dio/dio.dart';
+import 'package:fpdart/fpdart.dart';
 
-import '../../../../common/common.dart';
-import '../../country.dart';
+import 'package:ivistream_dashboard_admin/src/core/core.dart';
+import 'package:ivistream_dashboard_admin/src/features/country/data/api/api.dart';
+import 'package:ivistream_dashboard_admin/src/features/country/data/models/models.dart';
 
 class CountryRepository {
-// On injecte l'API, pas Dio directement !
-  final CountryApi _api;
-
   CountryRepository(this._api);
 
-  Future<DataResponse<CountryModel>> getCountries({String? query, int? page}) async {
-    try {
-      final response = await _api.getCountries(query, page, 10);
+  final CountryApi _api;
 
-      if (response.hasError == true) {
-        throw Exception(response.message);
-      }
+  Future<Result<Paginated<CountryModel>>> getAll({String? search, int page = 1, int limit = 20}) =>
+      safeApiCall(() => _api.getCountries(search, page, limit), (r) => r.paginated);
 
-      return response;
-    } on DioException catch (e) {
-      if (e.response != null && e.response!.data != null) {
-        final message = e.response!.data['message'];
-        throw Exception(message ?? "Une erreur inconnue est survenue");
-      }
-      throw Exception("Problème de connexion internet");
-    }
-  }
+  Future<Result<Unit>> create(CountryModel country) => safeApiCall(() => _api.createCountry(country), (_) => unit);
 
-  Future<CountryModel?> addCountry(CountryModel country) async {
-    try {
-      final response = await _api.createCountry(country);
-
-      if (response.hasError == true) {
-        throw Exception(response.message);
-      }
-
-      return response.item;
-    } on DioException catch (e) {
-      if (e.response != null && e.response!.data != null) {
-        final message = e.response!.data['message'];
-        throw Exception(message ?? "Une erreur inconnue est survenue");
-      }
-      throw Exception("Problème de connexion internet");
-    }
-  }
-
-  Future<bool> updateCountry(String id, CountryModel body) async {
-    try {
-      final response = await _api.updateCountry(body, id);
-
-      bool value = !response.hasError!;
-
-      if (response.hasError == true) {
-        throw Exception(response.message);
-      }
-
-      return value;
-    } on DioException catch (e) {
-      if (e.response != null && e.response!.data != null) {
-        final message = e.response!.data['message'];
-        throw Exception(message ?? "Une erreur inconnue est survenue");
-      }
-      throw Exception("Problème de connexion internet");
-    }
-  }
+  Future<Result<Unit>> update(String code, CountryModel country) =>
+      safeApiCall(() => _api.updateCountry(code, country), (_) => unit);
 }

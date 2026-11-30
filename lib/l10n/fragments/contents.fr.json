@@ -1,0 +1,148 @@
+{
+  "contentsAccess": "Accès",
+  "contentsActors": "Acteurs",
+  "contentsAddEpisode": "Ajouter un épisode",
+  "contentsAddPreview": "Ajouter un aperçu",
+  "contentsAddSeason": "Ajouter une saison",
+  "contentsAddSubtitle": "Renseignez les informations du film ou de la série",
+  "contentsAddTitle": "Nouveau contenu",
+  "contentsAddTrailer": "Ajouter une bande-annonce",
+  "contentsAddVideo": "Ajouter la vidéo",
+  "contentsArchive": "Archiver",
+  "contentsArchiveMessage": "Le contenu ne sera plus visible par les utilisateurs.",
+  "contentsArchiveTitle": "Archiver « {title} » ?",
+  "@contentsArchiveTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "contentsArchived": "Contenu archivé",
+  "contentsAvailability": "Zone de disponibilité",
+  "contentsAvailabilityExclusive": "Exclusif à certains pays",
+  "contentsAvailabilityGlobal": "Disponible partout",
+  "contentsBack": "Retour",
+  "contentsBanner": "Bannière",
+  "contentsColumnContent": "Contenu",
+  "contentsCreated": "Contenu créé avec succès",
+  "contentsDirectors": "Réalisation",
+  "contentsEditTitle": "Modifier le contenu",
+  "contentsEmpty": "Aucun contenu pour le moment",
+  "contentsEpisodeCount": "{count, plural, =0{Aucun épisode} =1{1 épisode} other{{count} épisodes}}",
+  "@contentsEpisodeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentsEpisodeFillFirst": "Renseignez le numéro et le titre de l'épisode pour pouvoir envoyer la vidéo.",
+  "contentsEpisodeNumber": "Numéro d'épisode",
+  "contentsEpisodeTitle": "Titre de l'épisode",
+  "contentsMainVideo": "Vidéo principale",
+  "contentsMaturity": "Public cible",
+  "contentsNew": "Nouveau contenu",
+  "contentsNewPerson": "Nouvelle personne",
+  "contentsNewPersonHint": "Ajoutez-la ensuite au casting",
+  "contentsNoRentalPrice": "Aucun prix de location défini",
+  "contentsNoRevenue": "Aucun revenu enregistré pour le moment",
+  "contentsNoSeason": "Aucune saison pour le moment",
+  "contentsNoVideo": "Aucune vidéo pour le moment",
+  "contentsOriginCountry": "Pays d'origine",
+  "contentsPayoutLine": "{minutes} min · {rentals} locations",
+  "@contentsPayoutLine": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "rentals": {
+        "type": "String"
+      }
+    }
+  },
+  "contentsPersonBio": "Biographie",
+  "contentsPersonCreated": "Personne créée",
+  "contentsPoster": "Affiche",
+  "contentsPreviews": "Aperçus",
+  "contentsProducer": "Producteur",
+  "contentsPublish": "Publier",
+  "contentsPublishMessage": "Le contenu sera visible par les utilisateurs.",
+  "contentsPublishTitle": "Publier « {title} » ?",
+  "@contentsPublishTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "contentsPublished": "Contenu publié",
+  "contentsPublishedAt": "Publié le",
+  "contentsReleaseYear": "Année de sortie",
+  "contentsRentalPrice": "Prix de location",
+  "contentsRentalPriceValue": "Prix de location : {price}",
+  "@contentsRentalPriceValue": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "contentsRentals": "Locations",
+  "contentsSearchHint": "Rechercher par titre…",
+  "contentsSeasonCreated": "Saison créée",
+  "contentsSeasonLabel": "Saison {number}",
+  "@contentsSeasonLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "contentsSeasonNumber": "Numéro de saison",
+  "contentsSectionCast": "Casting",
+  "contentsSectionDistribution": "Diffusion",
+  "contentsSectionGeneral": "Informations générales",
+  "contentsSectionInfo": "Informations",
+  "contentsSectionPromo": "Bandes-annonces & aperçus",
+  "contentsSectionRevenue": "Revenus & location",
+  "contentsSectionSeasons": "Saisons & épisodes",
+  "contentsSectionVisuals": "Visuels",
+  "contentsStatAverage": "moy. {value}",
+  "@contentsStatAverage": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "contentsStatCompletion": "Taux de complétion",
+  "contentsStatViewers": "Spectateurs uniques",
+  "contentsStatViews": "Vues totales",
+  "contentsStatWatchTime": "Temps de visionnage",
+  "contentsSynopsis": "Synopsis",
+  "contentsTitle": "Titre",
+  "contentsTitleOptional": "Titre (optionnel)",
+  "contentsTotalEarned": "Total reversé",
+  "contentsTrailers": "Bandes-annonces",
+  "contentsType": "Type",
+  "contentsUnknownPeriod": "Période inconnue",
+  "contentsVideoFile": "Fichier vidéo",
+  "contentsVideoTitleOptional": "Titre (optionnel)",
+  "contentsVideoUploaded": "Vidéo envoyée et prête",
+  "contentsAccessFree": "Gratuit",
+  "contentsAccessPremium": "Premium",
+  "contentsAccessRental": "Location",
+  "contentsMaturityAll": "Tout public",
+  "contentsVideoRoleMain": "Principale",
+  "contentsVideoRoleTrailer": "Bande-annonce",
+  "contentsVideoRolePreview": "Aperçu",
+  "contentsVideoRoleRecap": "Résumé",
+  "contentsVideoReady": "Prête",
+  "contentsVideoFailed": "Échec",
+  "contentsVideoNone": "Aucune vidéo",
+  "contentsVideoProcessing": "En traitement",
+  "contentsSourceSubscription": "Abonnements",
+  "contentsSourceRental": "Locations",
+  "contentsSourceAdvertising": "Publicité"
+}

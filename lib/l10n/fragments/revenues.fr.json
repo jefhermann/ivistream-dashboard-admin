@@ -1,0 +1,145 @@
+{
+  "revenuesTitle": "Revenus",
+  "revenuesSubtitle": "Chiffre d'affaires, répartition et reversements aux producteurs",
+  "revenuesTabOverview": "Vue d'ensemble",
+  "revenuesTabProducers": "Producteurs",
+  "revenuesTabPayouts": "Reversements",
+  "revenuesTotalGross": "Chiffre d'affaires",
+  "revenuesProducerShare": "Part producteurs",
+  "revenuesPlatformShare": "Part plateforme",
+  "revenuesPendingPayouts": "Reversements en attente",
+  "revenuesPendingCount": "{count, plural, =0{Aucun reversement} =1{1 reversement} other{{count} reversements}}",
+  "@revenuesPendingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "revenuesMonthlyTitle": "Évolution mensuelle",
+  "revenuesMonthlySubtitle": "Revenus bruts par source",
+  "revenuesBySourceTitle": "Répartition par source",
+  "revenuesNoData": "Aucune donnée de revenus pour le moment",
+  "revenuesSourceSubscription": "Abonnements",
+  "revenuesSourceRental": "Locations",
+  "revenuesSourceAdvertising": "Publicité",
+  "revenuesProducersTitle": "Revenus par producteur",
+  "revenuesNoProducers": "Aucun revenu producteur",
+  "revenuesColProducer": "Producteur",
+  "revenuesColGross": "CA brut",
+  "revenuesColProducerShare": "Part producteur",
+  "revenuesColPlatformShare": "Part plateforme",
+  "revenuesColSource": "Source",
+  "revenuesColPeriod": "Période",
+  "revenuesColAmount": "Montant",
+  "revenuesNoPayouts": "Aucun reversement ne correspond à ces filtres",
+  "revenuesFilterStatus": "Statut",
+  "revenuesFilterProducer": "Producteur",
+  "revenuesStatusPending": "En attente",
+  "revenuesStatusCalculated": "Calculé",
+  "revenuesStatusApproved": "Approuvé",
+  "revenuesStatusPaid": "Payé",
+  "revenuesStatusDisputed": "Contesté",
+  "revenuesActionApprove": "Approuver",
+  "revenuesActionPay": "Marquer payé",
+  "revenuesActionDispute": "Contester",
+  "revenuesActionDetails": "Voir le détail",
+  "revenuesApproveTitle": "Approuver ce reversement ?",
+  "revenuesApproveMessage": "Le reversement de {amount} à {producer} sera validé pour paiement.",
+  "@revenuesApproveMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "producer": {
+        "type": "String"
+      }
+    }
+  },
+  "revenuesDisputeTitle": "Contester ce reversement ?",
+  "revenuesDisputeMessage": "Le reversement sera bloqué jusqu'à résolution du litige.",
+  "revenuesPayTitle": "Marquer comme payé",
+  "revenuesPayMessage": "Confirmez le paiement de {amount} à {producer}.",
+  "@revenuesPayMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "producer": {
+        "type": "String"
+      }
+    }
+  },
+  "revenuesPaymentRef": "Référence du virement (optionnel)",
+  "revenuesApproved": "Reversement approuvé",
+  "revenuesPaid": "Reversement marqué comme payé",
+  "revenuesDisputed": "Reversement contesté",
+  "revenuesPayoutTitle": "Reversement — {producer}",
+  "@revenuesPayoutTitle": {
+    "placeholders": {
+      "producer": {
+        "type": "String"
+      }
+    }
+  },
+  "revenuesGross": "CA brut",
+  "revenuesPlatformPart": "Part plateforme",
+  "revenuesProducerPart": "Part producteur",
+  "revenuesWatchMinutes": "Minutes visionnées",
+  "revenuesRentals": "Locations",
+  "revenuesPaidAt": "Payé le",
+  "revenuesDetailsByContent": "Détail par contenu ({count})",
+  "@revenuesDetailsByContent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "revenuesDetailMinutes": "{value} min",
+  "@revenuesDetailMinutes": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "revenuesDetailRentals": "{count} locations",
+  "@revenuesDetailRentals": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "revenuesDetailAds": "{count} impressions pub",
+  "@revenuesDetailAds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "revenuesPeriod": "{start} → {end}",
+  "@revenuesPeriod": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "revenuesPlatformPct": "{pct} — {amount}",
+  "@revenuesPlatformPct": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
+}

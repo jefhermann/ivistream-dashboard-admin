@@ -1,204 +1,105 @@
-import 'dart:async';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:flutter/foundation.dart' show immutable;
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:ivistream_dashboard_admin/src/core/core.dart';
+import 'package:ivistream_dashboard_admin/src/features/contents/application/content_uploader.dart';
+import 'package:ivistream_dashboard_admin/src/features/contents/application/contents_controller.dart';
+import 'package:ivistream_dashboard_admin/src/features/contents/data/data.dart';
+import 'package:hooks_riverpod/misc.dart' show FutureProviderFamily;
 
-import '../../../common/common.dart';
-import '../data/data.dart';
+final contentApiProvider = Provider<ContentApi>((ref) => ContentApi(ref.watch(dioProvider)));
 
-// 1. API Provider (Couche Réseau)
-final contentApiProvider = Provider<ContentApi>((ref) {
-  final dio = ref.watch(dioProvider);
-  return ContentApi(dio);
-});
+final contentsRepositoryProvider = Provider<ContentsRepository>(
+  (ref) => ContentsRepository(ref.watch(contentApiProvider)),
+);
 
-// 2. Repository Provider (Couche Données)
-final contentRepositoryProvider = Provider<ContentsRepository>((ref) {
-  final api = ref.watch(contentApiProvider);
-  return ContentsRepository(api);
-});
+/// Filtres de la liste des contenus.
+@immutable
+class ContentsFilter {
+  const ContentsFilter({this.page = 1, this.search, this.status, this.type});
 
-
-// ============================================================
-// Filter State
-// ============================================================
-
-class ContentsFilterState {
   final int page;
   final String? search;
+
+  /// draft | processing | published | archived
   final String? status;
+
+  /// movie | series | documentary | short
   final String? type;
 
-  ContentsFilterState({this.page = 1, this.search, this.status, this.type});
+  bool get hasFilters => search != null || status != null || type != null;
 
-  ContentsFilterState copyWith({
-    int? page,
-    String? search,
-    String? status,
-    String? type,
-    bool clearSearch = false,
-    bool clearStatus = false,
-    bool clearType = false,
-  }) {
-    return ContentsFilterState(
-      page: page ?? this.page,
-      search: clearSearch ? null : (search ?? this.search),
-      status: clearStatus ? null : (status ?? this.status),
-      type: clearType ? null : (type ?? this.type),
-    );
-  }
-}
-
-final contentsFilterProvider = StateProvider<ContentsFilterState>((ref) {
-  return ContentsFilterState();
-});
-
-// ============================================================
-// Contents List
-// ============================================================
-
-class ContentsListState {
-  final List<AdminContentModel> contents;
-  final PaginationModel? pagination;
-  final bool isLoading;
-  final String? error;
-
-  ContentsListState({this.contents = const [], this.pagination, this.isLoading = false, this.error});
-
-  ContentsListState copyWith({
-    List<AdminContentModel>? contents,
-    PaginationModel? pagination,
-    bool? isLoading,
-    String? error,
-  }) {
-    return ContentsListState(
-      contents: contents ?? this.contents,
-      pagination: pagination ?? this.pagination,
-      isLoading: isLoading ?? this.isLoading,
-      error: error,
-    );
-  }
-}
-
-class ContentsListNotifier extends StateNotifier<ContentsListState> {
-  final ContentsRepository _repo;
-
-  ContentsListNotifier(this._repo) : super(ContentsListState());
-
-  Future<void> loadContents({int page = 1, String? search, String? status, String? type}) async {
-    state = state.copyWith(isLoading: true, error: null);
-    try {
-      final result = await _repo.getContents(page: page, search: search, status: status, type: type);
-      state = state.copyWith(contents: result.contents, pagination: result.pagination, isLoading: false);
-    } catch (e) {
-      state = state.copyWith(isLoading: false, error: e.toString().replaceAll('Exception: ', ''));
-    }
-  }
-
-  Future<bool> publishContent(String contentId) async {
-    try {
-      await _repo.publishContent(contentId);
-      return true;
-    } catch (_) {
-      return false;
-    }
-  }
-
-  Future<bool?> archiveContent(String contentId) async {
-    try {
-      return await _repo.archiveContent(contentId);
-    } catch (_) {
-      return false;
-    }
-  }
-
-  Future<bool> createContent(CreateContentModel body) async {
-    try {
-      await _repo.createContent(body);
-      return true;
-    } catch (_) {
-      return false;
-    }
-  }
-}
-
-final contentsListProvider = StateNotifierProvider<ContentsListNotifier, ContentsListState>((ref) {
-  return ContentsListNotifier(ref.read(contentRepositoryProvider));
-});
-
-// ============================================================
-// Content Detail
-// ============================================================
-
-final contentDetailProvider = FutureProvider.family.autoDispose<AdminContentModel?, String>((ref, contentId) async {
-  final repo = ref.read(contentRepositoryProvider);
-  return await repo.getContentDetail(contentId);
-});
-
-final contentPayoutsProvider = FutureProvider.family.autoDispose<ContentPayoutSummary?, String>((ref, contentId) async{
-  final repo = ref.read(contentRepositoryProvider);
-  return await repo.getPayoutsContent(contentId);
-});
-
-final contentVideosProvider = FutureProvider.family.autoDispose<List<ContentVideoModel>?, String>((ref, contentId) async{
-  final repo = ref.read(contentRepositoryProvider);
-  return await repo.getContentVideos(contentId);
-});
-
-
-final contentSeasonsProvider = FutureProvider.family.autoDispose<List<SeasonModel>?, String>((ref, contentId) async{
-  final repo = ref.read(contentRepositoryProvider);
-  return await repo.getContentSeasonVideos(contentId);
-});
-
-
-final contentStatsProvider = FutureProvider.family.autoDispose<StatContentModel?, String>((ref, contentId) async{
-  final repo = ref.read(contentRepositoryProvider);
-  return await repo.getContentStats(contentId);
-});
-
-class ContentCreationController extends AsyncNotifier<void> {
   @override
-  FutureOr<void> build() {
-    return null; // État initial inactif
-  }
+  bool operator ==(Object other) =>
+      other is ContentsFilter &&
+      other.page == page &&
+      other.search == search &&
+      other.status == status &&
+      other.type == type;
 
-  Future<bool> createContent(CreateContentModel dto) async {
-    state = const AsyncValue.loading();
-
-    try {
-      final client = ref.read(contentRepositoryProvider);
-
-      // On envoie la Map générée par le DTO à Retrofit
-      await client.createContent(dto);
-
-      state = const AsyncValue.data(null);
-      return true; // Succès
-    } catch (e, stackTrace) {
-      state = AsyncValue.error(e, stackTrace);
-      return false; // Échec
-    }
-  }
-
-  Future<bool> updateContent(String id, CreateContentModel dto) async {
-    state = const AsyncValue.loading();
-
-    try {
-      final client = ref.read(contentRepositoryProvider);
-
-      // On envoie la Map générée par le DTO à Retrofit
-      await client.updateContent(id, dto);
-
-      state = const AsyncValue.data(null);
-      return true; // Succès
-    } catch (e, stackTrace) {
-      state = AsyncValue.error(e, stackTrace);
-      return false; // Échec
-    }
-  }
+  @override
+  int get hashCode => Object.hash(page, search, status, type);
 }
 
-// 4. Le Provider global du Controller (celui que tu vas consommer dans ton UI)
-final contentCreationControllerProvider =
-AsyncNotifierProvider<ContentCreationController, void>(() {
-  return ContentCreationController();
-});
+class ContentsFilterNotifier extends Notifier<ContentsFilter> {
+  @override
+  ContentsFilter build() => const ContentsFilter();
+
+  void search(String? value) => state = ContentsFilter(
+    search: (value?.trim().isEmpty ?? true) ? null : value!.trim(),
+    status: state.status,
+    type: state.type,
+  );
+
+  void setStatus(String? status) => state = ContentsFilter(search: state.search, status: status, type: state.type);
+
+  void setType(String? type) => state = ContentsFilter(search: state.search, status: state.status, type: type);
+
+  void goToPage(int page) =>
+      state = ContentsFilter(page: page, search: state.search, status: state.status, type: state.type);
+
+  void reset() => state = const ContentsFilter();
+}
+
+final contentsFilterProvider = NotifierProvider<ContentsFilterNotifier, ContentsFilter>(ContentsFilterNotifier.new);
+
+final FutureProvider<Paginated<AdminContentModel>> contentsProvider =
+    FutureProvider.autoDispose<Paginated<AdminContentModel>>((ref) async {
+      final f = ref.watch(contentsFilterProvider);
+      final result = await ref
+          .watch(contentsRepositoryProvider)
+          .getAll(page: f.page, search: f.search, status: f.status, type: f.type);
+      return result.getOrThrow();
+    });
+
+final FutureProviderFamily<AdminContentModel, String> contentDetailsProvider = FutureProvider.autoDispose
+    .family<AdminContentModel, String>(
+      (ref, id) async => (await ref.watch(contentsRepositoryProvider).getById(id)).getOrThrow(),
+    );
+
+final FutureProviderFamily<List<ContentVideoModel>, String> contentVideosProvider = FutureProvider.autoDispose
+    .family<List<ContentVideoModel>, String>(
+      (ref, id) async => (await ref.watch(contentsRepositoryProvider).getVideos(id)).getOrThrow(),
+    );
+
+final FutureProviderFamily<List<SeasonModel>, String> contentSeasonsProvider = FutureProvider.autoDispose
+    .family<List<SeasonModel>, String>(
+      (ref, id) async => (await ref.watch(contentsRepositoryProvider).getSeasons(id)).getOrThrow(),
+    );
+
+final FutureProviderFamily<StatContentModel, String> contentStatsProvider = FutureProvider.autoDispose
+    .family<StatContentModel, String>(
+      (ref, id) async => (await ref.watch(contentsRepositoryProvider).getStats(id)).getOrThrow(),
+    );
+
+final FutureProviderFamily<ContentPayoutSummaryModel?, String> contentPayoutsProvider = FutureProvider.autoDispose
+    .family<ContentPayoutSummaryModel?, String>(
+      (ref, id) async => (await ref.watch(contentsRepositoryProvider).getPayouts(id)).getOrThrow(),
+    );
+
+final AsyncNotifierProvider<ContentsController, void> contentsControllerProvider =
+    AsyncNotifierProvider.autoDispose<ContentsController, void>(ContentsController.new);
+
+final contentUploaderProvider = Provider<ContentUploader>(
+  (ref) => ContentUploader(ref.watch(contentsRepositoryProvider)),
+);

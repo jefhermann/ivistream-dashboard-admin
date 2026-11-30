@@ -1,28 +1,41 @@
-import 'dart:async';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:ivistream_dashboard_admin/src/core/core.dart';
+import 'package:ivistream_dashboard_admin/src/features/person/application/person_controller.dart';
+import 'package:ivistream_dashboard_admin/src/features/person/data/data.dart';
+import 'package:ivistream_dashboard_admin/src/shared/shared.dart';
+import 'package:hooks_riverpod/misc.dart' show FutureProviderFamily;
 
-import '../../../common/common.dart';
-import '../person.dart';
+final personApiProvider = Provider<PersonApi>((ref) => PersonApi(ref.watch(dioProvider)));
 
-// 1. API Provider (Couche Réseau)
-final personApiProvider = Provider<PersonApi>((ref) {
-  final dio = ref.watch(dioProvider);
-  return PersonApi(dio);
+final personRepositoryProvider = Provider<PersonRepository>((ref) => PersonRepository(ref.watch(personApiProvider)));
+
+class PersonQueryNotifier extends Notifier<PageQuery> {
+  @override
+  PageQuery build() => const PageQuery();
+
+  void search(String? value) => state = state.withSearch(value);
+  void goToPage(int page) => state = state.withPage(page);
+}
+
+final personQueryProvider = NotifierProvider<PersonQueryNotifier, PageQuery>(PersonQueryNotifier.new);
+
+final FutureProvider<Paginated<PersonModel>> personsProvider = FutureProvider.autoDispose<Paginated<PersonModel>>((
+  ref,
+) async {
+  final query = ref.watch(personQueryProvider);
+  final result = await ref
+      .watch(personRepositoryProvider)
+      .getAll(search: query.search, page: query.page, limit: query.limit);
+  return result.getOrThrow();
 });
 
-// 2. Repository Provider (Couche Données)
-final personRepositoryProvider = Provider<PersonRepository>((ref) {
-  final api = ref.watch(personApiProvider);
-  return PersonRepository(api);
-});
+/// Recherche pour les listes déroulantes (casting d'un contenu).
+final FutureProviderFamily<List<PersonModel>, String> personSearchProvider = FutureProvider.autoDispose
+    .family<List<PersonModel>, String>((ref, search) async {
+      final result = await ref.watch(personRepositoryProvider).getAll(search: search, limit: 30);
+      return result.getOrThrow().items;
+    });
 
-// 3. Controller Provider (Couche Logique)
-final personControllerProvider = StateNotifierProvider<PersonController, AsyncValue<void>>((ref) {
-  final repo = ref.watch(personRepositoryProvider);
-  return PersonController(repo);
-});
-
-final personListProvider = AsyncNotifierProvider<PersonListNotifier, PersonListState>(() {
-  return PersonListNotifier();
-});
+final AsyncNotifierProvider<PersonController, void> personControllerProvider =
+    AsyncNotifierProvider.autoDispose<PersonController, void>(PersonController.new);

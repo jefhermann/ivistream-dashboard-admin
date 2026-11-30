@@ -1,0 +1,70 @@
+{
+  "teamTitle": "Équipe admin",
+  "teamSubtitle": "Gérez les accès au tableau de bord",
+  "teamTabMembers": "Membres",
+  "teamTabInvitations": "Invitations",
+  "teamInvite": "Inviter un membre",
+  "teamSearchHint": "Rechercher un membre…",
+  "teamNoMembers": "Aucun membre trouvé",
+  "teamNoInvitations": "Aucune invitation en attente",
+  "teamColMember": "Membre",
+  "teamColLastLogin": "Dernière connexion",
+  "teamNever": "Jamais",
+  "teamChangeRole": "Changer le rôle",
+  "teamDeactivate": "Désactiver",
+  "teamReactivate": "Réactiver",
+  "teamRemove": "Retirer",
+  "teamRemoveTitle": "Retirer ce membre ?",
+  "teamRemoveMessage": "{name} perdra l'accès au tableau de bord admin.",
+  "@teamRemoveMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "teamDeactivateTitle": "Désactiver ce membre ?",
+  "teamDeactivateMessage": "{name} ne pourra plus se connecter tant qu'il n'est pas réactivé.",
+  "@teamDeactivateMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "teamRoleUpdated": "Rôle mis à jour",
+  "teamMemberUpdated": "Membre mis à jour",
+  "teamMemberRemoved": "Membre retiré",
+  "teamInviteTitle": "Inviter un membre",
+  "teamInviteSubtitle": "Un email d'invitation sera envoyé",
+  "teamInviteSend": "Envoyer l'invitation",
+  "teamInviteSent": "Invitation envoyée",
+  "teamCancelInvitation": "Annuler l'invitation",
+  "teamCancelInvitationTitle": "Annuler cette invitation ?",
+  "teamCancelInvitationMessage": "{email} ne pourra plus utiliser ce lien.",
+  "@teamCancelInvitationMessage": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "teamInvitationCancelled": "Invitation annulée",
+  "teamInvitationExpired": "Expirée",
+  "teamInvitationExpires": "Expire le {date}",
+  "@teamInvitationExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "teamInvitedBy": "Invité par {name}",
+  "@teamInvitedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

@@ -1,59 +1,28 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'dart:async';
 
-import '../../../common/common.dart';
-import '../country.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-class CountryController extends StateNotifier<AsyncValue<void>> {
-  final CountryRepository _repo;
+import 'package:ivistream_dashboard_admin/src/core/core.dart';
+import 'package:ivistream_dashboard_admin/src/features/country/application/country_providers.dart';
+import 'package:ivistream_dashboard_admin/src/features/country/data/data.dart';
 
-  CountryController(this._repo) : super(const AsyncValue.data(null));
-}
-
-class CountryListNotifier extends AsyncNotifier<CountryListState> {
+/// Actions sur les pays. L'écran écoute l'état avec `ref.listen`.
+class CountryController extends AsyncNotifier<void> {
   @override
-  Future<CountryListState> build() async {
-    final filter = ref.watch(countryFilterProvider);
-    final repo = ref.read(countryRepositoryProvider);
+  FutureOr<void> build() {}
 
-    final result = await repo.getCountries(page: filter.page, query: filter.search);
+  Future<void> create(CountryModel country) => _run(() async {
+    (await ref.read(countryRepositoryProvider).create(country)).getOrThrow();
+  });
 
-    return CountryListState(
-      country: result.items ?? [],
-      pagination: result.pagination,
-    );
+  Future<void> updateCountry(String code, CountryModel country) => _run(() async {
+    (await ref.read(countryRepositoryProvider).update(code, country)).getOrThrow();
+  });
+
+  Future<void> _run(Future<void> Function() action) async {
+    if (state.isLoading) return;
+    state = const AsyncLoading();
+    state = await AsyncValue.guard(action);
+    if (!state.hasError) ref.invalidate(countriesProvider);
   }
-
-  // Action : Création
-  Future<bool> createCountry({required CountryModel country}) async {
-    try {
-      final repo = ref.read(countryRepositoryProvider);
-      await repo.addCountry(country);
-
-      ref.invalidate(countryFilterProvider);
-      return true;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  // Action : Mise à jour
-  Future<bool> updateCountry(String id, {String? name, String? zone, bool? isActive, String? code}) async {
-    try {
-      final repo = ref.read(countryRepositoryProvider);
-      await repo.updateCountry(id, CountryModel(name: name, isActive: isActive, zone: zone, code: code));
-
-      // On rafraîchit la liste
-      ref.invalidate(countryFilterProvider);
-      return true;
-    } catch (e) {
-      return false;
-    }
-  }
-}
-
-class CountryListState {
-  final List<CountryModel> country;
-  final PaginationModel? pagination;
-
-  CountryListState({this.country = const [], this.pagination});
 }

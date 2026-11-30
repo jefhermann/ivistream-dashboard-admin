@@ -1,24 +1,37 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../common/common.dart';
-import '../team.dart';
+import 'package:ivistream_dashboard_admin/src/core/core.dart';
+import 'package:ivistream_dashboard_admin/src/features/team/application/team_controller.dart';
+import 'package:ivistream_dashboard_admin/src/features/team/data/data.dart';
+import 'package:ivistream_dashboard_admin/src/shared/shared.dart';
 
-// TODO: si ton projet fournit déjà un dioProvider (via common.dart), remplace
-// directement AdminTeamApi(ref.watch(dioProvider)) ci-dessous — j'assume que
-// c'est là qu'il vit, comme baseUrl/withCredentials pour le reste de l'app.
-final adminTeamApiProvider = Provider<AdminTeamApi>((ref) {
-  return AdminTeamApi(ref.watch(dioProvider));
-});
+final teamApiProvider = Provider<TeamApi>((ref) => TeamApi(ref.watch(dioProvider)));
 
-final adminTeamRepositoryProvider = Provider<AdminTeamRepository>((ref) {
-  return AdminTeamRepository(ref.watch(adminTeamApiProvider));
-});
+final teamRepositoryProvider = Provider<TeamRepository>((ref) => TeamRepository(ref.watch(teamApiProvider)));
 
-final adminTeamInvitationsProvider = FutureProvider.autoDispose<List<AdminInvitationModel>>((ref) {
-  return ref.watch(adminTeamRepositoryProvider).getInvitations();
-});
+class TeamQueryNotifier extends Notifier<PageQuery> {
+  @override
+  PageQuery build() => const PageQuery();
 
+  void search(String? value) => state = state.withSearch(value);
+  void goToPage(int page) => state = state.withPage(page);
+}
 
-final memberListProvider = AsyncNotifierProvider<CountryListNotifier, MemberListState>(() {
-  return CountryListNotifier();
-});
+final teamQueryProvider = NotifierProvider<TeamQueryNotifier, PageQuery>(TeamQueryNotifier.new);
+
+final FutureProvider<Paginated<AdminMemberModel>> teamMembersProvider =
+    FutureProvider.autoDispose<Paginated<AdminMemberModel>>((ref) async {
+      final query = ref.watch(teamQueryProvider);
+      final result = await ref
+          .watch(teamRepositoryProvider)
+          .getMembers(search: query.search, page: query.page, limit: query.limit);
+      return result.getOrThrow();
+    });
+
+final FutureProvider<List<AdminInvitationModel>> teamInvitationsProvider =
+    FutureProvider.autoDispose<List<AdminInvitationModel>>(
+      (ref) async => (await ref.watch(teamRepositoryProvider).getInvitations()).getOrThrow(),
+    );
+
+final AsyncNotifierProvider<TeamController, void> teamControllerProvider =
+    AsyncNotifierProvider.autoDispose<TeamController, void>(TeamController.new);

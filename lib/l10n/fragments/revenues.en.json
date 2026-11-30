@@ -1,0 +1,145 @@
+{
+  "revenuesTitle": "Revenues",
+  "revenuesSubtitle": "Turnover, breakdown and producer payouts",
+  "revenuesTabOverview": "Overview",
+  "revenuesTabProducers": "Producers",
+  "revenuesTabPayouts": "Payouts",
+  "revenuesTotalGross": "Gross revenue",
+  "revenuesProducerShare": "Producers' share",
+  "revenuesPlatformShare": "Platform share",
+  "revenuesPendingPayouts": "Pending payouts",
+  "revenuesPendingCount": "{count, plural, =0{No payouts} =1{1 payout} other{{count} payouts}}",
+  "@revenuesPendingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "revenuesMonthlyTitle": "Monthly trend",
+  "revenuesMonthlySubtitle": "Gross revenue by source",
+  "revenuesBySourceTitle": "Breakdown by source",
+  "revenuesNoData": "No revenue data yet",
+  "revenuesSourceSubscription": "Subscriptions",
+  "revenuesSourceRental": "Rentals",
+  "revenuesSourceAdvertising": "Advertising",
+  "revenuesProducersTitle": "Revenue by producer",
+  "revenuesNoProducers": "No producer revenue",
+  "revenuesColProducer": "Producer",
+  "revenuesColGross": "Gross",
+  "revenuesColProducerShare": "Producer share",
+  "revenuesColPlatformShare": "Platform share",
+  "revenuesColSource": "Source",
+  "revenuesColPeriod": "Period",
+  "revenuesColAmount": "Amount",
+  "revenuesNoPayouts": "No payouts match these filters",
+  "revenuesFilterStatus": "Status",
+  "revenuesFilterProducer": "Producer",
+  "revenuesStatusPending": "Pending",
+  "revenuesStatusCalculated": "Calculated",
+  "revenuesStatusApproved": "Approved",
+  "revenuesStatusPaid": "Paid",
+  "revenuesStatusDisputed": "Disputed",
+  "revenuesActionApprove": "Approve",
+  "revenuesActionPay": "Mark as paid",
+  "revenuesActionDispute": "Dispute",
+  "revenuesActionDetails": "View details",
+  "revenuesApproveTitle": "Approve this payout?",
+  "revenuesApproveMessage": "The {amount} payout to {producer} will be approved for payment.",
+  "@revenuesApproveMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "producer": {
+        "type": "String"
+      }
+    }
+  },
+  "revenuesDisputeTitle": "Dispute this payout?",
+  "revenuesDisputeMessage": "The payout will be on hold until the dispute is resolved.",
+  "revenuesPayTitle": "Mark as paid",
+  "revenuesPayMessage": "Confirm the {amount} payment to {producer}.",
+  "@revenuesPayMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "producer": {
+        "type": "String"
+      }
+    }
+  },
+  "revenuesPaymentRef": "Transfer reference (optional)",
+  "revenuesApproved": "Payout approved",
+  "revenuesPaid": "Payout marked as paid",
+  "revenuesDisputed": "Payout disputed",
+  "revenuesPayoutTitle": "Payout — {producer}",
+  "@revenuesPayoutTitle": {
+    "placeholders": {
+      "producer": {
+        "type": "String"
+      }
+    }
+  },
+  "revenuesGross": "Gross revenue",
+  "revenuesPlatformPart": "Platform share",
+  "revenuesProducerPart": "Producer share",
+  "revenuesWatchMinutes": "Minutes watched",
+  "revenuesRentals": "Rentals",
+  "revenuesPaidAt": "Paid on",
+  "revenuesDetailsByContent": "Breakdown by content ({count})",
+  "@revenuesDetailsByContent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "revenuesDetailMinutes": "{value} min",
+  "@revenuesDetailMinutes": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "revenuesDetailRentals": "{count} rentals",
+  "@revenuesDetailRentals": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "revenuesDetailAds": "{count} ad impressions",
+  "@revenuesDetailAds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "revenuesPeriod": "{start} → {end}",
+  "@revenuesPeriod": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "revenuesPlatformPct": "{pct} — {amount}",
+  "@revenuesPlatformPct": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
+}
