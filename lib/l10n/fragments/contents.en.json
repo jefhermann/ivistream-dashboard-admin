@@ -1,0 +1,148 @@
+{
+  "contentsAccess": "Access",
+  "contentsActors": "Actors",
+  "contentsAddEpisode": "Add an episode",
+  "contentsAddPreview": "Add a preview",
+  "contentsAddSeason": "Add a season",
+  "contentsAddSubtitle": "Fill in the movie or series details",
+  "contentsAddTitle": "New content",
+  "contentsAddTrailer": "Add a trailer",
+  "contentsAddVideo": "Add the video",
+  "contentsArchive": "Archive",
+  "contentsArchiveMessage": "The content will no longer be visible to users.",
+  "contentsArchiveTitle": "Archive “{title}”?",
+  "contentsArchived": "Content archived",
+  "contentsAvailability": "Availability",
+  "contentsAvailabilityExclusive": "Exclusive to some countries",
+  "contentsAvailabilityGlobal": "Available everywhere",
+  "contentsBack": "Back",
+  "contentsBanner": "Banner",
+  "contentsColumnContent": "Content",
+  "contentsCreated": "Content created successfully",
+  "contentsDirectors": "Directors",
+  "contentsEditTitle": "Edit content",
+  "contentsEmpty": "No content yet",
+  "contentsEpisodeCount": "{count, plural, =0{No episodes} =1{1 episode} other{{count} episodes}}",
+  "contentsEpisodeFillFirst": "Enter the episode number and title to upload the video.",
+  "contentsEpisodeNumber": "Episode number",
+  "contentsEpisodeTitle": "Episode title",
+  "contentsMainVideo": "Main video",
+  "contentsMaturity": "Audience",
+  "contentsNew": "New content",
+  "contentsNewPerson": "New person",
+  "contentsNewPersonHint": "Then add them to the cast",
+  "contentsNoRentalPrice": "No rental price set",
+  "contentsNoRevenue": "No revenue recorded yet",
+  "contentsNoSeason": "No seasons yet",
+  "contentsNoVideo": "No videos yet",
+  "contentsOriginCountry": "Country of origin",
+  "contentsPayoutLine": "{minutes} min · {rentals} rentals",
+  "contentsPersonBio": "Biography",
+  "contentsPersonCreated": "Person created",
+  "contentsPoster": "Poster",
+  "contentsPreviews": "Previews",
+  "contentsProducer": "Producer",
+  "contentsPublish": "Publish",
+  "contentsPublishMessage": "The content will be visible to users.",
+  "contentsPublishTitle": "Publish “{title}”?",
+  "contentsPublished": "Content published",
+  "contentsPublishedAt": "Published on",
+  "contentsReleaseYear": "Release year",
+  "contentsRentalPrice": "Rental price",
+  "contentsRentalPriceValue": "Rental price: {price}",
+  "contentsRentals": "Rentals",
+  "contentsSearchHint": "Search by title…",
+  "contentsSeasonCreated": "Season created",
+  "contentsSeasonLabel": "Season {number}",
+  "contentsSeasonNumber": "Season number",
+  "contentsSectionCast": "Cast",
+  "contentsSectionDistribution": "Distribution",
+  "contentsSectionGeneral": "General information",
+  "contentsSectionInfo": "Information",
+  "contentsSectionPromo": "Trailers & previews",
+  "contentsSectionRevenue": "Revenue & rental",
+  "contentsSectionSeasons": "Seasons & episodes",
+  "contentsSectionVisuals": "Visuals",
+  "contentsStatAverage": "avg. {value}",
+  "contentsStatCompletion": "Completion rate",
+  "contentsStatViewers": "Unique viewers",
+  "contentsStatViews": "Total views",
+  "contentsStatWatchTime": "Watch time",
+  "contentsSynopsis": "Synopsis",
+  "contentsTitle": "Title",
+  "contentsTitleOptional": "Title (optional)",
+  "contentsTotalEarned": "Total paid out",
+  "contentsTrailers": "Trailers",
+  "contentsType": "Type",
+  "contentsUnknownPeriod": "Unknown period",
+  "contentsVideoFile": "Video file",
+  "contentsVideoTitleOptional": "Title (optional)",
+  "contentsVideoUploaded": "Video uploaded and ready",
+  "contentsAccessFree": "Free",
+  "contentsAccessPremium": "Premium",
+  "contentsAccessRental": "Rental",
+  "contentsMaturityAll": "All audiences",
+  "contentsVideoRoleMain": "Main",
+  "contentsVideoRoleTrailer": "Trailer",
+  "contentsVideoRolePreview": "Preview",
+  "contentsVideoRoleRecap": "Recap",
+  "contentsVideoReady": "Ready",
+  "contentsVideoFailed": "Failed",
+  "contentsVideoNone": "No video",
+  "contentsVideoProcessing": "Processing",
+  "contentsSourceSubscription": "Subscriptions",
+  "contentsSourceRental": "Rentals",
+  "contentsSourceAdvertising": "Advertising",
+  "@contentsArchiveTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@contentsEpisodeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@contentsPayoutLine": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "rentals": {
+        "type": "String"
+      }
+    }
+  },
+  "@contentsPublishTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@contentsRentalPriceValue": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@contentsSeasonLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "@contentsStatAverage": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  }
+}

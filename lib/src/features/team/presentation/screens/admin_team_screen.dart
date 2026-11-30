@@ -1,299 +1,268 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../../../common/common.dart';
-import '../../team.dart';
+import 'package:ivistream_dashboard_admin/src/features/auth/auth.dart';
+import 'package:ivistream_dashboard_admin/src/features/team/application/application.dart';
+import 'package:ivistream_dashboard_admin/src/features/team/data/data.dart';
+import 'package:ivistream_dashboard_admin/src/features/team/presentation/widgets/widgets.dart';
+import 'package:ivistream_dashboard_admin/src/shared/shared.dart';
 
 @RoutePage()
-class AdminTeamScreen extends ConsumerStatefulWidget {
+class AdminTeamScreen extends ConsumerWidget {
   const AdminTeamScreen({super.key});
 
   @override
-  ConsumerState<AdminTeamScreen> createState() => _AdminTeamScreenState();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final invitationsCount = ref.watch(teamInvitationsProvider).value?.length;
+
+    ref.listen(teamControllerProvider, (_, next) {
+      if (next.hasError) context.showError(next.error!.toLocalizedMessage(context));
+    });
+
+    return DefaultTabController(
+      length: 2,
+      child: Builder(
+        builder: (context) {
+          final tabs = DefaultTabController.of(context);
+          return ListenableBuilder(
+            listenable: tabs,
+            builder: (context, _) => PageBody(
+              onRefresh: () async {
+                ref
+                  ..invalidate(teamMembersProvider)
+                  ..invalidate(teamInvitationsProvider);
+                await ref.read(teamMembersProvider.future);
+              },
+              children: [
+                PageHeader(
+                  title: l10n.teamTitle,
+                  subtitle: l10n.teamSubtitle,
+                  actions: [
+                    AppButton(
+                      label: l10n.teamInvite,
+                      icon: LucideIcons.userPlus,
+                      onPressed: () => showDialog<bool>(context: context, builder: (_) => const InviteMemberDialog()),
+                    ),
+                  ],
+                ),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TabBar(
+                    isScrollable: true,
+                    tabAlignment: TabAlignment.start,
+                    tabs: [
+                      Tab(icon: const Icon(LucideIcons.users, size: 18), text: l10n.teamTabMembers),
+                      Tab(
+                        icon: const Icon(LucideIcons.mail, size: 18),
+                        text: invitationsCount == null || invitationsCount == 0
+                            ? l10n.teamTabInvitations
+                            : '${l10n.teamTabInvitations} ($invitationsCount)',
+                      ),
+                    ],
+                  ),
+                ),
+                if (tabs.index == 0) const _MembersTab() else const _InvitationsTab(),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
 }
 
-class _AdminTeamScreenState extends ConsumerState<AdminTeamScreen> {
-  final searchController = TextEditingController();
+class _MembersTab extends ConsumerWidget {
+  const _MembersTab();
 
   @override
-  Widget build(BuildContext context) {
-    final isMobile = ResponsiveLayout.isMobile(context);
-    final membersAsync = ref.watch(memberListProvider);
-    final filters = ref.watch(memberFilterProvider);
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final query = ref.watch(teamQueryProvider);
+    final members = ref.watch(teamMembersProvider);
+    final page = members.value;
+    final currentAdminId = ref.watch(currentAdminProvider.select((a) => a?.id));
 
+    final toolbar = SearchField(
+      initialValue: query.search,
+      hint: l10n.teamSearchHint,
+      onChanged: ref.read(teamQueryProvider.notifier).search,
+    );
 
-    return SingleChildScrollView(
-      padding: EdgeInsets.all(isMobile ? 16 : 24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+    if (page == null) {
+      return AppCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            toolbar,
+            const SizedBox(height: 16),
+            if (members.error case final error?)
+              ErrorView(error: error, compact: true, onRetry: () => ref.invalidate(teamMembersProvider))
+            else
+              const LoadingView(),
+          ],
+        ),
+      );
+    }
+
+    return AppTable<AdminMemberModel>(
+      toolbar: toolbar,
+      items: page.items,
+      pagination: page.pagination,
+      onPageChanged: ref.read(teamQueryProvider.notifier).goToPage,
+      isRefreshing: members.isLoading,
+      emptyMessage: query.search == null ? l10n.teamNoMembers : l10n.commonNoResults,
+      actionWidth: 60,
+      // On ne s'auto-modifie pas (rôle / désactivation de son propre compte).
+      actionBuilder: (m) => m.userId == currentAdminId ? const SizedBox.shrink() : _MemberMenu(member: m),
+      columns: [
+        TableColumnDef(
+          label: l10n.teamColMember,
+          flex: 3,
+          cell: (m) => Row(
             children: [
+              AppAvatar(name: m.fullName.or(m.email)),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Membres', style: boldTextStyle(fontSize: isMobile ? 22 : 28)),
-                    const SizedBox(height: 4),
                     Text(
-                      membersAsync.maybeWhen(
-                        data: (state) => state.pagination != null ? '${state.pagination!.total} membres au total' : '0 membres',
-                        orElse: () => 'Chargement...',
-                      ),
-                      style: basicTextStyle(color: AppColors.colorGrayDark),
+                      m.fullName.or(m.email),
+                      overflow: TextOverflow.ellipsis,
+                      style: context.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
                     ),
+                    Text(m.email, overflow: TextOverflow.ellipsis, style: context.textTheme.bodySmall),
                   ],
                 ),
               ),
-              if (!isMobile)
-                ElevatedButton.icon(
-                  onPressed: () => _openAddMemberDialog(context, ref),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.colorBluePrimary,
-                    padding: EdgeInsets.symmetric(horizontal: isMobile ? 12 : 20, vertical: 12),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                  ),
-                  icon: const Icon(LucideIcons.plus, size: 18, color: Colors.white),
-                  label: Text(isMobile ? 'Ajouter' : 'Nouveau Membre', style: mediumTextStyle(fontSize: 14, color: Colors.white)),
-                ),
             ],
           ),
-          const SizedBox(height: 20),
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.grey.shade200),
-            ),
-            child: Column(
-              children: [
-                Spacers.min,
-                Row(
-                  children: [
-                    Expanded(
-                      child: BasicInput(
-                        searchController,
-                        hintText: 'Rechercher un membre',
-                        onChanged: (value) {
-                          ref.read(memberFilterProvider.notifier).update((state) => state.copyWith(
-                            search: value.isEmpty ? null : value,
-                            page: 1,
-                            clearSearch: value.isEmpty,
-                          ));
-                        },
-                      ),
-                    ),
-                    if (filters.search != null) ...[
-                      const SizedBox(width: 8),
-                      Column(
-                        children: [
-                          TextButton.icon(
-                            onPressed: () {
-                              searchController.clear();
-                              ref.invalidate(memberFilterProvider);
-                            },
-                            icon: const Icon(LucideIcons.x, size: 16),
-                            label: Text('Effacer', style: basicTextStyle(fontSize: 13, color: AppColors.colorRedSecondary)),
-                          ),
-                          Spacers.min,
-                        ],
-                      ),
-                    ],
-                  ],
-                ),
-              ],
-            ),
+        ),
+        TableColumnDef(
+          label: l10n.commonRole,
+          flex: 2,
+          cell: (m) => StatusBadge(m.role.label(l10n), tone: m.role.tone, dot: false),
+        ),
+        TableColumnDef(
+          label: l10n.teamColLastLogin,
+          flex: 2,
+          cell: (m) => Text(m.lastLoginAt?.dateTime ?? l10n.teamNever, style: context.textTheme.bodySmall),
+        ),
+        TableColumnDef(
+          label: l10n.commonStatus,
+          cell: (m) => StatusBadge(
+            m.isActive ? l10n.commonActive : l10n.commonInactive,
+            tone: m.isActive ? StatusTone.success : StatusTone.neutral,
           ),
-          const SizedBox(height: 16),
-          membersAsync.when(
-            loading: () => const Center(child: CircularProgressIndicator()),
-            error: (error, _) => Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(color: AppColors.colorRedSecondary.withValues(alpha: .1), borderRadius: BorderRadius.circular(12)),
-              child: Row(
-                children: [
-                  const Icon(LucideIcons.badgeAlert, color: AppColors.colorRedSecondary, size: 20),
-                  const SizedBox(width: 8),
-                  Expanded(child: Text(error.toString(), style: basicTextStyle(color: AppColors.colorRedSecondary, fontSize: 13))),
-                  TextButton(
-                    onPressed: () => ref.invalidate(memberListProvider),
-                    child: Text('Réessayer', style: mediumTextStyle(fontSize: 13, color: AppColors.colorBluePrimary)),
-                  ),
-                ],
-              ),
-            ),
-            data: (data) {
-              if (data.members.isEmpty) {
-                return Container(
-                  padding: const EdgeInsets.all(40),
-                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16), border: Border.all(color: Colors.grey.shade200)),
-                  child: Center(
-                    child: Column(
-                      children: [
-                        const Icon(LucideIcons.building2, size: 40, color: AppColors.colorGrayDark),
-                        const SizedBox(height: 12),
-                        Text('Aucun membre trouvé', style: mediumTextStyle(color: AppColors.colorGrayDark)),
-                      ],
-                    ),
-                  ),
-                );
-              }
-
-              return TableWidget<AdminMemberModel>(
-                items: data.members,
-                pagination: data.pagination!,
-                currentPage: filters.page,
-                onRowTap: (item) {},
-                goToPage: (int page) {
-                  ref.read(memberFilterProvider.notifier).update((state) => state.copyWith(page: page));
-                },
-                showPagination: data.pagination != null && data.pagination!.totalPages > 1,
-                actionBuilder: (item){
-                  return PopupMenuButton<String>(
-                    onSelected: (value) => _handleAction(context, ref, value, item),
-                    itemBuilder: (context) => [
-                      const PopupMenuItem(value: 'role', child: Text('Changer le rôle')),
-                      PopupMenuItem(
-                        value: 'toggle',
-                        child: Text(item.isActive ? 'Désactiver' : 'Réactiver'),
-                      ),
-                      const PopupMenuItem(value: 'remove', child: Text('Retirer')),
-                    ],
-                  );
-                },
-                columns: [
-                  TableColumn(
-                    label: 'Nom',
-                    flex: 1,
-                    cell: (u) => Row(
-                      children: [
-                        CircleAvatar(
-                          child: Text(u.fullName.isNotEmpty ? u.fullName[0].toUpperCase() : '?'),
-                        ),
-                        Spacers.sw1,
-                        Text(
-                          u.fullName.isNotEmpty ? u.fullName : u.email,
-                          style: boldTextStyle(fontSize: 13),
-                        ),
-                      ],
-                    ),
-                  ),
-                  TableColumn(
-                    label: 'Rôle',
-                    flex: 1,
-                    cell: (u) => Text(u.role.label, style: basicTextStyle(fontSize: 13)),
-                  ),
-                  TableColumn(
-                    label: 'Statut',
-                    flex: 1,
-                    cell: (u) => Row(
-                      children: [
-                        if (u.isActive == true) const Icon(LucideIcons.badgeCheck, size: 14, color: Color(0xFF10B981)),
-                        Text(u.isActive == true ? ' Actif ' : ' Inactif',
-                            style: boldTextStyle(color: u.isActive == true ? const Color(0xFF10B981) : AppColors.colorRedSecondary, fontSize: 13)),
-                      ],
-                    ),
-                  ),
-                ],
-              );
-            },
-          ),
-        ],
-      ),
+        ),
+      ],
     );
-  }
-
-  Future<void> _handleAction(BuildContext context, WidgetRef ref, String action, AdminMemberModel member) async {
-    final repo = ref.read(adminTeamRepositoryProvider);
-
-    switch (action) {
-      case 'role':
-        final newRole = await showDialog<AdminRole>(
-          context: context,
-          builder: (_) => _RolePickerSheet(current: member.role),
-        );
-        if (newRole != null && newRole != member.role) {
-          await repo.updateMember(member.id, role: newRole);
-          ref.invalidate(memberListProvider);
-        }
-        break;
-
-      case 'toggle':
-        await repo.updateMember(member.id, isActive: !member.isActive);
-        ref.invalidate(memberListProvider);
-        break;
-
-      case 'remove':
-        final confirmed = await showDialog<bool>(
-          context: context,
-          builder: (_) => AlertDialog(
-            title: const Text('Retirer ce membre ?'),
-            content: Text("${member.fullName} perdra l'accès au dashboard admin."),
-            actions: [
-              TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Annuler')),
-              FilledButton(
-                style: FilledButton.styleFrom(backgroundColor: Colors.red),
-                onPressed: () => Navigator.pop(context, true),
-                child: const Text('Retirer'),
-              ),
-            ],
-          ),
-        );
-        if (confirmed == true) {
-          await repo.removeMember(member.id);
-          ref.invalidate(memberListProvider);
-        }
-        break;
-    }
-  }
-
-  void _openAddMemberDialog(BuildContext context, WidgetRef ref) {
-    showDialog<bool>(
-      context: context,
-      builder: (_) => const AddAdminMemberDialog(),
-    ).then((invited) {
-      if (invited == true) {
-        ref.invalidate(memberListProvider);
-        ref.invalidate(adminTeamInvitationsProvider);
-      }
-    });
   }
 }
 
-class _RolePickerSheet extends StatelessWidget {
-  const _RolePickerSheet({required this.current});
+enum _MemberAction { role, toggle, remove }
 
-  final AdminRole current;
+class _MemberMenu extends ConsumerWidget {
+  const _MemberMenu({required this.member});
+
+  final AdminMemberModel member;
+
+  Future<void> _handle(BuildContext context, WidgetRef ref, _MemberAction action) async {
+    final l10n = context.l10n;
+    final controller = ref.read(teamControllerProvider.notifier);
+    final name = member.fullName.or(member.email);
+
+    switch (action) {
+      case _MemberAction.role:
+        final role = await showDialog<AdminRole>(
+          context: context,
+          builder: (_) => RolePickerDialog(current: member.role),
+        );
+        if (role == null || role == member.role) return;
+        await controller.changeRole(member.id, role);
+        if (context.mounted && !ref.read(teamControllerProvider).hasError) {
+          context.showSuccess(l10n.teamRoleUpdated);
+        }
+      case _MemberAction.toggle:
+        if (member.isActive) {
+          final ok = await showConfirmDialog(
+            context,
+            title: l10n.teamDeactivateTitle,
+            message: l10n.teamDeactivateMessage(name),
+            confirmLabel: l10n.teamDeactivate,
+            destructive: true,
+          );
+          if (!ok) return;
+        }
+        await controller.setActive(member.id, isActive: !member.isActive);
+        if (context.mounted && !ref.read(teamControllerProvider).hasError) {
+          context.showSuccess(l10n.teamMemberUpdated);
+        }
+      case _MemberAction.remove:
+        final ok = await showConfirmDialog(
+          context,
+          title: l10n.teamRemoveTitle,
+          message: l10n.teamRemoveMessage(name),
+          confirmLabel: l10n.teamRemove,
+          icon: LucideIcons.userMinus,
+          destructive: true,
+        );
+        if (!ok) return;
+        await controller.remove(member.id);
+        if (context.mounted && !ref.read(teamControllerProvider).hasError) {
+          context.showSuccess(l10n.teamMemberRemoved);
+        }
+    }
+  }
 
   @override
-  Widget build(BuildContext context) {
-    return Dialog(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 360),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 20, 24, 8),
-              child: Text('Changer le rôle', style: Theme.of(context).textTheme.titleLarge),
-            ),
-            ...AdminRole.values.map((role) {
-              return ListTile(
-                title: Text(role.label),
-                trailing: role == current ? const Icon(Icons.check) : null,
-                onTap: () => Navigator.pop(context, role),
-              );
-            }),
-            const SizedBox(height: 8),
-          ],
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final danger = context.colors.error;
+    return PopupMenuButton<_MemberAction>(
+      tooltip: l10n.commonActions,
+      icon: const Icon(LucideIcons.ellipsisVertical, size: 18),
+      onSelected: (a) => _handle(context, ref, a),
+      itemBuilder: (_) => [
+        PopupMenuItem(
+          value: _MemberAction.role,
+          child: _MenuRow(icon: LucideIcons.shield, label: l10n.teamChangeRole),
         ),
-      ),
+        PopupMenuItem(
+          value: _MemberAction.toggle,
+          child: _MenuRow(
+            icon: member.isActive ? LucideIcons.userX : LucideIcons.userCheck,
+            label: member.isActive ? l10n.teamDeactivate : l10n.teamReactivate,
+          ),
+        ),
+        const PopupMenuDivider(),
+        PopupMenuItem(
+          value: _MemberAction.remove,
+          child: _MenuRow(icon: LucideIcons.trash2, label: l10n.teamRemove, color: danger),
+        ),
+      ],
     );
   }
+}
+
+class _MenuRow extends StatelessWidget {
+  const _MenuRow({required this.icon, required this.label, this.color});
+
+  final IconData icon;
+  final String label;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      Icon(icon, size: 18, color: color),
+      const SizedBox(width: 12),
+      Text(label, style: TextStyle(color: color)),
+    ],
+  );
 }
 
 class _InvitationsTab extends ConsumerWidget {
@@ -301,26 +270,29 @@ class _InvitationsTab extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final invitationsAsync = ref.watch(adminTeamInvitationsProvider);
-
-    return invitationsAsync.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
-      error: (err, _) => Center(child: Text('Erreur : $err')),
-      data: (invitations) {
-        if (invitations.isEmpty) {
-          return const Center(child: Text('Aucune invitation en attente'));
-        }
-        return RefreshIndicator(
-          onRefresh: () async => ref.invalidate(adminTeamInvitationsProvider),
-          child: ListView.separated(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
-            itemCount: invitations.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 8),
-            itemBuilder: (context, index) => _InvitationTile(invitation: invitations[index]),
-          ),
-        );
-      },
-    );
+    final l10n = context.l10n;
+    return switch (ref.watch(teamInvitationsProvider)) {
+      AsyncValue(:final value?) when value.isEmpty => AppCard(
+        child: EmptyView(message: l10n.teamNoInvitations, icon: LucideIcons.mailOpen),
+      ),
+      AsyncValue(:final value?) => AppCard(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Column(
+          children: [
+            for (var i = 0; i < value.length; i++) ...[
+              if (i > 0) const Divider(),
+              _InvitationTile(invitation: value[i]),
+            ],
+          ],
+        ),
+      ),
+      AsyncValue(:final error?) => ErrorView(
+        error: error,
+        compact: true,
+        onRetry: () => ref.invalidate(teamInvitationsProvider),
+      ),
+      _ => const LoadingView(),
+    };
   }
 }
 
@@ -329,48 +301,71 @@ class _InvitationTile extends ConsumerWidget {
 
   final AdminInvitationModel invitation;
 
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return Card(
-      child: ListTile(
-        leading: const Icon(Icons.mail_outline),
-        title: Text(invitation.email),
-        subtitle: Text(
-          '${invitation.role.label} · '
-          '${invitation.isExpired ? "Expirée" : "Expire le ${_formatDate(invitation.expiresAt)}"}'
-          '${invitation.invitedByName != null ? " · Invité par ${invitation.invitedByName}" : ""}',
-        ),
-        trailing: IconButton(
-          icon: const Icon(Icons.close),
-          tooltip: "Annuler l'invitation",
-          onPressed: () => _cancel(context, ref),
-        ),
-      ),
+  Future<void> _cancel(BuildContext context, WidgetRef ref) async {
+    final l10n = context.l10n;
+    final ok = await showConfirmDialog(
+      context,
+      title: l10n.teamCancelInvitationTitle,
+      message: l10n.teamCancelInvitationMessage(invitation.email),
+      confirmLabel: l10n.teamCancelInvitation,
+      cancelLabel: l10n.commonNo,
+      destructive: true,
     );
+    if (!ok) return;
+    await ref.read(teamControllerProvider.notifier).cancelInvitation(invitation.id);
+    if (context.mounted && !ref.read(teamControllerProvider).hasError) {
+      context.showSuccess(l10n.teamInvitationCancelled);
+    }
   }
 
-  Future<void> _cancel(BuildContext context, WidgetRef ref) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (_) => AlertDialog(
-        title: const Text('Annuler cette invitation ?'),
-        content: Text("${invitation.email} ne pourra plus utiliser ce lien."),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Non')),
-          FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: Colors.red),
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text("Annuler l'invitation"),
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final expires = invitation.expiresAt;
+    final details = [
+      if (invitation.invitedByName != null) l10n.teamInvitedBy(invitation.invitedByName!),
+      if (invitation.createdAt != null) invitation.createdAt!.shortDate,
+    ].join(' · ');
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+      child: Row(
+        children: [
+          AppAvatar(name: invitation.email, color: invitation.role.tone.color),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  invitation.email,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                ),
+                if (details.isNotEmpty) Text(details, style: context.textTheme.bodySmall),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              StatusBadge(invitation.role.label(l10n), tone: invitation.role.tone, dot: false),
+              if (invitation.isExpired)
+                StatusBadge(l10n.teamInvitationExpired, tone: StatusTone.danger)
+              else if (expires != null)
+                StatusBadge(l10n.teamInvitationExpires(expires.shortDate), tone: StatusTone.warning),
+            ],
+          ),
+          IconButton(
+            tooltip: l10n.teamCancelInvitation,
+            onPressed: () => _cancel(context, ref),
+            icon: Icon(LucideIcons.x, size: 18, color: context.colors.error),
           ),
         ],
       ),
     );
-
-    if (confirmed == true) {
-      await ref.read(adminTeamRepositoryProvider).cancelInvitation(invitation.id);
-      ref.invalidate(adminTeamInvitationsProvider);
-    }
   }
-
-  String _formatDate(DateTime date) => '${date.day}/${date.month}/${date.year}';
 }

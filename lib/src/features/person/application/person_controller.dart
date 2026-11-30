@@ -1,59 +1,27 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'dart:async';
 
-import '../../../common/common.dart';
-import '../person.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-class PersonController extends StateNotifier<AsyncValue<void>> {
-  final PersonRepository _repo;
+import 'package:ivistream_dashboard_admin/src/core/core.dart';
+import 'package:ivistream_dashboard_admin/src/features/person/application/person_providers.dart';
+import 'package:ivistream_dashboard_admin/src/features/person/data/data.dart';
 
-  PersonController(this._repo) : super(const AsyncValue.data(null));
-}
-
-class PersonListNotifier extends AsyncNotifier<PersonListState> {
+class PersonController extends AsyncNotifier<void> {
   @override
-  Future<PersonListState> build() async {
-    final filter = ref.watch(personFilterProvider);
-    final repo = ref.read(personRepositoryProvider);
+  FutureOr<void> build() {}
 
-    final result = await repo.getPersons(page: filter.page, query: filter.search);
+  Future<void> create(PersonModel person) => _run(() async {
+    (await ref.read(personRepositoryProvider).create(person)).getOrThrow();
+  });
 
-    return PersonListState(
-      person: result.items ?? [],
-      pagination: result.pagination,
-    );
+  Future<void> updatePerson(String id, PersonModel person) => _run(() async {
+    (await ref.read(personRepositoryProvider).update(id, person)).getOrThrow();
+  });
+
+  Future<void> _run(Future<void> Function() action) async {
+    if (state.isLoading) return;
+    state = const AsyncLoading();
+    state = await AsyncValue.guard(action);
+    if (!state.hasError) ref.invalidate(personsProvider);
   }
-
-  // Action : Création
-  Future<bool> createPerson({required PersonModel person}) async {
-    try {
-      final repo = ref.read(personRepositoryProvider);
-      await repo.addPerson(person);
-
-      ref.invalidate(personFilterProvider);
-      return true;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  // Action : Mise à jour
-  Future<bool> updatePerson(String id, PersonModel model) async {
-    try {
-      final repo = ref.read(personRepositoryProvider);
-      await repo.updatePerson(id, model);
-
-      // On rafraîchit la liste
-      ref.invalidate(personFilterProvider);
-      return true;
-    } catch (e) {
-      return false;
-    }
-  }
-}
-
-class PersonListState {
-  final List<PersonModel> person;
-  final PaginationModel? pagination;
-
-  PersonListState({this.person = const [], this.pagination});
 }

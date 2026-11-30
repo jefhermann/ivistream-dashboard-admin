@@ -1,0 +1,85 @@
+{
+  "genresTitle": "Genres",
+  "genresSubtitle": "{count, plural, =0{Aucun genre} =1{1 genre au total} other{{count} genres au total}}",
+  "@genresSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "genresNew": "Nouveau genre",
+  "genresSearch": "Rechercher un genre…",
+  "genresEmpty": "Aucun genre trouvé",
+  "genresCreateTitle": "Créer un genre",
+  "genresEditTitle": "Modifier « {name} »",
+  "@genresEditTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "genresSlug": "Slug",
+  "genresCreated": "Genre créé",
+  "genresUpdated": "Genre mis à jour",
+  "genresActivate": "Activer",
+  "genresDeactivate": "Désactiver",
+  "personsTitle": "Personnes",
+  "personsSubtitle": "{count, plural, =0{Aucune personne} =1{1 personne au total} other{{count} personnes au total}}",
+  "@personsSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "personsNew": "Nouvelle personne",
+  "personsSearch": "Rechercher une personne…",
+  "personsEmpty": "Aucune personne trouvée",
+  "personsCreateTitle": "Nouvelle personne",
+  "personsEditTitle": "Modifier « {name} »",
+  "@personsEditTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "personsBio": "Biographie",
+  "personsPhotoUrl": "URL de la photo",
+  "personsCreated": "Personne créée",
+  "personsUpdated": "Personne mise à jour",
+  "personsRoleDirector": "Réalisateur",
+  "personsRoleActor": "Acteur",
+  "personsInvalidUrl": "URL invalide",
+  "countriesTitle": "Pays",
+  "countriesSubtitle": "{count, plural, =0{Aucun pays} =1{1 pays au total} other{{count} pays au total}}",
+  "@countriesSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "countriesNew": "Nouveau pays",
+  "countriesSearch": "Rechercher un pays…",
+  "countriesEmpty": "Aucun pays trouvé",
+  "countriesCreateTitle": "Créer un pays",
+  "countriesEditTitle": "Modifier « {name} »",
+  "@countriesEditTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "countriesCode": "Code ISO",
+  "countriesCodeHint": "Ex. CI, FR",
+  "countriesCodeInvalid": "2 lettres attendues (ISO 3166-1)",
+  "countriesZone": "Zone",
+  "countriesZoneAfrica": "Afrique",
+  "countriesZoneInternational": "International",
+  "countriesCreated": "Pays créé",
+  "countriesUpdated": "Pays mis à jour"
+}

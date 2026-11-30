@@ -1,0 +1,34 @@
+{
+  "dashboardTitle": "Overview",
+  "dashboardSubtitle": "Key platform figures in real time",
+  "dashboardUsers": "Users",
+  "dashboardActiveUsers": "{count} active",
+  "@dashboardActiveUsers": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardProducers": "Producers",
+  "dashboardContents": "Contents",
+  "dashboardPublished": "{count} published",
+  "@dashboardPublished": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardViews": "Total views",
+  "dashboardWatchTime": "Watch time",
+  "dashboardSubscriptions": "Active subscriptions",
+  "dashboardRentals": "Rentals",
+  "dashboardRecentUsers": "Latest sign-ups",
+  "dashboardRecentContents": "Latest contents",
+  "dashboardNoUsers": "No sign-ups yet",
+  "dashboardNoContents": "No contents yet",
+  "dashboardSeeAll": "See all",
+  "dashboardPublicationRate": "Publication rate",
+  "dashboardActivationRate": "Activation rate"
+}

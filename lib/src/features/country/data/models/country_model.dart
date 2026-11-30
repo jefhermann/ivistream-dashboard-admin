@@ -1,24 +1,30 @@
+/// Pays (code ISO alpha-2).
 class CountryModel {
-  String? code;
-  String? name;
-  String? zone;
-  bool? isActive;
+  const CountryModel({this.code, this.name, this.zone, this.isActive});
 
-  CountryModel({this.code, this.name, this.zone, this.isActive});
+  factory CountryModel.fromJson(Map<String, dynamic> json) => CountryModel(
+    code: json['code']?.toString(),
+    name: json['name']?.toString(),
+    zone: json['zone']?.toString(),
+    isActive: json['is_active'] as bool?,
+  );
 
-  CountryModel.fromJson(Map<String, dynamic> json) {
-    code = json['code'];
-    name = json['name'];
-    zone = json['zone'];
-    isActive = json['is_active'];
-  }
+  final String? code;
+  final String? name;
+  final String? zone;
+  final bool? isActive;
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['code'] = code;
-    data['name'] = name;
-    data['zone'] = zone;
-    data['is_active'] = isActive;
-    return data;
-  }
+  Map<String, dynamic> toJson() => {
+    if (code != null) 'code': code,
+    if (name != null) 'name': name,
+    if (zone != null) 'zone': zone,
+    if (isActive != null) 'is_active': isActive,
+  };
+
+  CountryModel copyWith({String? code, String? name, String? zone, bool? isActive}) => CountryModel(
+    code: code ?? this.code,
+    name: name ?? this.name,
+    zone: zone ?? this.zone,
+    isActive: isActive ?? this.isActive,
+  );
 }

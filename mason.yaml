@@ -4,3 +4,23 @@ bricks:
       url: git@github.com:Everest-Develop-Center/bricks-mobile.git
       path: bricks/feature
       ref: main
+  module:
+    git:
+      url: git@github.com:Everest-Develop-Center/bricks-mobile.git
+      path: bricks/module
+      ref: main
+  module_feature:
+    git:
+      url: git@github.com:Everest-Develop-Center/bricks-mobile.git
+      path: bricks/module_feature
+      ref: main
+  util:
+    git:
+      url: git@github.com:Everest-Develop-Center/bricks-mobile.git
+      path: bricks/util
+      ref: main
+  commons:
+    git:
+      url: git@github.com:Everest-Develop-Center/bricks-mobile.git
+      path: bricks/commons
+      ref: main

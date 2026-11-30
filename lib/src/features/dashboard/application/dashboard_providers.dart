@@ -1,37 +1,23 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../common/common.dart';
-import '../data/data.dart';
+import 'package:ivistream_dashboard_admin/src/core/core.dart';
+import 'package:ivistream_dashboard_admin/src/features/dashboard/data/data.dart';
 
-final dashboardApiProvider = Provider<DashboardApi>((ref) {
-  return DashboardApi(ref.read(dioProvider));
-});
+final dashboardApiProvider = Provider<DashboardApi>((ref) => DashboardApi(ref.watch(dioProvider)));
 
-final dashboardRepositoryProvider = Provider<DashboardRepository>((ref) {
-  return DashboardRepository(ref.read(dashboardApiProvider));
-});
+final dashboardRepositoryProvider = Provider<DashboardRepository>(
+  (ref) => DashboardRepository(ref.watch(dashboardApiProvider)),
+);
 
-final adminStatsProvider = FutureProvider.autoDispose<AdminStatsModel>((ref) async {
-  final repo = ref.read(dashboardRepositoryProvider);
-  final response = await repo.getStats();
+final FutureProvider<AdminStatsModel> adminStatsProvider = FutureProvider.autoDispose<AdminStatsModel>(
+  (ref) async => (await ref.watch(dashboardRepositoryProvider).getStats()).getOrThrow(),
+);
 
-  if (response.hasError == true || response.item == null) {
-    return AdminStatsModel.empty();
-  }
+final FutureProvider<List<RecentUserModel>> recentUsersProvider = FutureProvider.autoDispose<List<RecentUserModel>>(
+  (ref) async => (await ref.watch(dashboardRepositoryProvider).getRecentUsers()).getOrThrow(),
+);
 
-  return response.item!;
-});
-
-final recentUsersProvider = FutureProvider.autoDispose<List<RecentUserModel>>((ref) async {
-  final repo = ref.read(dashboardRepositoryProvider);
-  final response = await repo.getRecentUsers();
-
-  return response.items ?? [];
-});
-
-final recentContentsProvider = FutureProvider.autoDispose<List<RecentContentModel>>((ref) async {
-  final repo = ref.read(dashboardRepositoryProvider);
-  final response = await repo.getRecentContents();
-
-  return response.items ?? [];
-});
+final FutureProvider<List<RecentContentModel>> recentContentsProvider =
+    FutureProvider.autoDispose<List<RecentContentModel>>(
+      (ref) async => (await ref.watch(dashboardRepositoryProvider).getRecentContents()).getOrThrow(),
+    );

@@ -1,155 +1,46 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'dart:async';
 
-import '../../../common/common.dart';
-import '../auth.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-// ============================================================
-// Auth State
-// ============================================================
+import 'package:ivistream_dashboard_admin/src/core/core.dart';
+import 'package:ivistream_dashboard_admin/src/features/auth/application/auth_providers.dart';
 
-class AuthState {
-  final bool isInitializing;
-  final bool isLoading;
-  final bool isAuthenticated;
-  final UserModel? user;
-  final String? error;
+class AuthController extends AsyncNotifier<void> {
+  Future<void>? _restoring;
 
-  AuthState({
-    this.isInitializing = true,
-    this.isLoading = false,
-    this.isAuthenticated = false,
-    this.user,
-    this.error,
+  @override
+  FutureOr<void> build() {}
+
+  /// Vérifie au démarrage si un cookie de session valide existe.
+  /// Appelé par l'`AuthGuard` tant que la session est `unknown`.
+  Future<void> restore() => _restoring ??= _restore().whenComplete(() => _restoring = null);
+
+  Future<void> _restore() async {
+    final result = await ref.read(authRepositoryProvider).me();
+    final session = ref.read(sessionProvider.notifier);
+    result.fold((_) => session.close(), (admin) {
+      ref.read(currentAdminProvider.notifier).set(admin);
+      session.open();
+    });
+  }
+
+  Future<void> login({required String email, required String password}) => _run(() async {
+    final repository = ref.read(authRepositoryProvider);
+    (await repository.login(email: email.trim(), password: password)).getOrThrow();
+    final admin = (await repository.me()).getOrThrow();
+    ref.read(currentAdminProvider.notifier).set(admin);
+    ref.read(sessionProvider.notifier).open();
   });
 
-  AuthState copyWith({
-    bool? isInitializing,
-    bool? isLoading,
-    bool? isAuthenticated,
-    UserModel? user,
-    String? error,
-  }) {
-    return AuthState(
-      isInitializing: isInitializing ?? this.isInitializing,
-      isLoading: isLoading ?? this.isLoading,
-      isAuthenticated: isAuthenticated ?? this.isAuthenticated,
-      user: user ?? this.user,
-      error: error,
-    );
-  }
-}
-
-// ============================================================
-// Auth Controller
-// ============================================================
-
-class AuthController extends StateNotifier<AuthState> {
-  final AuthRepository _repository;
-
-  AuthController(this._repository) : super(AuthState());
-
-  Future<void> init() async {
-    try {
-
-      final response = await _repository.getUserInfos();
-
-      if (response.hasError == true || response.item == null) {
-        throw Exception(response.message ?? "Erreur lors de la récupération du profil");
-      }
-
-      final data = response.item!;
-
-      state = state.copyWith(
-        isInitializing: false,
-        isAuthenticated: true,
-        user: data,
-      );
-    } catch (e) {
-      state = state.copyWith(
-        isInitializing: false,
-        isAuthenticated: false,
-        error: e.toString(),
-      );
-    }
-  }
-
-  Future<bool> login(String email, String password) async {
-    state = state.copyWith(isLoading: true, error: null);
-
-    try {
-      final response = await _repository.login(email, password);
-
-      if (response.hasError! || response.item == null) {
-        state = state.copyWith(isLoading: false, error: response.message);
-        return false;
-      }
-
-      final data = response.item!;
-
-      state = state.copyWith(
-        isLoading: false,
-        isAuthenticated: true,
-        user: data,
-      );
-      return true;
-    } catch (e) {
-      state = state.copyWith(
-        isLoading: false,
-        error: e.toString().replaceAll('Exception: ', ''),
-      );
-      return false;
-    }
-  }
-
-  Future<void> logout() async {
-    var logout = await _repository.logout();
-    if (!logout) return;
-
-    await SharedPreferencesService.clear();
-
-    state = AuthState(
-      isInitializing: false,
-      isAuthenticated: false,
-      user: null,
-    );
-
-    return;
-  }
-}
-
-// ============================================================
-// Providers
-// ============================================================
-
-final authApiProvider = Provider<AuthApi>((ref) {
-  return AuthApi(ref.read(dioProvider));
-});
-
-final authRepositoryProvider = Provider<AuthRepository>((ref) {
-  return AuthRepository(ref.read(authApiProvider));
-});
-
-final authControllerProvider = StateNotifierProvider<AuthController, AuthState>((ref) {
-  return AuthController(ref.read(authRepositoryProvider));
-});
-
-// ChangeNotifier pour auto_route reevaluateListenable
-class _AuthChangeNotifier extends ChangeNotifier {
-  bool _isAuthenticated = false;
-
-  void update(bool isAuthenticated) {
-    if (_isAuthenticated != isAuthenticated) {
-      _isAuthenticated = isAuthenticated;
-      notifyListeners();
-    }
-  }
-}
-
-final authChangeNotifierProvider = Provider<_AuthChangeNotifier>((ref) {
-  final notifier = _AuthChangeNotifier();
-  ref.listen(authControllerProvider, (prev, next) {
-    notifier.update(next.isAuthenticated);
+  /// La session locale est fermée même si l'appel serveur échoue.
+  Future<void> logout() => _run(() async {
+    await ref.read(authRepositoryProvider).logout();
+    ref.read(sessionProvider.notifier).close();
   });
-  return notifier;
-});
+
+  Future<void> _run(Future<void> Function() action) async {
+    if (state.isLoading) return;
+    state = const AsyncLoading();
+    state = await AsyncValue.guard(action);
+  }
+}

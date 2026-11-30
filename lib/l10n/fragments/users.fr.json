@@ -1,0 +1,82 @@
+{
+  "usersTitle": "Utilisateurs",
+  "usersSubtitle": "Gérez les comptes abonnés, leurs essais et leurs accès",
+  "usersSearchHint": "Rechercher par nom ou email…",
+  "usersColumnUser": "Utilisateur",
+  "usersColumnTrial": "Essai",
+  "usersColumnSignedUp": "Inscrit le",
+  "usersFilterStatus": "Statut",
+  "usersFilterTrial": "Essai",
+  "usersEmpty": "Aucun utilisateur trouvé",
+  "usersNoName": "Sans nom",
+  "usersActionDetails": "Voir le détail",
+  "usersActionActivate": "Activer",
+  "usersActionDeactivate": "Désactiver",
+  "usersActionExtendTrial": "Prolonger l'essai",
+  "usersActivateTitle": "Activer {name} ?",
+  "@usersActivateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "usersDeactivateTitle": "Désactiver {name} ?",
+  "@usersDeactivateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "usersActivateMessage": "L'utilisateur pourra à nouveau se connecter.",
+  "usersDeactivateMessage": "L'utilisateur ne pourra plus se connecter tant que son compte est désactivé.",
+  "usersActivated": "Utilisateur activé",
+  "usersDeactivated": "Utilisateur désactivé",
+  "usersExtendTrialTitle": "Prolonger l'essai",
+  "usersExtendTrialFor": "Pour {name}",
+  "@usersExtendTrialFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "usersExtendTrialDays": "Nombre de jours",
+  "usersExtendTrialDaysError": "Saisissez un nombre entre 1 et 365",
+  "usersExtendTrialSubmit": "Prolonger",
+  "usersTrialExtended": "{days, plural, =1{Essai prolongé d'1 jour} other{Essai prolongé de {days} jours}}",
+  "@usersTrialExtended": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "usersId": "Identifiant",
+  "usersEmailVerified": "Email vérifié",
+  "usersTrialEnd": "Fin de l'essai",
+  "usersSignedUpAt": "Inscrit le",
+  "usersLastSignIn": "Dernière connexion",
+  "usersPayments": "Paiements",
+  "usersSubscription": "Abonnement",
+  "usersSubscriptionExpires": "Expire le {date}",
+  "@usersSubscriptionExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "usersProfiles": "Profils ({count})",
+  "@usersProfiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "usersProfilePrimary": "Principal",
+  "usersProfileChild": "Enfant",
+  "usersNoSubscription": "Aucun abonnement actif"
+}

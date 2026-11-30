@@ -1,0 +1,82 @@
+{
+  "usersTitle": "Users",
+  "usersSubtitle": "Manage subscriber accounts, trials and access",
+  "usersSearchHint": "Search by name or email…",
+  "usersColumnUser": "User",
+  "usersColumnTrial": "Trial",
+  "usersColumnSignedUp": "Signed up",
+  "usersFilterStatus": "Status",
+  "usersFilterTrial": "Trial",
+  "usersEmpty": "No users found",
+  "usersNoName": "No name",
+  "usersActionDetails": "View details",
+  "usersActionActivate": "Activate",
+  "usersActionDeactivate": "Deactivate",
+  "usersActionExtendTrial": "Extend trial",
+  "usersActivateTitle": "Activate {name}?",
+  "@usersActivateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "usersDeactivateTitle": "Deactivate {name}?",
+  "@usersDeactivateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "usersActivateMessage": "The user will be able to sign in again.",
+  "usersDeactivateMessage": "The user won't be able to sign in while the account is deactivated.",
+  "usersActivated": "User activated",
+  "usersDeactivated": "User deactivated",
+  "usersExtendTrialTitle": "Extend trial",
+  "usersExtendTrialFor": "For {name}",
+  "@usersExtendTrialFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "usersExtendTrialDays": "Number of days",
+  "usersExtendTrialDaysError": "Enter a number between 1 and 365",
+  "usersExtendTrialSubmit": "Extend",
+  "usersTrialExtended": "{days, plural, =1{Trial extended by 1 day} other{Trial extended by {days} days}}",
+  "@usersTrialExtended": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "usersId": "Identifier",
+  "usersEmailVerified": "Email verified",
+  "usersTrialEnd": "Trial ends",
+  "usersSignedUpAt": "Signed up",
+  "usersLastSignIn": "Last sign-in",
+  "usersPayments": "Payments",
+  "usersSubscription": "Subscription",
+  "usersSubscriptionExpires": "Expires on {date}",
+  "@usersSubscriptionExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "usersProfiles": "Profiles ({count})",
+  "@usersProfiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "usersProfilePrimary": "Primary",
+  "usersProfileChild": "Child",
+  "usersNoSubscription": "No active subscription"
+}

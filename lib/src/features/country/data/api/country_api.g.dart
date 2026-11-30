@@ -8,7 +8,8 @@ part of 'country_api.dart';
 // RetrofitGenerator
 // **************************************************************************
 
-// ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers,unused_element,unnecessary_string_interpolations,unused_element_parameter,avoid_unused_constructor_parameters,unreachable_from_main
+// ignore_for_file: type=lint
+// ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers,unused_element,unnecessary_string_interpolations,unused_element_parameter,avoid_unused_constructor_parameters,unreachable_from_main,avoid_redundant_argument_values
 
 class _CountryApi implements CountryApi {
   _CountryApi(this._dio, {this.baseUrl, this.errorLogger});
@@ -22,8 +23,8 @@ class _CountryApi implements CountryApi {
   @override
   Future<DataResponse<CountryModel>> getCountries(
     String? query,
-    int? page,
-    int? limit,
+    int page,
+    int limit,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -59,12 +60,12 @@ class _CountryApi implements CountryApi {
   }
 
   @override
-  Future<DataResponse<CountryModel>> createCountry(CountryModel country) async {
+  Future<DataResponse<CountryModel>> createCountry(CountryModel body) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
-    _data.addAll(country.toJson());
+    _data.addAll(body.toJson());
     final _options = _setStreamType<DataResponse<CountryModel>>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
@@ -91,15 +92,14 @@ class _CountryApi implements CountryApi {
 
   @override
   Future<DataResponse<CountryModel>> updateCountry(
-    CountryModel? body,
     String code,
+    CountryModel body,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
-    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
-    _data.addAll(body?.toJson() ?? <String, dynamic>{});
+    _data.addAll(body.toJson());
     final _options = _setStreamType<DataResponse<CountryModel>>(
       Options(method: 'PUT', headers: _headers, extra: _extra)
           .compose(

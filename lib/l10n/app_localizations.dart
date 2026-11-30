@@ -1,0 +1,2738 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_fr.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('fr'),
+  ];
+
+  /// No description provided for @genresTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Genres'**
+  String get genresTitle;
+
+  /// No description provided for @genresSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun genre} =1{1 genre au total} other{{count} genres au total}}'**
+  String genresSubtitle(int count);
+
+  /// No description provided for @genresNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau genre'**
+  String get genresNew;
+
+  /// No description provided for @genresSearch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher un genre…'**
+  String get genresSearch;
+
+  /// No description provided for @genresEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun genre trouvé'**
+  String get genresEmpty;
+
+  /// No description provided for @genresCreateTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un genre'**
+  String get genresCreateTitle;
+
+  /// No description provided for @genresEditTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier « {name} »'**
+  String genresEditTitle(String name);
+
+  /// No description provided for @genresSlug.
+  ///
+  /// In fr, this message translates to:
+  /// **'Slug'**
+  String get genresSlug;
+
+  /// No description provided for @genresCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Genre créé'**
+  String get genresCreated;
+
+  /// No description provided for @genresUpdated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Genre mis à jour'**
+  String get genresUpdated;
+
+  /// No description provided for @genresActivate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer'**
+  String get genresActivate;
+
+  /// No description provided for @genresDeactivate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactiver'**
+  String get genresDeactivate;
+
+  /// No description provided for @personsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personnes'**
+  String get personsTitle;
+
+  /// No description provided for @personsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucune personne} =1{1 personne au total} other{{count} personnes au total}}'**
+  String personsSubtitle(int count);
+
+  /// No description provided for @personsNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle personne'**
+  String get personsNew;
+
+  /// No description provided for @personsSearch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher une personne…'**
+  String get personsSearch;
+
+  /// No description provided for @personsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune personne trouvée'**
+  String get personsEmpty;
+
+  /// No description provided for @personsCreateTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle personne'**
+  String get personsCreateTitle;
+
+  /// No description provided for @personsEditTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier « {name} »'**
+  String personsEditTitle(String name);
+
+  /// No description provided for @personsBio.
+  ///
+  /// In fr, this message translates to:
+  /// **'Biographie'**
+  String get personsBio;
+
+  /// No description provided for @personsPhotoUrl.
+  ///
+  /// In fr, this message translates to:
+  /// **'URL de la photo'**
+  String get personsPhotoUrl;
+
+  /// No description provided for @personsCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personne créée'**
+  String get personsCreated;
+
+  /// No description provided for @personsUpdated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personne mise à jour'**
+  String get personsUpdated;
+
+  /// No description provided for @personsRoleDirector.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réalisateur'**
+  String get personsRoleDirector;
+
+  /// No description provided for @personsRoleActor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Acteur'**
+  String get personsRoleActor;
+
+  /// No description provided for @personsInvalidUrl.
+  ///
+  /// In fr, this message translates to:
+  /// **'URL invalide'**
+  String get personsInvalidUrl;
+
+  /// No description provided for @countriesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pays'**
+  String get countriesTitle;
+
+  /// No description provided for @countriesSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun pays} =1{1 pays au total} other{{count} pays au total}}'**
+  String countriesSubtitle(int count);
+
+  /// No description provided for @countriesNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau pays'**
+  String get countriesNew;
+
+  /// No description provided for @countriesSearch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher un pays…'**
+  String get countriesSearch;
+
+  /// No description provided for @countriesEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun pays trouvé'**
+  String get countriesEmpty;
+
+  /// No description provided for @countriesCreateTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un pays'**
+  String get countriesCreateTitle;
+
+  /// No description provided for @countriesEditTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier « {name} »'**
+  String countriesEditTitle(String name);
+
+  /// No description provided for @countriesCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code ISO'**
+  String get countriesCode;
+
+  /// No description provided for @countriesCodeHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex. CI, FR'**
+  String get countriesCodeHint;
+
+  /// No description provided for @countriesCodeInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'2 lettres attendues (ISO 3166-1)'**
+  String get countriesCodeInvalid;
+
+  /// No description provided for @countriesZone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Zone'**
+  String get countriesZone;
+
+  /// No description provided for @countriesZoneAfrica.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afrique'**
+  String get countriesZoneAfrica;
+
+  /// No description provided for @countriesZoneInternational.
+  ///
+  /// In fr, this message translates to:
+  /// **'International'**
+  String get countriesZoneInternational;
+
+  /// No description provided for @countriesCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pays créé'**
+  String get countriesCreated;
+
+  /// No description provided for @countriesUpdated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pays mis à jour'**
+  String get countriesUpdated;
+
+  /// No description provided for @appName.
+  ///
+  /// In fr, this message translates to:
+  /// **'IviStream Admin'**
+  String get appName;
+
+  /// No description provided for @appTagline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Espace administration'**
+  String get appTagline;
+
+  /// No description provided for @commonSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get commonSave;
+
+  /// No description provided for @commonCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get commonCancel;
+
+  /// No description provided for @commonConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer'**
+  String get commonConfirm;
+
+  /// No description provided for @commonDelete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
+  String get commonDelete;
+
+  /// No description provided for @commonEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
+  String get commonEdit;
+
+  /// No description provided for @commonAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter'**
+  String get commonAdd;
+
+  /// No description provided for @commonCreate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer'**
+  String get commonCreate;
+
+  /// No description provided for @commonUpdate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre à jour'**
+  String get commonUpdate;
+
+  /// No description provided for @commonClose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer'**
+  String get commonClose;
+
+  /// No description provided for @commonRetry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessayer'**
+  String get commonRetry;
+
+  /// No description provided for @commonSearch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher…'**
+  String get commonSearch;
+
+  /// No description provided for @commonActions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actions'**
+  String get commonActions;
+
+  /// No description provided for @commonStatus.
+  ///
+  /// In fr, this message translates to:
+  /// **'Statut'**
+  String get commonStatus;
+
+  /// No description provided for @commonActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actif'**
+  String get commonActive;
+
+  /// No description provided for @commonInactive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inactif'**
+  String get commonInactive;
+
+  /// No description provided for @commonAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous'**
+  String get commonAll;
+
+  /// No description provided for @commonYes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Oui'**
+  String get commonYes;
+
+  /// No description provided for @commonNo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non'**
+  String get commonNo;
+
+  /// No description provided for @commonName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get commonName;
+
+  /// No description provided for @commonEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Email'**
+  String get commonEmail;
+
+  /// No description provided for @commonPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone'**
+  String get commonPhone;
+
+  /// No description provided for @commonDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description'**
+  String get commonDescription;
+
+  /// No description provided for @commonCountry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pays'**
+  String get commonCountry;
+
+  /// No description provided for @commonRole.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rôle'**
+  String get commonRole;
+
+  /// No description provided for @commonCreatedAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créé le'**
+  String get commonCreatedAt;
+
+  /// No description provided for @commonDetails.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détails'**
+  String get commonDetails;
+
+  /// No description provided for @commonRefresh.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actualiser'**
+  String get commonRefresh;
+
+  /// No description provided for @commonFilters.
+  ///
+  /// In fr, this message translates to:
+  /// **'Filtres'**
+  String get commonFilters;
+
+  /// No description provided for @commonClearFilters.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réinitialiser'**
+  String get commonClearFilters;
+
+  /// No description provided for @commonNoData.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune donnée'**
+  String get commonNoData;
+
+  /// No description provided for @commonNoResults.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun résultat ne correspond à votre recherche'**
+  String get commonNoResults;
+
+  /// No description provided for @commonLoading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chargement…'**
+  String get commonLoading;
+
+  /// No description provided for @commonUnknown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inconnu'**
+  String get commonUnknown;
+
+  /// No description provided for @commonNotAvailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'N/A'**
+  String get commonNotAvailable;
+
+  /// No description provided for @commonSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifications enregistrées'**
+  String get commonSaved;
+
+  /// No description provided for @commonCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Élément créé avec succès'**
+  String get commonCreated;
+
+  /// No description provided for @commonDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Élément supprimé'**
+  String get commonDeleted;
+
+  /// No description provided for @commonOperationFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'opération a échoué'**
+  String get commonOperationFailed;
+
+  /// No description provided for @commonRequiredField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Champ obligatoire'**
+  String get commonRequiredField;
+
+  /// No description provided for @commonInvalidEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse email invalide'**
+  String get commonInvalidEmail;
+
+  /// No description provided for @commonInvalidNumber.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nombre invalide'**
+  String get commonInvalidNumber;
+
+  /// No description provided for @commonPageOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Page {page} sur {total}'**
+  String commonPageOf(int page, int total);
+
+  /// No description provided for @commonTotalItems.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun élément} =1{1 élément} other{{count} éléments}}'**
+  String commonTotalItems(int count);
+
+  /// No description provided for @commonPickImage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cliquez pour ajouter une image'**
+  String get commonPickImage;
+
+  /// No description provided for @commonRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer'**
+  String get commonRemove;
+
+  /// No description provided for @commonImageLoadFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger cette image'**
+  String get commonImageLoadFailed;
+
+  /// No description provided for @commonSelectAtLeastOne.
+  ///
+  /// In fr, this message translates to:
+  /// **'Veuillez sélectionner au moins un élément'**
+  String get commonSelectAtLeastOne;
+
+  /// No description provided for @commonSearchIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher dans {label}…'**
+  String commonSearchIn(String label);
+
+  /// No description provided for @navDashboard.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tableau de bord'**
+  String get navDashboard;
+
+  /// No description provided for @navUsers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilisateurs'**
+  String get navUsers;
+
+  /// No description provided for @navContents.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenus'**
+  String get navContents;
+
+  /// No description provided for @navGenres.
+  ///
+  /// In fr, this message translates to:
+  /// **'Genres'**
+  String get navGenres;
+
+  /// No description provided for @navProducers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Producteurs'**
+  String get navProducers;
+
+  /// No description provided for @navPersons.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personnes'**
+  String get navPersons;
+
+  /// No description provided for @navCountries.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pays'**
+  String get navCountries;
+
+  /// No description provided for @navRevenues.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenus'**
+  String get navRevenues;
+
+  /// No description provided for @navTeam.
+  ///
+  /// In fr, this message translates to:
+  /// **'Équipe admin'**
+  String get navTeam;
+
+  /// No description provided for @navSectionCatalog.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catalogue'**
+  String get navSectionCatalog;
+
+  /// No description provided for @navSectionCommunity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Communauté'**
+  String get navSectionCommunity;
+
+  /// No description provided for @navSectionFinance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Finance'**
+  String get navSectionFinance;
+
+  /// No description provided for @navSectionAdmin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Administration'**
+  String get navSectionAdmin;
+
+  /// No description provided for @navCollapse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réduire le menu'**
+  String get navCollapse;
+
+  /// No description provided for @navExpand.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déplier le menu'**
+  String get navExpand;
+
+  /// No description provided for @authTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bienvenue'**
+  String get authTitle;
+
+  /// No description provided for @authSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connectez-vous à l\'espace d\'administration IviStream'**
+  String get authSubtitle;
+
+  /// No description provided for @authEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse email'**
+  String get authEmail;
+
+  /// No description provided for @authPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe'**
+  String get authPassword;
+
+  /// No description provided for @authSignIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se connecter'**
+  String get authSignIn;
+
+  /// No description provided for @authSignOut.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déconnexion'**
+  String get authSignOut;
+
+  /// No description provided for @authSignOutConfirmTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter ?'**
+  String get authSignOutConfirmTitle;
+
+  /// No description provided for @authSignOutConfirmMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous devrez saisir à nouveau vos identifiants pour accéder au tableau de bord.'**
+  String get authSignOutConfirmMessage;
+
+  /// No description provided for @authSignedOut.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous êtes déconnecté'**
+  String get authSignedOut;
+
+  /// No description provided for @authSessionExpired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre session a expiré, veuillez vous reconnecter'**
+  String get authSessionExpired;
+
+  /// No description provided for @authShowPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher le mot de passe'**
+  String get authShowPassword;
+
+  /// No description provided for @authHidePassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Masquer le mot de passe'**
+  String get authHidePassword;
+
+  /// No description provided for @authHeroTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pilotez votre plateforme de streaming'**
+  String get authHeroTitle;
+
+  /// No description provided for @authHeroSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenus, producteurs, abonnés et revenus : tout au même endroit.'**
+  String get authHeroSubtitle;
+
+  /// No description provided for @roleSuperAdmin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Super admin'**
+  String get roleSuperAdmin;
+
+  /// No description provided for @roleContentManager.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gestionnaire de contenu'**
+  String get roleContentManager;
+
+  /// No description provided for @roleFinanceManager.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gestionnaire financier'**
+  String get roleFinanceManager;
+
+  /// No description provided for @roleSupportAgent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Agent support'**
+  String get roleSupportAgent;
+
+  /// No description provided for @roleAnalyst.
+  ///
+  /// In fr, this message translates to:
+  /// **'Analyste'**
+  String get roleAnalyst;
+
+  /// No description provided for @errorNetwork.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion impossible. Vérifiez votre réseau et réessayez.'**
+  String get errorNetwork;
+
+  /// No description provided for @errorUnauthorized.
+  ///
+  /// In fr, this message translates to:
+  /// **'Session expirée, veuillez vous reconnecter.'**
+  String get errorUnauthorized;
+
+  /// No description provided for @errorServer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le serveur a rencontré une erreur. Réessayez plus tard.'**
+  String get errorServer;
+
+  /// No description provided for @errorUnknown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une erreur inattendue est survenue.'**
+  String get errorUnknown;
+
+  /// No description provided for @errorTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Oups, quelque chose s\'est mal passé'**
+  String get errorTitle;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Thème clair'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In fr, this message translates to:
+  /// **'Thème sombre'**
+  String get themeDark;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In fr, this message translates to:
+  /// **'Thème système'**
+  String get themeSystem;
+
+  /// No description provided for @languageLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Langue'**
+  String get languageLabel;
+
+  /// No description provided for @uploadChooseVideo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir un fichier vidéo'**
+  String get uploadChooseVideo;
+
+  /// No description provided for @uploadPreparing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Préparation de l\'envoi…'**
+  String get uploadPreparing;
+
+  /// No description provided for @uploadProcessing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fichier envoyé — traitement en cours (quelques minutes selon la taille)…'**
+  String get uploadProcessing;
+
+  /// No description provided for @uploadReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vidéo prête'**
+  String get uploadReady;
+
+  /// No description provided for @uploadReplace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remplacer'**
+  String get uploadReplace;
+
+  /// No description provided for @uploadFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échec de l\'envoi'**
+  String get uploadFailed;
+
+  /// No description provided for @uploadTooLong.
+  ///
+  /// In fr, this message translates to:
+  /// **'Traitement trop long — vérifiez le statut plus tard.'**
+  String get uploadTooLong;
+
+  /// No description provided for @uploadProcessingFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le traitement de la vidéo a échoué.'**
+  String get uploadProcessingFailed;
+
+  /// No description provided for @contentTypeMovie.
+  ///
+  /// In fr, this message translates to:
+  /// **'Film'**
+  String get contentTypeMovie;
+
+  /// No description provided for @contentTypeSeries.
+  ///
+  /// In fr, this message translates to:
+  /// **'Série'**
+  String get contentTypeSeries;
+
+  /// No description provided for @contentTypeDocumentary.
+  ///
+  /// In fr, this message translates to:
+  /// **'Documentaire'**
+  String get contentTypeDocumentary;
+
+  /// No description provided for @contentTypeShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Court-métrage'**
+  String get contentTypeShort;
+
+  /// No description provided for @contentStatusDraft.
+  ///
+  /// In fr, this message translates to:
+  /// **'Brouillon'**
+  String get contentStatusDraft;
+
+  /// No description provided for @contentStatusProcessing.
+  ///
+  /// In fr, this message translates to:
+  /// **'En traitement'**
+  String get contentStatusProcessing;
+
+  /// No description provided for @contentStatusPublished.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publié'**
+  String get contentStatusPublished;
+
+  /// No description provided for @contentStatusArchived.
+  ///
+  /// In fr, this message translates to:
+  /// **'Archivé'**
+  String get contentStatusArchived;
+
+  /// No description provided for @trialStatusAvailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Disponible'**
+  String get trialStatusAvailable;
+
+  /// No description provided for @trialStatusActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Essai en cours'**
+  String get trialStatusActive;
+
+  /// No description provided for @trialStatusExpired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Expiré'**
+  String get trialStatusExpired;
+
+  /// No description provided for @trialStatusConverted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Converti'**
+  String get trialStatusConverted;
+
+  /// No description provided for @contentsAccess.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accès'**
+  String get contentsAccess;
+
+  /// No description provided for @contentsActors.
+  ///
+  /// In fr, this message translates to:
+  /// **'Acteurs'**
+  String get contentsActors;
+
+  /// No description provided for @contentsAddEpisode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un épisode'**
+  String get contentsAddEpisode;
+
+  /// No description provided for @contentsAddPreview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un aperçu'**
+  String get contentsAddPreview;
+
+  /// No description provided for @contentsAddSeason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une saison'**
+  String get contentsAddSeason;
+
+  /// No description provided for @contentsAddSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renseignez les informations du film ou de la série'**
+  String get contentsAddSubtitle;
+
+  /// No description provided for @contentsAddTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau contenu'**
+  String get contentsAddTitle;
+
+  /// No description provided for @contentsAddTrailer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une bande-annonce'**
+  String get contentsAddTrailer;
+
+  /// No description provided for @contentsAddVideo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter la vidéo'**
+  String get contentsAddVideo;
+
+  /// No description provided for @contentsArchive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Archiver'**
+  String get contentsArchive;
+
+  /// No description provided for @contentsArchiveMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le contenu ne sera plus visible par les utilisateurs.'**
+  String get contentsArchiveMessage;
+
+  /// No description provided for @contentsArchiveTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Archiver « {title} » ?'**
+  String contentsArchiveTitle(String title);
+
+  /// No description provided for @contentsArchived.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenu archivé'**
+  String get contentsArchived;
+
+  /// No description provided for @contentsAvailability.
+  ///
+  /// In fr, this message translates to:
+  /// **'Zone de disponibilité'**
+  String get contentsAvailability;
+
+  /// No description provided for @contentsAvailabilityExclusive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exclusif à certains pays'**
+  String get contentsAvailabilityExclusive;
+
+  /// No description provided for @contentsAvailabilityGlobal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Disponible partout'**
+  String get contentsAvailabilityGlobal;
+
+  /// No description provided for @contentsBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour'**
+  String get contentsBack;
+
+  /// No description provided for @contentsBanner.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bannière'**
+  String get contentsBanner;
+
+  /// No description provided for @contentsColumnContent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenu'**
+  String get contentsColumnContent;
+
+  /// No description provided for @contentsCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenu créé avec succès'**
+  String get contentsCreated;
+
+  /// No description provided for @contentsDirectors.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réalisation'**
+  String get contentsDirectors;
+
+  /// No description provided for @contentsEditTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le contenu'**
+  String get contentsEditTitle;
+
+  /// No description provided for @contentsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun contenu pour le moment'**
+  String get contentsEmpty;
+
+  /// No description provided for @contentsEpisodeCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun épisode} =1{1 épisode} other{{count} épisodes}}'**
+  String contentsEpisodeCount(int count);
+
+  /// No description provided for @contentsEpisodeFillFirst.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renseignez le numéro et le titre de l\'épisode pour pouvoir envoyer la vidéo.'**
+  String get contentsEpisodeFillFirst;
+
+  /// No description provided for @contentsEpisodeNumber.
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéro d\'épisode'**
+  String get contentsEpisodeNumber;
+
+  /// No description provided for @contentsEpisodeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre de l\'épisode'**
+  String get contentsEpisodeTitle;
+
+  /// No description provided for @contentsMainVideo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vidéo principale'**
+  String get contentsMainVideo;
+
+  /// No description provided for @contentsMaturity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Public cible'**
+  String get contentsMaturity;
+
+  /// No description provided for @contentsNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau contenu'**
+  String get contentsNew;
+
+  /// No description provided for @contentsNewPerson.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle personne'**
+  String get contentsNewPerson;
+
+  /// No description provided for @contentsNewPersonHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez-la ensuite au casting'**
+  String get contentsNewPersonHint;
+
+  /// No description provided for @contentsNoRentalPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun prix de location défini'**
+  String get contentsNoRentalPrice;
+
+  /// No description provided for @contentsNoRevenue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun revenu enregistré pour le moment'**
+  String get contentsNoRevenue;
+
+  /// No description provided for @contentsNoSeason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune saison pour le moment'**
+  String get contentsNoSeason;
+
+  /// No description provided for @contentsNoVideo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune vidéo pour le moment'**
+  String get contentsNoVideo;
+
+  /// No description provided for @contentsOriginCountry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pays d\'origine'**
+  String get contentsOriginCountry;
+
+  /// No description provided for @contentsPayoutLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'{minutes} min · {rentals} locations'**
+  String contentsPayoutLine(String minutes, String rentals);
+
+  /// No description provided for @contentsPersonBio.
+  ///
+  /// In fr, this message translates to:
+  /// **'Biographie'**
+  String get contentsPersonBio;
+
+  /// No description provided for @contentsPersonCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personne créée'**
+  String get contentsPersonCreated;
+
+  /// No description provided for @contentsPoster.
+  ///
+  /// In fr, this message translates to:
+  /// **'Affiche'**
+  String get contentsPoster;
+
+  /// No description provided for @contentsPreviews.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aperçus'**
+  String get contentsPreviews;
+
+  /// No description provided for @contentsProducer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Producteur'**
+  String get contentsProducer;
+
+  /// No description provided for @contentsPublish.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publier'**
+  String get contentsPublish;
+
+  /// No description provided for @contentsPublishMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le contenu sera visible par les utilisateurs.'**
+  String get contentsPublishMessage;
+
+  /// No description provided for @contentsPublishTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publier « {title} » ?'**
+  String contentsPublishTitle(String title);
+
+  /// No description provided for @contentsPublished.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenu publié'**
+  String get contentsPublished;
+
+  /// No description provided for @contentsPublishedAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publié le'**
+  String get contentsPublishedAt;
+
+  /// No description provided for @contentsReleaseYear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Année de sortie'**
+  String get contentsReleaseYear;
+
+  /// No description provided for @contentsRentalPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix de location'**
+  String get contentsRentalPrice;
+
+  /// No description provided for @contentsRentalPriceValue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix de location : {price}'**
+  String contentsRentalPriceValue(String price);
+
+  /// No description provided for @contentsRentals.
+  ///
+  /// In fr, this message translates to:
+  /// **'Locations'**
+  String get contentsRentals;
+
+  /// No description provided for @contentsSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher par titre…'**
+  String get contentsSearchHint;
+
+  /// No description provided for @contentsSeasonCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saison créée'**
+  String get contentsSeasonCreated;
+
+  /// No description provided for @contentsSeasonLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saison {number}'**
+  String contentsSeasonLabel(int number);
+
+  /// No description provided for @contentsSeasonNumber.
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéro de saison'**
+  String get contentsSeasonNumber;
+
+  /// No description provided for @contentsSectionCast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Casting'**
+  String get contentsSectionCast;
+
+  /// No description provided for @contentsSectionDistribution.
+  ///
+  /// In fr, this message translates to:
+  /// **'Diffusion'**
+  String get contentsSectionDistribution;
+
+  /// No description provided for @contentsSectionGeneral.
+  ///
+  /// In fr, this message translates to:
+  /// **'Informations générales'**
+  String get contentsSectionGeneral;
+
+  /// No description provided for @contentsSectionInfo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Informations'**
+  String get contentsSectionInfo;
+
+  /// No description provided for @contentsSectionPromo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bandes-annonces & aperçus'**
+  String get contentsSectionPromo;
+
+  /// No description provided for @contentsSectionRevenue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenus & location'**
+  String get contentsSectionRevenue;
+
+  /// No description provided for @contentsSectionSeasons.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisons & épisodes'**
+  String get contentsSectionSeasons;
+
+  /// No description provided for @contentsSectionVisuals.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visuels'**
+  String get contentsSectionVisuals;
+
+  /// No description provided for @contentsStatAverage.
+  ///
+  /// In fr, this message translates to:
+  /// **'moy. {value}'**
+  String contentsStatAverage(String value);
+
+  /// No description provided for @contentsStatCompletion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taux de complétion'**
+  String get contentsStatCompletion;
+
+  /// No description provided for @contentsStatViewers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Spectateurs uniques'**
+  String get contentsStatViewers;
+
+  /// No description provided for @contentsStatViews.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vues totales'**
+  String get contentsStatViews;
+
+  /// No description provided for @contentsStatWatchTime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Temps de visionnage'**
+  String get contentsStatWatchTime;
+
+  /// No description provided for @contentsSynopsis.
+  ///
+  /// In fr, this message translates to:
+  /// **'Synopsis'**
+  String get contentsSynopsis;
+
+  /// No description provided for @contentsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre'**
+  String get contentsTitle;
+
+  /// No description provided for @contentsTitleOptional.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre (optionnel)'**
+  String get contentsTitleOptional;
+
+  /// No description provided for @contentsTotalEarned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Total reversé'**
+  String get contentsTotalEarned;
+
+  /// No description provided for @contentsTrailers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bandes-annonces'**
+  String get contentsTrailers;
+
+  /// No description provided for @contentsType.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type'**
+  String get contentsType;
+
+  /// No description provided for @contentsUnknownPeriod.
+  ///
+  /// In fr, this message translates to:
+  /// **'Période inconnue'**
+  String get contentsUnknownPeriod;
+
+  /// No description provided for @contentsVideoFile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fichier vidéo'**
+  String get contentsVideoFile;
+
+  /// No description provided for @contentsVideoTitleOptional.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre (optionnel)'**
+  String get contentsVideoTitleOptional;
+
+  /// No description provided for @contentsVideoUploaded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vidéo envoyée et prête'**
+  String get contentsVideoUploaded;
+
+  /// No description provided for @contentsAccessFree.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gratuit'**
+  String get contentsAccessFree;
+
+  /// No description provided for @contentsAccessPremium.
+  ///
+  /// In fr, this message translates to:
+  /// **'Premium'**
+  String get contentsAccessPremium;
+
+  /// No description provided for @contentsAccessRental.
+  ///
+  /// In fr, this message translates to:
+  /// **'Location'**
+  String get contentsAccessRental;
+
+  /// No description provided for @contentsMaturityAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout public'**
+  String get contentsMaturityAll;
+
+  /// No description provided for @contentsVideoRoleMain.
+  ///
+  /// In fr, this message translates to:
+  /// **'Principale'**
+  String get contentsVideoRoleMain;
+
+  /// No description provided for @contentsVideoRoleTrailer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bande-annonce'**
+  String get contentsVideoRoleTrailer;
+
+  /// No description provided for @contentsVideoRolePreview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aperçu'**
+  String get contentsVideoRolePreview;
+
+  /// No description provided for @contentsVideoRoleRecap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résumé'**
+  String get contentsVideoRoleRecap;
+
+  /// No description provided for @contentsVideoReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prête'**
+  String get contentsVideoReady;
+
+  /// No description provided for @contentsVideoFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échec'**
+  String get contentsVideoFailed;
+
+  /// No description provided for @contentsVideoNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune vidéo'**
+  String get contentsVideoNone;
+
+  /// No description provided for @contentsVideoProcessing.
+  ///
+  /// In fr, this message translates to:
+  /// **'En traitement'**
+  String get contentsVideoProcessing;
+
+  /// No description provided for @contentsSourceSubscription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abonnements'**
+  String get contentsSourceSubscription;
+
+  /// No description provided for @contentsSourceRental.
+  ///
+  /// In fr, this message translates to:
+  /// **'Locations'**
+  String get contentsSourceRental;
+
+  /// No description provided for @contentsSourceAdvertising.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publicité'**
+  String get contentsSourceAdvertising;
+
+  /// No description provided for @dashboardTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vue d\'ensemble'**
+  String get dashboardTitle;
+
+  /// No description provided for @dashboardSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les chiffres clés de la plateforme en temps réel'**
+  String get dashboardSubtitle;
+
+  /// No description provided for @dashboardUsers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilisateurs'**
+  String get dashboardUsers;
+
+  /// No description provided for @dashboardActiveUsers.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} actifs'**
+  String dashboardActiveUsers(String count);
+
+  /// No description provided for @dashboardProducers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Producteurs'**
+  String get dashboardProducers;
+
+  /// No description provided for @dashboardContents.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenus'**
+  String get dashboardContents;
+
+  /// No description provided for @dashboardPublished.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} publiés'**
+  String dashboardPublished(String count);
+
+  /// No description provided for @dashboardViews.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vues totales'**
+  String get dashboardViews;
+
+  /// No description provided for @dashboardWatchTime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Temps de visionnage'**
+  String get dashboardWatchTime;
+
+  /// No description provided for @dashboardSubscriptions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abonnements actifs'**
+  String get dashboardSubscriptions;
+
+  /// No description provided for @dashboardRentals.
+  ///
+  /// In fr, this message translates to:
+  /// **'Locations'**
+  String get dashboardRentals;
+
+  /// No description provided for @dashboardRecentUsers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Derniers inscrits'**
+  String get dashboardRecentUsers;
+
+  /// No description provided for @dashboardRecentContents.
+  ///
+  /// In fr, this message translates to:
+  /// **'Derniers contenus'**
+  String get dashboardRecentContents;
+
+  /// No description provided for @dashboardNoUsers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun inscrit pour le moment'**
+  String get dashboardNoUsers;
+
+  /// No description provided for @dashboardNoContents.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun contenu pour le moment'**
+  String get dashboardNoContents;
+
+  /// No description provided for @dashboardSeeAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout voir'**
+  String get dashboardSeeAll;
+
+  /// No description provided for @dashboardPublicationRate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taux de publication'**
+  String get dashboardPublicationRate;
+
+  /// No description provided for @dashboardActivationRate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taux d\'activation'**
+  String get dashboardActivationRate;
+
+  /// No description provided for @producersTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Producteurs'**
+  String get producersTitle;
+
+  /// No description provided for @producersSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maisons de production, vérification et équipes'**
+  String get producersSubtitle;
+
+  /// No description provided for @producersAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau producteur'**
+  String get producersAdd;
+
+  /// No description provided for @producersSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher par nom…'**
+  String get producersSearchHint;
+
+  /// No description provided for @producersColumnProducer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Producteur'**
+  String get producersColumnProducer;
+
+  /// No description provided for @producersColumnVerified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérification'**
+  String get producersColumnVerified;
+
+  /// No description provided for @producersVerified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifié'**
+  String get producersVerified;
+
+  /// No description provided for @producersNotVerified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non vérifié'**
+  String get producersNotVerified;
+
+  /// No description provided for @producersVerify.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifier'**
+  String get producersVerify;
+
+  /// No description provided for @producersUnverify.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer la vérification'**
+  String get producersUnverify;
+
+  /// No description provided for @producersVerifiedSuccess.
+  ///
+  /// In fr, this message translates to:
+  /// **'Producteur vérifié'**
+  String get producersVerifiedSuccess;
+
+  /// No description provided for @producersUnverifiedSuccess.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérification retirée'**
+  String get producersUnverifiedSuccess;
+
+  /// No description provided for @producersEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun producteur trouvé'**
+  String get producersEmpty;
+
+  /// No description provided for @producersCreateTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau producteur'**
+  String get producersCreateTitle;
+
+  /// No description provided for @producersEditTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier {name}'**
+  String producersEditTitle(String name);
+
+  /// No description provided for @producersOriginCountry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pays d\'origine'**
+  String get producersOriginCountry;
+
+  /// No description provided for @producersContact.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contact'**
+  String get producersContact;
+
+  /// No description provided for @producersCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Producteur créé'**
+  String get producersCreated;
+
+  /// No description provided for @producersUpdated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Producteur modifié'**
+  String get producersUpdated;
+
+  /// No description provided for @producersSlug.
+  ///
+  /// In fr, this message translates to:
+  /// **'Slug'**
+  String get producersSlug;
+
+  /// No description provided for @producersContents.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenus'**
+  String get producersContents;
+
+  /// No description provided for @producersTeam.
+  ///
+  /// In fr, this message translates to:
+  /// **'Équipe ({count})'**
+  String producersTeam(int count);
+
+  /// No description provided for @producersNoMembers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun membre dans l\'équipe'**
+  String get producersNoMembers;
+
+  /// No description provided for @producersAddMember.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un membre'**
+  String get producersAddMember;
+
+  /// No description provided for @producersMemberLastName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get producersMemberLastName;
+
+  /// No description provided for @producersMemberFirstName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prénoms'**
+  String get producersMemberFirstName;
+
+  /// No description provided for @producersMemberAdded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Membre ajouté'**
+  String get producersMemberAdded;
+
+  /// No description provided for @producersMemberRemoved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Membre retiré'**
+  String get producersMemberRemoved;
+
+  /// No description provided for @producersRemoveMember.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer le membre'**
+  String get producersRemoveMember;
+
+  /// No description provided for @producersRemoveMemberTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer ce membre ?'**
+  String get producersRemoveMemberTitle;
+
+  /// No description provided for @producersRemoveMemberMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} sera retiré de l\'équipe du producteur.'**
+  String producersRemoveMemberMessage(String name);
+
+  /// No description provided for @producersOwnerHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le propriétaire est désigné via un accès dédié et remplace le propriétaire actuel.'**
+  String get producersOwnerHint;
+
+  /// No description provided for @producersRoleOwner.
+  ///
+  /// In fr, this message translates to:
+  /// **'Propriétaire'**
+  String get producersRoleOwner;
+
+  /// No description provided for @producersRoleManager.
+  ///
+  /// In fr, this message translates to:
+  /// **'Manager'**
+  String get producersRoleManager;
+
+  /// No description provided for @producersRoleAccountant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comptable'**
+  String get producersRoleAccountant;
+
+  /// No description provided for @producersRoleViewer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lecteur'**
+  String get producersRoleViewer;
+
+  /// No description provided for @revenuesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenus'**
+  String get revenuesTitle;
+
+  /// No description provided for @revenuesSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chiffre d\'affaires, répartition et reversements aux producteurs'**
+  String get revenuesSubtitle;
+
+  /// No description provided for @revenuesTabOverview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vue d\'ensemble'**
+  String get revenuesTabOverview;
+
+  /// No description provided for @revenuesTabProducers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Producteurs'**
+  String get revenuesTabProducers;
+
+  /// No description provided for @revenuesTabPayouts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reversements'**
+  String get revenuesTabPayouts;
+
+  /// No description provided for @revenuesTotalGross.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chiffre d\'affaires'**
+  String get revenuesTotalGross;
+
+  /// No description provided for @revenuesProducerShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Part producteurs'**
+  String get revenuesProducerShare;
+
+  /// No description provided for @revenuesPlatformShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Part plateforme'**
+  String get revenuesPlatformShare;
+
+  /// No description provided for @revenuesPendingPayouts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reversements en attente'**
+  String get revenuesPendingPayouts;
+
+  /// No description provided for @revenuesPendingCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun reversement} =1{1 reversement} other{{count} reversements}}'**
+  String revenuesPendingCount(int count);
+
+  /// No description provided for @revenuesMonthlyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Évolution mensuelle'**
+  String get revenuesMonthlyTitle;
+
+  /// No description provided for @revenuesMonthlySubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenus bruts par source'**
+  String get revenuesMonthlySubtitle;
+
+  /// No description provided for @revenuesBySourceTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répartition par source'**
+  String get revenuesBySourceTitle;
+
+  /// No description provided for @revenuesNoData.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune donnée de revenus pour le moment'**
+  String get revenuesNoData;
+
+  /// No description provided for @revenuesSourceSubscription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abonnements'**
+  String get revenuesSourceSubscription;
+
+  /// No description provided for @revenuesSourceRental.
+  ///
+  /// In fr, this message translates to:
+  /// **'Locations'**
+  String get revenuesSourceRental;
+
+  /// No description provided for @revenuesSourceAdvertising.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publicité'**
+  String get revenuesSourceAdvertising;
+
+  /// No description provided for @revenuesProducersTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenus par producteur'**
+  String get revenuesProducersTitle;
+
+  /// No description provided for @revenuesNoProducers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun revenu producteur'**
+  String get revenuesNoProducers;
+
+  /// No description provided for @revenuesColProducer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Producteur'**
+  String get revenuesColProducer;
+
+  /// No description provided for @revenuesColGross.
+  ///
+  /// In fr, this message translates to:
+  /// **'CA brut'**
+  String get revenuesColGross;
+
+  /// No description provided for @revenuesColProducerShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Part producteur'**
+  String get revenuesColProducerShare;
+
+  /// No description provided for @revenuesColPlatformShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Part plateforme'**
+  String get revenuesColPlatformShare;
+
+  /// No description provided for @revenuesColSource.
+  ///
+  /// In fr, this message translates to:
+  /// **'Source'**
+  String get revenuesColSource;
+
+  /// No description provided for @revenuesColPeriod.
+  ///
+  /// In fr, this message translates to:
+  /// **'Période'**
+  String get revenuesColPeriod;
+
+  /// No description provided for @revenuesColAmount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant'**
+  String get revenuesColAmount;
+
+  /// No description provided for @revenuesNoPayouts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun reversement ne correspond à ces filtres'**
+  String get revenuesNoPayouts;
+
+  /// No description provided for @revenuesFilterStatus.
+  ///
+  /// In fr, this message translates to:
+  /// **'Statut'**
+  String get revenuesFilterStatus;
+
+  /// No description provided for @revenuesFilterProducer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Producteur'**
+  String get revenuesFilterProducer;
+
+  /// No description provided for @revenuesStatusPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente'**
+  String get revenuesStatusPending;
+
+  /// No description provided for @revenuesStatusCalculated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Calculé'**
+  String get revenuesStatusCalculated;
+
+  /// No description provided for @revenuesStatusApproved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Approuvé'**
+  String get revenuesStatusApproved;
+
+  /// No description provided for @revenuesStatusPaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payé'**
+  String get revenuesStatusPaid;
+
+  /// No description provided for @revenuesStatusDisputed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contesté'**
+  String get revenuesStatusDisputed;
+
+  /// No description provided for @revenuesActionApprove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Approuver'**
+  String get revenuesActionApprove;
+
+  /// No description provided for @revenuesActionPay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marquer payé'**
+  String get revenuesActionPay;
+
+  /// No description provided for @revenuesActionDispute.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contester'**
+  String get revenuesActionDispute;
+
+  /// No description provided for @revenuesActionDetails.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir le détail'**
+  String get revenuesActionDetails;
+
+  /// No description provided for @revenuesApproveTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Approuver ce reversement ?'**
+  String get revenuesApproveTitle;
+
+  /// No description provided for @revenuesApproveMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le reversement de {amount} à {producer} sera validé pour paiement.'**
+  String revenuesApproveMessage(String amount, String producer);
+
+  /// No description provided for @revenuesDisputeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contester ce reversement ?'**
+  String get revenuesDisputeTitle;
+
+  /// No description provided for @revenuesDisputeMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le reversement sera bloqué jusqu\'à résolution du litige.'**
+  String get revenuesDisputeMessage;
+
+  /// No description provided for @revenuesPayTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marquer comme payé'**
+  String get revenuesPayTitle;
+
+  /// No description provided for @revenuesPayMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmez le paiement de {amount} à {producer}.'**
+  String revenuesPayMessage(String amount, String producer);
+
+  /// No description provided for @revenuesPaymentRef.
+  ///
+  /// In fr, this message translates to:
+  /// **'Référence du virement (optionnel)'**
+  String get revenuesPaymentRef;
+
+  /// No description provided for @revenuesApproved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reversement approuvé'**
+  String get revenuesApproved;
+
+  /// No description provided for @revenuesPaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reversement marqué comme payé'**
+  String get revenuesPaid;
+
+  /// No description provided for @revenuesDisputed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reversement contesté'**
+  String get revenuesDisputed;
+
+  /// No description provided for @revenuesPayoutTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reversement — {producer}'**
+  String revenuesPayoutTitle(String producer);
+
+  /// No description provided for @revenuesGross.
+  ///
+  /// In fr, this message translates to:
+  /// **'CA brut'**
+  String get revenuesGross;
+
+  /// No description provided for @revenuesPlatformPart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Part plateforme'**
+  String get revenuesPlatformPart;
+
+  /// No description provided for @revenuesProducerPart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Part producteur'**
+  String get revenuesProducerPart;
+
+  /// No description provided for @revenuesWatchMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Minutes visionnées'**
+  String get revenuesWatchMinutes;
+
+  /// No description provided for @revenuesRentals.
+  ///
+  /// In fr, this message translates to:
+  /// **'Locations'**
+  String get revenuesRentals;
+
+  /// No description provided for @revenuesPaidAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payé le'**
+  String get revenuesPaidAt;
+
+  /// No description provided for @revenuesDetailsByContent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détail par contenu ({count})'**
+  String revenuesDetailsByContent(int count);
+
+  /// No description provided for @revenuesDetailMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'{value} min'**
+  String revenuesDetailMinutes(String value);
+
+  /// No description provided for @revenuesDetailRentals.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} locations'**
+  String revenuesDetailRentals(int count);
+
+  /// No description provided for @revenuesDetailAds.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} impressions pub'**
+  String revenuesDetailAds(int count);
+
+  /// No description provided for @revenuesPeriod.
+  ///
+  /// In fr, this message translates to:
+  /// **'{start} → {end}'**
+  String revenuesPeriod(String start, String end);
+
+  /// No description provided for @revenuesPlatformPct.
+  ///
+  /// In fr, this message translates to:
+  /// **'{pct} — {amount}'**
+  String revenuesPlatformPct(String pct, String amount);
+
+  /// No description provided for @teamTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Équipe admin'**
+  String get teamTitle;
+
+  /// No description provided for @teamSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gérez les accès au tableau de bord'**
+  String get teamSubtitle;
+
+  /// No description provided for @teamTabMembers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Membres'**
+  String get teamTabMembers;
+
+  /// No description provided for @teamTabInvitations.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invitations'**
+  String get teamTabInvitations;
+
+  /// No description provided for @teamInvite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inviter un membre'**
+  String get teamInvite;
+
+  /// No description provided for @teamSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher un membre…'**
+  String get teamSearchHint;
+
+  /// No description provided for @teamNoMembers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun membre trouvé'**
+  String get teamNoMembers;
+
+  /// No description provided for @teamNoInvitations.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune invitation en attente'**
+  String get teamNoInvitations;
+
+  /// No description provided for @teamColMember.
+  ///
+  /// In fr, this message translates to:
+  /// **'Membre'**
+  String get teamColMember;
+
+  /// No description provided for @teamColLastLogin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernière connexion'**
+  String get teamColLastLogin;
+
+  /// No description provided for @teamNever.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jamais'**
+  String get teamNever;
+
+  /// No description provided for @teamChangeRole.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer le rôle'**
+  String get teamChangeRole;
+
+  /// No description provided for @teamDeactivate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactiver'**
+  String get teamDeactivate;
+
+  /// No description provided for @teamReactivate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réactiver'**
+  String get teamReactivate;
+
+  /// No description provided for @teamRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer'**
+  String get teamRemove;
+
+  /// No description provided for @teamRemoveTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer ce membre ?'**
+  String get teamRemoveTitle;
+
+  /// No description provided for @teamRemoveMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} perdra l\'accès au tableau de bord admin.'**
+  String teamRemoveMessage(String name);
+
+  /// No description provided for @teamDeactivateTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactiver ce membre ?'**
+  String get teamDeactivateTitle;
+
+  /// No description provided for @teamDeactivateMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} ne pourra plus se connecter tant qu\'il n\'est pas réactivé.'**
+  String teamDeactivateMessage(String name);
+
+  /// No description provided for @teamRoleUpdated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rôle mis à jour'**
+  String get teamRoleUpdated;
+
+  /// No description provided for @teamMemberUpdated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Membre mis à jour'**
+  String get teamMemberUpdated;
+
+  /// No description provided for @teamMemberRemoved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Membre retiré'**
+  String get teamMemberRemoved;
+
+  /// No description provided for @teamInviteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inviter un membre'**
+  String get teamInviteTitle;
+
+  /// No description provided for @teamInviteSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un email d\'invitation sera envoyé'**
+  String get teamInviteSubtitle;
+
+  /// No description provided for @teamInviteSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer l\'invitation'**
+  String get teamInviteSend;
+
+  /// No description provided for @teamInviteSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invitation envoyée'**
+  String get teamInviteSent;
+
+  /// No description provided for @teamCancelInvitation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler l\'invitation'**
+  String get teamCancelInvitation;
+
+  /// No description provided for @teamCancelInvitationTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler cette invitation ?'**
+  String get teamCancelInvitationTitle;
+
+  /// No description provided for @teamCancelInvitationMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'{email} ne pourra plus utiliser ce lien.'**
+  String teamCancelInvitationMessage(String email);
+
+  /// No description provided for @teamInvitationCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invitation annulée'**
+  String get teamInvitationCancelled;
+
+  /// No description provided for @teamInvitationExpired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Expirée'**
+  String get teamInvitationExpired;
+
+  /// No description provided for @teamInvitationExpires.
+  ///
+  /// In fr, this message translates to:
+  /// **'Expire le {date}'**
+  String teamInvitationExpires(String date);
+
+  /// No description provided for @teamInvitedBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invité par {name}'**
+  String teamInvitedBy(String name);
+
+  /// No description provided for @usersTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilisateurs'**
+  String get usersTitle;
+
+  /// No description provided for @usersSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gérez les comptes abonnés, leurs essais et leurs accès'**
+  String get usersSubtitle;
+
+  /// No description provided for @usersSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher par nom ou email…'**
+  String get usersSearchHint;
+
+  /// No description provided for @usersColumnUser.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilisateur'**
+  String get usersColumnUser;
+
+  /// No description provided for @usersColumnTrial.
+  ///
+  /// In fr, this message translates to:
+  /// **'Essai'**
+  String get usersColumnTrial;
+
+  /// No description provided for @usersColumnSignedUp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inscrit le'**
+  String get usersColumnSignedUp;
+
+  /// No description provided for @usersFilterStatus.
+  ///
+  /// In fr, this message translates to:
+  /// **'Statut'**
+  String get usersFilterStatus;
+
+  /// No description provided for @usersFilterTrial.
+  ///
+  /// In fr, this message translates to:
+  /// **'Essai'**
+  String get usersFilterTrial;
+
+  /// No description provided for @usersEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun utilisateur trouvé'**
+  String get usersEmpty;
+
+  /// No description provided for @usersNoName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans nom'**
+  String get usersNoName;
+
+  /// No description provided for @usersActionDetails.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir le détail'**
+  String get usersActionDetails;
+
+  /// No description provided for @usersActionActivate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer'**
+  String get usersActionActivate;
+
+  /// No description provided for @usersActionDeactivate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactiver'**
+  String get usersActionDeactivate;
+
+  /// No description provided for @usersActionExtendTrial.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prolonger l\'essai'**
+  String get usersActionExtendTrial;
+
+  /// No description provided for @usersActivateTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer {name} ?'**
+  String usersActivateTitle(String name);
+
+  /// No description provided for @usersDeactivateTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactiver {name} ?'**
+  String usersDeactivateTitle(String name);
+
+  /// No description provided for @usersActivateMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'utilisateur pourra à nouveau se connecter.'**
+  String get usersActivateMessage;
+
+  /// No description provided for @usersDeactivateMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'utilisateur ne pourra plus se connecter tant que son compte est désactivé.'**
+  String get usersDeactivateMessage;
+
+  /// No description provided for @usersActivated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilisateur activé'**
+  String get usersActivated;
+
+  /// No description provided for @usersDeactivated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilisateur désactivé'**
+  String get usersDeactivated;
+
+  /// No description provided for @usersExtendTrialTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prolonger l\'essai'**
+  String get usersExtendTrialTitle;
+
+  /// No description provided for @usersExtendTrialFor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour {name}'**
+  String usersExtendTrialFor(String name);
+
+  /// No description provided for @usersExtendTrialDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nombre de jours'**
+  String get usersExtendTrialDays;
+
+  /// No description provided for @usersExtendTrialDaysError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez un nombre entre 1 et 365'**
+  String get usersExtendTrialDaysError;
+
+  /// No description provided for @usersExtendTrialSubmit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prolonger'**
+  String get usersExtendTrialSubmit;
+
+  /// No description provided for @usersTrialExtended.
+  ///
+  /// In fr, this message translates to:
+  /// **'{days, plural, =1{Essai prolongé d\'1 jour} other{Essai prolongé de {days} jours}}'**
+  String usersTrialExtended(int days);
+
+  /// No description provided for @usersId.
+  ///
+  /// In fr, this message translates to:
+  /// **'Identifiant'**
+  String get usersId;
+
+  /// No description provided for @usersEmailVerified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Email vérifié'**
+  String get usersEmailVerified;
+
+  /// No description provided for @usersTrialEnd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fin de l\'essai'**
+  String get usersTrialEnd;
+
+  /// No description provided for @usersSignedUpAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inscrit le'**
+  String get usersSignedUpAt;
+
+  /// No description provided for @usersLastSignIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernière connexion'**
+  String get usersLastSignIn;
+
+  /// No description provided for @usersPayments.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiements'**
+  String get usersPayments;
+
+  /// No description provided for @usersSubscription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abonnement'**
+  String get usersSubscription;
+
+  /// No description provided for @usersSubscriptionExpires.
+  ///
+  /// In fr, this message translates to:
+  /// **'Expire le {date}'**
+  String usersSubscriptionExpires(String date);
+
+  /// No description provided for @usersProfiles.
+  ///
+  /// In fr, this message translates to:
+  /// **'Profils ({count})'**
+  String usersProfiles(int count);
+
+  /// No description provided for @usersProfilePrimary.
+  ///
+  /// In fr, this message translates to:
+  /// **'Principal'**
+  String get usersProfilePrimary;
+
+  /// No description provided for @usersProfileChild.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enfant'**
+  String get usersProfileChild;
+
+  /// No description provided for @usersNoSubscription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun abonnement actif'**
+  String get usersNoSubscription;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'fr'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'fr':
+      return AppLocalizationsFr();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

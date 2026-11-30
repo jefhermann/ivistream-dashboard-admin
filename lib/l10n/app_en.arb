@@ -1,0 +1,749 @@
+{
+  "@@locale": "en",
+  "genresTitle": "Genres",
+  "genresSubtitle": "{count, plural, =0{No genres} =1{1 genre in total} other{{count} genres in total}}",
+  "@genresSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "genresNew": "New genre",
+  "genresSearch": "Search a genre…",
+  "genresEmpty": "No genre found",
+  "genresCreateTitle": "Create a genre",
+  "genresEditTitle": "Edit “{name}”",
+  "@genresEditTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "genresSlug": "Slug",
+  "genresCreated": "Genre created",
+  "genresUpdated": "Genre updated",
+  "genresActivate": "Activate",
+  "genresDeactivate": "Deactivate",
+  "personsTitle": "People",
+  "personsSubtitle": "{count, plural, =0{No people} =1{1 person in total} other{{count} people in total}}",
+  "@personsSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "personsNew": "New person",
+  "personsSearch": "Search a person…",
+  "personsEmpty": "No person found",
+  "personsCreateTitle": "New person",
+  "personsEditTitle": "Edit “{name}”",
+  "@personsEditTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "personsBio": "Biography",
+  "personsPhotoUrl": "Photo URL",
+  "personsCreated": "Person created",
+  "personsUpdated": "Person updated",
+  "personsRoleDirector": "Director",
+  "personsRoleActor": "Actor",
+  "personsInvalidUrl": "Invalid URL",
+  "countriesTitle": "Countries",
+  "countriesSubtitle": "{count, plural, =0{No countries} =1{1 country in total} other{{count} countries in total}}",
+  "@countriesSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "countriesNew": "New country",
+  "countriesSearch": "Search a country…",
+  "countriesEmpty": "No country found",
+  "countriesCreateTitle": "Create a country",
+  "countriesEditTitle": "Edit “{name}”",
+  "@countriesEditTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "countriesCode": "ISO code",
+  "countriesCodeHint": "E.g. CI, FR",
+  "countriesCodeInvalid": "2 letters expected (ISO 3166-1)",
+  "countriesZone": "Zone",
+  "countriesZoneAfrica": "Africa",
+  "countriesZoneInternational": "International",
+  "countriesCreated": "Country created",
+  "countriesUpdated": "Country updated",
+  "appName": "IviStream Admin",
+  "appTagline": "Administration area",
+  "commonSave": "Save",
+  "commonCancel": "Cancel",
+  "commonConfirm": "Confirm",
+  "commonDelete": "Delete",
+  "commonEdit": "Edit",
+  "commonAdd": "Add",
+  "commonCreate": "Create",
+  "commonUpdate": "Update",
+  "commonClose": "Close",
+  "commonRetry": "Retry",
+  "commonSearch": "Search…",
+  "commonActions": "Actions",
+  "commonStatus": "Status",
+  "commonActive": "Active",
+  "commonInactive": "Inactive",
+  "commonAll": "All",
+  "commonYes": "Yes",
+  "commonNo": "No",
+  "commonName": "Name",
+  "commonEmail": "Email",
+  "commonPhone": "Phone",
+  "commonDescription": "Description",
+  "commonCountry": "Country",
+  "commonRole": "Role",
+  "commonCreatedAt": "Created on",
+  "commonDetails": "Details",
+  "commonRefresh": "Refresh",
+  "commonFilters": "Filters",
+  "commonClearFilters": "Reset",
+  "commonNoData": "No data",
+  "commonNoResults": "No results match your search",
+  "commonLoading": "Loading…",
+  "commonUnknown": "Unknown",
+  "commonNotAvailable": "N/A",
+  "commonSaved": "Changes saved",
+  "commonCreated": "Item created successfully",
+  "commonDeleted": "Item deleted",
+  "commonOperationFailed": "The operation failed",
+  "commonRequiredField": "Required field",
+  "commonInvalidEmail": "Invalid email address",
+  "commonInvalidNumber": "Invalid number",
+  "commonPageOf": "Page {page} of {total}",
+  "@commonPageOf": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "commonTotalItems": "{count, plural, =0{No items} =1{1 item} other{{count} items}}",
+  "@commonTotalItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonPickImage": "Click to add an image",
+  "commonRemove": "Remove",
+  "commonImageLoadFailed": "Unable to load this image",
+  "commonSelectAtLeastOne": "Please select at least one item",
+  "commonSearchIn": "Search in {label}…",
+  "@commonSearchIn": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "navDashboard": "Dashboard",
+  "navUsers": "Users",
+  "navContents": "Contents",
+  "navGenres": "Genres",
+  "navProducers": "Producers",
+  "navPersons": "People",
+  "navCountries": "Countries",
+  "navRevenues": "Revenues",
+  "navTeam": "Admin team",
+  "navSectionCatalog": "Catalog",
+  "navSectionCommunity": "Community",
+  "navSectionFinance": "Finance",
+  "navSectionAdmin": "Administration",
+  "navCollapse": "Collapse menu",
+  "navExpand": "Expand menu",
+  "authTitle": "Welcome back",
+  "authSubtitle": "Sign in to the IviStream administration area",
+  "authEmail": "Email address",
+  "authPassword": "Password",
+  "authSignIn": "Sign in",
+  "authSignOut": "Sign out",
+  "authSignOutConfirmTitle": "Sign out?",
+  "authSignOutConfirmMessage": "You will need to enter your credentials again to access the dashboard.",
+  "authSignedOut": "You are signed out",
+  "authSessionExpired": "Your session has expired, please sign in again",
+  "authShowPassword": "Show password",
+  "authHidePassword": "Hide password",
+  "authHeroTitle": "Run your streaming platform",
+  "authHeroSubtitle": "Contents, producers, subscribers and revenues: all in one place.",
+  "roleSuperAdmin": "Super admin",
+  "roleContentManager": "Content manager",
+  "roleFinanceManager": "Finance manager",
+  "roleSupportAgent": "Support agent",
+  "roleAnalyst": "Analyst",
+  "errorNetwork": "Unable to connect. Check your network and try again.",
+  "errorUnauthorized": "Session expired, please sign in again.",
+  "errorServer": "The server encountered an error. Please try again later.",
+  "errorUnknown": "An unexpected error occurred.",
+  "errorTitle": "Oops, something went wrong",
+  "themeLight": "Light theme",
+  "themeDark": "Dark theme",
+  "themeSystem": "System theme",
+  "languageLabel": "Language",
+  "uploadChooseVideo": "Choose a video file",
+  "uploadPreparing": "Preparing upload…",
+  "uploadProcessing": "File sent — processing (a few minutes depending on size)…",
+  "uploadReady": "Video ready",
+  "uploadReplace": "Replace",
+  "uploadFailed": "Upload failed",
+  "uploadTooLong": "Processing is taking too long — check the status later.",
+  "uploadProcessingFailed": "Video processing failed.",
+  "contentTypeMovie": "Movie",
+  "contentTypeSeries": "Series",
+  "contentTypeDocumentary": "Documentary",
+  "contentTypeShort": "Short film",
+  "contentStatusDraft": "Draft",
+  "contentStatusProcessing": "Processing",
+  "contentStatusPublished": "Published",
+  "contentStatusArchived": "Archived",
+  "trialStatusAvailable": "Available",
+  "trialStatusActive": "Trial running",
+  "trialStatusExpired": "Expired",
+  "trialStatusConverted": "Converted",
+  "contentsAccess": "Access",
+  "contentsActors": "Actors",
+  "contentsAddEpisode": "Add an episode",
+  "contentsAddPreview": "Add a preview",
+  "contentsAddSeason": "Add a season",
+  "contentsAddSubtitle": "Fill in the movie or series details",
+  "contentsAddTitle": "New content",
+  "contentsAddTrailer": "Add a trailer",
+  "contentsAddVideo": "Add the video",
+  "contentsArchive": "Archive",
+  "contentsArchiveMessage": "The content will no longer be visible to users.",
+  "contentsArchiveTitle": "Archive “{title}”?",
+  "contentsArchived": "Content archived",
+  "contentsAvailability": "Availability",
+  "contentsAvailabilityExclusive": "Exclusive to some countries",
+  "contentsAvailabilityGlobal": "Available everywhere",
+  "contentsBack": "Back",
+  "contentsBanner": "Banner",
+  "contentsColumnContent": "Content",
+  "contentsCreated": "Content created successfully",
+  "contentsDirectors": "Directors",
+  "contentsEditTitle": "Edit content",
+  "contentsEmpty": "No content yet",
+  "contentsEpisodeCount": "{count, plural, =0{No episodes} =1{1 episode} other{{count} episodes}}",
+  "contentsEpisodeFillFirst": "Enter the episode number and title to upload the video.",
+  "contentsEpisodeNumber": "Episode number",
+  "contentsEpisodeTitle": "Episode title",
+  "contentsMainVideo": "Main video",
+  "contentsMaturity": "Audience",
+  "contentsNew": "New content",
+  "contentsNewPerson": "New person",
+  "contentsNewPersonHint": "Then add them to the cast",
+  "contentsNoRentalPrice": "No rental price set",
+  "contentsNoRevenue": "No revenue recorded yet",
+  "contentsNoSeason": "No seasons yet",
+  "contentsNoVideo": "No videos yet",
+  "contentsOriginCountry": "Country of origin",
+  "contentsPayoutLine": "{minutes} min · {rentals} rentals",
+  "contentsPersonBio": "Biography",
+  "contentsPersonCreated": "Person created",
+  "contentsPoster": "Poster",
+  "contentsPreviews": "Previews",
+  "contentsProducer": "Producer",
+  "contentsPublish": "Publish",
+  "contentsPublishMessage": "The content will be visible to users.",
+  "contentsPublishTitle": "Publish “{title}”?",
+  "contentsPublished": "Content published",
+  "contentsPublishedAt": "Published on",
+  "contentsReleaseYear": "Release year",
+  "contentsRentalPrice": "Rental price",
+  "contentsRentalPriceValue": "Rental price: {price}",
+  "contentsRentals": "Rentals",
+  "contentsSearchHint": "Search by title…",
+  "contentsSeasonCreated": "Season created",
+  "contentsSeasonLabel": "Season {number}",
+  "contentsSeasonNumber": "Season number",
+  "contentsSectionCast": "Cast",
+  "contentsSectionDistribution": "Distribution",
+  "contentsSectionGeneral": "General information",
+  "contentsSectionInfo": "Information",
+  "contentsSectionPromo": "Trailers & previews",
+  "contentsSectionRevenue": "Revenue & rental",
+  "contentsSectionSeasons": "Seasons & episodes",
+  "contentsSectionVisuals": "Visuals",
+  "contentsStatAverage": "avg. {value}",
+  "contentsStatCompletion": "Completion rate",
+  "contentsStatViewers": "Unique viewers",
+  "contentsStatViews": "Total views",
+  "contentsStatWatchTime": "Watch time",
+  "contentsSynopsis": "Synopsis",
+  "contentsTitle": "Title",
+  "contentsTitleOptional": "Title (optional)",
+  "contentsTotalEarned": "Total paid out",
+  "contentsTrailers": "Trailers",
+  "contentsType": "Type",
+  "contentsUnknownPeriod": "Unknown period",
+  "contentsVideoFile": "Video file",
+  "contentsVideoTitleOptional": "Title (optional)",
+  "contentsVideoUploaded": "Video uploaded and ready",
+  "contentsAccessFree": "Free",
+  "contentsAccessPremium": "Premium",
+  "contentsAccessRental": "Rental",
+  "contentsMaturityAll": "All audiences",
+  "contentsVideoRoleMain": "Main",
+  "contentsVideoRoleTrailer": "Trailer",
+  "contentsVideoRolePreview": "Preview",
+  "contentsVideoRoleRecap": "Recap",
+  "contentsVideoReady": "Ready",
+  "contentsVideoFailed": "Failed",
+  "contentsVideoNone": "No video",
+  "contentsVideoProcessing": "Processing",
+  "contentsSourceSubscription": "Subscriptions",
+  "contentsSourceRental": "Rentals",
+  "contentsSourceAdvertising": "Advertising",
+  "@contentsArchiveTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@contentsEpisodeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@contentsPayoutLine": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "rentals": {
+        "type": "String"
+      }
+    }
+  },
+  "@contentsPublishTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@contentsRentalPriceValue": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@contentsSeasonLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "@contentsStatAverage": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardTitle": "Overview",
+  "dashboardSubtitle": "Key platform figures in real time",
+  "dashboardUsers": "Users",
+  "dashboardActiveUsers": "{count} active",
+  "@dashboardActiveUsers": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardProducers": "Producers",
+  "dashboardContents": "Contents",
+  "dashboardPublished": "{count} published",
+  "@dashboardPublished": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardViews": "Total views",
+  "dashboardWatchTime": "Watch time",
+  "dashboardSubscriptions": "Active subscriptions",
+  "dashboardRentals": "Rentals",
+  "dashboardRecentUsers": "Latest sign-ups",
+  "dashboardRecentContents": "Latest contents",
+  "dashboardNoUsers": "No sign-ups yet",
+  "dashboardNoContents": "No contents yet",
+  "dashboardSeeAll": "See all",
+  "dashboardPublicationRate": "Publication rate",
+  "dashboardActivationRate": "Activation rate",
+  "producersTitle": "Producers",
+  "producersSubtitle": "Production companies, verification and teams",
+  "producersAdd": "New producer",
+  "producersSearchHint": "Search by name…",
+  "producersColumnProducer": "Producer",
+  "producersColumnVerified": "Verification",
+  "producersVerified": "Verified",
+  "producersNotVerified": "Not verified",
+  "producersVerify": "Verify",
+  "producersUnverify": "Remove verification",
+  "producersVerifiedSuccess": "Producer verified",
+  "producersUnverifiedSuccess": "Verification removed",
+  "producersEmpty": "No producers found",
+  "producersCreateTitle": "New producer",
+  "producersEditTitle": "Edit {name}",
+  "@producersEditTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "producersOriginCountry": "Country of origin",
+  "producersContact": "Contact",
+  "producersCreated": "Producer created",
+  "producersUpdated": "Producer updated",
+  "producersSlug": "Slug",
+  "producersContents": "Contents",
+  "producersTeam": "Team ({count})",
+  "@producersTeam": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "producersNoMembers": "No team members",
+  "producersAddMember": "Add a member",
+  "producersMemberLastName": "Last name",
+  "producersMemberFirstName": "First name",
+  "producersMemberAdded": "Member added",
+  "producersMemberRemoved": "Member removed",
+  "producersRemoveMember": "Remove member",
+  "producersRemoveMemberTitle": "Remove this member?",
+  "producersRemoveMemberMessage": "{name} will be removed from the producer's team.",
+  "@producersRemoveMemberMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "producersOwnerHint": "The owner is assigned through a dedicated access and replaces the current owner.",
+  "producersRoleOwner": "Owner",
+  "producersRoleManager": "Manager",
+  "producersRoleAccountant": "Accountant",
+  "producersRoleViewer": "Viewer",
+  "revenuesTitle": "Revenues",
+  "revenuesSubtitle": "Turnover, breakdown and producer payouts",
+  "revenuesTabOverview": "Overview",
+  "revenuesTabProducers": "Producers",
+  "revenuesTabPayouts": "Payouts",
+  "revenuesTotalGross": "Gross revenue",
+  "revenuesProducerShare": "Producers' share",
+  "revenuesPlatformShare": "Platform share",
+  "revenuesPendingPayouts": "Pending payouts",
+  "revenuesPendingCount": "{count, plural, =0{No payouts} =1{1 payout} other{{count} payouts}}",
+  "@revenuesPendingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "revenuesMonthlyTitle": "Monthly trend",
+  "revenuesMonthlySubtitle": "Gross revenue by source",
+  "revenuesBySourceTitle": "Breakdown by source",
+  "revenuesNoData": "No revenue data yet",
+  "revenuesSourceSubscription": "Subscriptions",
+  "revenuesSourceRental": "Rentals",
+  "revenuesSourceAdvertising": "Advertising",
+  "revenuesProducersTitle": "Revenue by producer",
+  "revenuesNoProducers": "No producer revenue",
+  "revenuesColProducer": "Producer",
+  "revenuesColGross": "Gross",
+  "revenuesColProducerShare": "Producer share",
+  "revenuesColPlatformShare": "Platform share",
+  "revenuesColSource": "Source",
+  "revenuesColPeriod": "Period",
+  "revenuesColAmount": "Amount",
+  "revenuesNoPayouts": "No payouts match these filters",
+  "revenuesFilterStatus": "Status",
+  "revenuesFilterProducer": "Producer",
+  "revenuesStatusPending": "Pending",
+  "revenuesStatusCalculated": "Calculated",
+  "revenuesStatusApproved": "Approved",
+  "revenuesStatusPaid": "Paid",
+  "revenuesStatusDisputed": "Disputed",
+  "revenuesActionApprove": "Approve",
+  "revenuesActionPay": "Mark as paid",
+  "revenuesActionDispute": "Dispute",
+  "revenuesActionDetails": "View details",
+  "revenuesApproveTitle": "Approve this payout?",
+  "revenuesApproveMessage": "The {amount} payout to {producer} will be approved for payment.",
+  "@revenuesApproveMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "producer": {
+        "type": "String"
+      }
+    }
+  },
+  "revenuesDisputeTitle": "Dispute this payout?",
+  "revenuesDisputeMessage": "The payout will be on hold until the dispute is resolved.",
+  "revenuesPayTitle": "Mark as paid",
+  "revenuesPayMessage": "Confirm the {amount} payment to {producer}.",
+  "@revenuesPayMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "producer": {
+        "type": "String"
+      }
+    }
+  },
+  "revenuesPaymentRef": "Transfer reference (optional)",
+  "revenuesApproved": "Payout approved",
+  "revenuesPaid": "Payout marked as paid",
+  "revenuesDisputed": "Payout disputed",
+  "revenuesPayoutTitle": "Payout — {producer}",
+  "@revenuesPayoutTitle": {
+    "placeholders": {
+      "producer": {
+        "type": "String"
+      }
+    }
+  },
+  "revenuesGross": "Gross revenue",
+  "revenuesPlatformPart": "Platform share",
+  "revenuesProducerPart": "Producer share",
+  "revenuesWatchMinutes": "Minutes watched",
+  "revenuesRentals": "Rentals",
+  "revenuesPaidAt": "Paid on",
+  "revenuesDetailsByContent": "Breakdown by content ({count})",
+  "@revenuesDetailsByContent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "revenuesDetailMinutes": "{value} min",
+  "@revenuesDetailMinutes": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "revenuesDetailRentals": "{count} rentals",
+  "@revenuesDetailRentals": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "revenuesDetailAds": "{count} ad impressions",
+  "@revenuesDetailAds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "revenuesPeriod": "{start} → {end}",
+  "@revenuesPeriod": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "revenuesPlatformPct": "{pct} — {amount}",
+  "@revenuesPlatformPct": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "teamTitle": "Admin team",
+  "teamSubtitle": "Manage access to the dashboard",
+  "teamTabMembers": "Members",
+  "teamTabInvitations": "Invitations",
+  "teamInvite": "Invite a member",
+  "teamSearchHint": "Search a member…",
+  "teamNoMembers": "No members found",
+  "teamNoInvitations": "No pending invitations",
+  "teamColMember": "Member",
+  "teamColLastLogin": "Last sign-in",
+  "teamNever": "Never",
+  "teamChangeRole": "Change role",
+  "teamDeactivate": "Deactivate",
+  "teamReactivate": "Reactivate",
+  "teamRemove": "Remove",
+  "teamRemoveTitle": "Remove this member?",
+  "teamRemoveMessage": "{name} will lose access to the admin dashboard.",
+  "@teamRemoveMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "teamDeactivateTitle": "Deactivate this member?",
+  "teamDeactivateMessage": "{name} won't be able to sign in until reactivated.",
+  "@teamDeactivateMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "teamRoleUpdated": "Role updated",
+  "teamMemberUpdated": "Member updated",
+  "teamMemberRemoved": "Member removed",
+  "teamInviteTitle": "Invite a member",
+  "teamInviteSubtitle": "An invitation email will be sent",
+  "teamInviteSend": "Send invitation",
+  "teamInviteSent": "Invitation sent",
+  "teamCancelInvitation": "Cancel invitation",
+  "teamCancelInvitationTitle": "Cancel this invitation?",
+  "teamCancelInvitationMessage": "{email} will no longer be able to use this link.",
+  "@teamCancelInvitationMessage": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "teamInvitationCancelled": "Invitation cancelled",
+  "teamInvitationExpired": "Expired",
+  "teamInvitationExpires": "Expires on {date}",
+  "@teamInvitationExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "teamInvitedBy": "Invited by {name}",
+  "@teamInvitedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "usersTitle": "Users",
+  "usersSubtitle": "Manage subscriber accounts, trials and access",
+  "usersSearchHint": "Search by name or email…",
+  "usersColumnUser": "User",
+  "usersColumnTrial": "Trial",
+  "usersColumnSignedUp": "Signed up",
+  "usersFilterStatus": "Status",
+  "usersFilterTrial": "Trial",
+  "usersEmpty": "No users found",
+  "usersNoName": "No name",
+  "usersActionDetails": "View details",
+  "usersActionActivate": "Activate",
+  "usersActionDeactivate": "Deactivate",
+  "usersActionExtendTrial": "Extend trial",
+  "usersActivateTitle": "Activate {name}?",
+  "@usersActivateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "usersDeactivateTitle": "Deactivate {name}?",
+  "@usersDeactivateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "usersActivateMessage": "The user will be able to sign in again.",
+  "usersDeactivateMessage": "The user won't be able to sign in while the account is deactivated.",
+  "usersActivated": "User activated",
+  "usersDeactivated": "User deactivated",
+  "usersExtendTrialTitle": "Extend trial",
+  "usersExtendTrialFor": "For {name}",
+  "@usersExtendTrialFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "usersExtendTrialDays": "Number of days",
+  "usersExtendTrialDaysError": "Enter a number between 1 and 365",
+  "usersExtendTrialSubmit": "Extend",
+  "usersTrialExtended": "{days, plural, =1{Trial extended by 1 day} other{Trial extended by {days} days}}",
+  "@usersTrialExtended": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "usersId": "Identifier",
+  "usersEmailVerified": "Email verified",
+  "usersTrialEnd": "Trial ends",
+  "usersSignedUpAt": "Signed up",
+  "usersLastSignIn": "Last sign-in",
+  "usersPayments": "Payments",
+  "usersSubscription": "Subscription",
+  "usersSubscriptionExpires": "Expires on {date}",
+  "@usersSubscriptionExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "usersProfiles": "Profiles ({count})",
+  "@usersProfiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "usersProfilePrimary": "Primary",
+  "usersProfileChild": "Child",
+  "usersNoSubscription": "No active subscription"
+}

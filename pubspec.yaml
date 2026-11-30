@@ -5,47 +5,53 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: '>=3.3.4 <4.0.0'
+  sdk: ^3.10.0
 
 dependencies:
+  auto_route: ^11.2.0
+  dio: ^5.9.2
+  envied: ^1.3.10
+  fl_chart: ^1.2.0
   flutter:
     sdk: flutter
-  flutter_web_plugins:
-    sdk: flutter
-
-  cupertino_icons: ^1.0.6
-  intl:
-  retrofit: any
-  pretty_dio_logger: any
-  flutter_riverpod: any
-  shared_preferences: any
+  flutter_hooks: ^0.21.4
   flutter_localizations:
     sdk: flutter
-  auto_route: ^11.1.0
-  dio: ^5.9.2
-  web: ^1.1.1
-  dio_web_adapter: ^2.1.2
-  google_fonts: ^8.1.0
-  lucide_icons_flutter: ^3.1.13
-  fl_chart: any
-  json_annotation: any
-  fluentui_system_icons: ^1.1.273
-  advanced_searchable_dropdown: ^2.1.0
-  multi_dropdown: ^3.2.1
-  wolt_modal_sheet: ^0.11.0
+  flutter_secure_storage: ^11.2.0
+  flutter_web_plugins:
+    sdk: flutter
+  fpdart: ^1.2.0
+  gap: ^3.1.0
+  google_fonts: ^9.0.0
+  hooks_riverpod: ^3.5.0
   image_picker: ^1.2.3
-  gap: ^3.0.1
+  intl: any
+  lucide_icons_flutter: ^4.0.5
+  material_ui: ^1.11.1
+  multi_dropdown: ^4.0.0
+  retrofit: ^4.10.0
+  web: ^1.1.2
+  wolt_modal_sheet: ^0.12.0
 
 dev_dependencies:
+  auto_route_generator: ^10.6.0
+  build_runner: ^2.7.1
+  envied_generator: ^1.3.10
+  flutter_gen_runner: ^5.13.0+1
   flutter_test:
     sdk: flutter
-  build_runner: ^2.7.1
-  auto_route_generator: ^10.2.6
-  retrofit_generator: ^10.2.1
-  json_serializable: any
-  flutter_lints: ^3.0.0
+  mocktail: ^1.0.5
+  retrofit_generator: ^10.3.3
+  very_good_analysis: ^11.0.0
 
 flutter:
   uses-material-design: true
-#  assets:
-#    - assets/images/
+  generate: true
+  assets:
+    - assets/images/
+
+flutter_gen:
+  output: lib/gen/
+  line_length: 120
+  integrations:
+    flutter_svg: false

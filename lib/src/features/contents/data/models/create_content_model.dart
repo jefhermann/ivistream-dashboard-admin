@@ -32,21 +32,20 @@ class CreateContentModel {
     this.maturity,
     this.releaseYear,
     this.rentalDurationHours = 72,
-    this.country = "CI",
+    this.country = 'CI',
     this.startDate,
     this.endDate,
     this.genreIds = const [],
     this.metadata,
     this.poster,
-    this.banner, this.directors, this.actors, this.isGlobal = false,
+    this.banner,
+    this.directors,
+    this.actors,
+    this.isGlobal = false,
   });
 
   FormData toFormData() {
-    final map = <String, dynamic>{
-      'producerId': producerId,
-      'title': title,
-      'type': type,
-    };
+    final map = <String, dynamic>{'producerId': producerId, 'title': title, 'type': type};
 
     if (description != null && description!.isNotEmpty) {
       map['description'] = description;
@@ -80,11 +79,7 @@ class CreateContentModel {
   }
 
   Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{
-      'producerId': producerId,
-      'title': title,
-      'type': type,
-    };
+    final map = <String, dynamic>{'producerId': producerId, 'title': title, 'type': type};
 
     if (description != null && description!.isNotEmpty) {
       map['description'] = description;
@@ -111,7 +106,6 @@ class CreateContentModel {
 
     return map;
   }
-
 }
 
 class ImageUpload {
@@ -120,11 +114,7 @@ class ImageUpload {
 
   const ImageUpload({required this.bytes, required this.filename});
 
-  MultipartFile toMultipartFile() => MultipartFile.fromBytes(
-        bytes,
-        filename: filename,
-        contentType: _mediaType(),
-      );
+  MultipartFile toMultipartFile() => MultipartFile.fromBytes(bytes, filename: filename, contentType: _mediaType());
 
   DioMediaType _mediaType() {
     final ext = filename.split('.').last.toLowerCase();

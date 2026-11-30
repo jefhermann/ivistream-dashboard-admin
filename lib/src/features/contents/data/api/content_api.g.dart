@@ -8,7 +8,8 @@ part of 'content_api.dart';
 // RetrofitGenerator
 // **************************************************************************
 
-// ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers,unused_element,unnecessary_string_interpolations,unused_element_parameter,avoid_unused_constructor_parameters,unreachable_from_main
+// ignore_for_file: type=lint
+// ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers,unused_element,unnecessary_string_interpolations,unused_element_parameter,avoid_unused_constructor_parameters,unreachable_from_main,avoid_redundant_argument_values
 
 class _ContentApi implements ContentApi {
   _ContentApi(this._dio, {this.baseUrl, this.errorLogger});
@@ -20,52 +21,20 @@ class _ContentApi implements ContentApi {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<DataResponse<ContentPayoutSummary>> getPayoutsContent(
-    String contentId,
-  ) async {
-    final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<DataResponse<ContentPayoutSummary>>(
-      Options(method: 'GET', headers: _headers, extra: _extra)
-          .compose(
-            _dio.options,
-            '/admin/contents/${contentId}/payouts',
-            queryParameters: queryParameters,
-            data: _data,
-          )
-          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
-    );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late DataResponse<ContentPayoutSummary> _value;
-    try {
-      _value = DataResponse<ContentPayoutSummary>.fromJson(
-        _result.data!,
-        (json) => ContentPayoutSummary.fromJson(json as Map<String, dynamic>),
-      );
-    } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options, response: _result);
-      rethrow;
-    }
-    return _value;
-  }
-
-  @override
   Future<DataResponse<AdminContentModel>> getContents({
+    required int page,
+    required int limit,
     String? search,
     String? status,
     String? type,
-    required int page,
-    required int limit,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
+      r'page': page,
+      r'limit': limit,
       r'search': search,
       r'status': status,
       r'type': type,
-      r'page': page,
-      r'limit': limit,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
@@ -95,18 +64,48 @@ class _ContentApi implements ContentApi {
   }
 
   @override
-  Future<DataResponse<AdminContentModel>> addContent(FormData body) async {
+  Future<DataResponse<AdminContentModel>> getContent(String id) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<DataResponse<AdminContentModel>>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/admin/contents/${id}',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late DataResponse<AdminContentModel> _value;
+    try {
+      _value = DataResponse<AdminContentModel>.fromJson(
+        _result.data!,
+        (json) => AdminContentModel.fromJson(json as Map<String, dynamic>),
+      );
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<DataResponse<AdminContentModel>> createContent(FormData body) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = body;
     final _options = _setStreamType<DataResponse<AdminContentModel>>(
       Options(
-        method: 'POST',
-        headers: _headers,
-        extra: _extra,
-        contentType: 'multipart/form-data',
-      )
+            method: 'POST',
+            headers: _headers,
+            extra: _extra,
+            contentType: 'multipart/form-data',
+          )
           .compose(
             _dio.options,
             '/admin/contents',
@@ -139,7 +138,12 @@ class _ContentApi implements ContentApi {
     final _headers = <String, dynamic>{};
     final _data = body;
     final _options = _setStreamType<DataResponse<AdminContentModel>>(
-      Options(method: 'PUT', headers: _headers, extra: _extra)
+      Options(
+            method: 'PUT',
+            headers: _headers,
+            extra: _extra,
+            contentType: 'multipart/form-data',
+          )
           .compose(
             _dio.options,
             '/admin/contents/${id}',
@@ -163,131 +167,27 @@ class _ContentApi implements ContentApi {
   }
 
   @override
-  Future<DataResponse<AdminContentModel>> addSeason(
-    String contentId,
-    SeasonModel body,
-  ) async {
-    final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    final _data = <String, dynamic>{};
-    _data.addAll(body.toJson());
-    final _options = _setStreamType<DataResponse<AdminContentModel>>(
-      Options(method: 'POST', headers: _headers, extra: _extra)
-          .compose(
-            _dio.options,
-            '/admin/contents/${contentId}/seasons',
-            queryParameters: queryParameters,
-            data: _data,
-          )
-          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
-    );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late DataResponse<AdminContentModel> _value;
-    try {
-      _value = DataResponse<AdminContentModel>.fromJson(
-        _result.data!,
-        (json) => AdminContentModel.fromJson(json as Map<String, dynamic>),
-      );
-    } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options, response: _result);
-      rethrow;
-    }
-    return _value;
-  }
-
-  @override
-  Future<DataResponse<AdminContentModel>> addEpisode(
-    String seasonId,
-    EpisodesModel body,
-  ) async {
-    final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    final _data = <String, dynamic>{};
-    _data.addAll(body.toJson());
-    final _options = _setStreamType<DataResponse<AdminContentModel>>(
-      Options(method: 'POST', headers: _headers, extra: _extra)
-          .compose(
-            _dio.options,
-            '/admin/contents/seasons/${seasonId}/episodes',
-            queryParameters: queryParameters,
-            data: _data,
-          )
-          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
-    );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late DataResponse<AdminContentModel> _value;
-    try {
-      _value = DataResponse<AdminContentModel>.fromJson(
-        _result.data!,
-        (json) => AdminContentModel.fromJson(json as Map<String, dynamic>),
-      );
-    } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options, response: _result);
-      rethrow;
-    }
-    return _value;
-  }
-
-  @override
-  Future<DataResponse<AdminContentModel>> updateGenresContent(
-    String contentId,
-    AdminContentModel body,
-  ) async {
-    final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    final _data = <String, dynamic>{};
-    _data.addAll(body.toJson());
-    final _options = _setStreamType<DataResponse<AdminContentModel>>(
-      Options(method: 'PUT', headers: _headers, extra: _extra)
-          .compose(
-            _dio.options,
-            '/admin/contents/${contentId}/genres',
-            queryParameters: queryParameters,
-            data: _data,
-          )
-          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
-    );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late DataResponse<AdminContentModel> _value;
-    try {
-      _value = DataResponse<AdminContentModel>.fromJson(
-        _result.data!,
-        (json) => AdminContentModel.fromJson(json as Map<String, dynamic>),
-      );
-    } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options, response: _result);
-      rethrow;
-    }
-    return _value;
-  }
-
-  @override
-  Future<DataResponse<AdminContentModel>> getContentDetail(
-    String contentId,
-  ) async {
+  Future<DataResponse<Object?>> publishContent(String id) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<DataResponse<AdminContentModel>>(
-      Options(method: 'GET', headers: _headers, extra: _extra)
+    final _options = _setStreamType<DataResponse<Object?>>(
+      Options(method: 'PATCH', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            '/admin/contents/${contentId}',
+            '/admin/contents/${id}/publish',
             queryParameters: queryParameters,
             data: _data,
           )
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late DataResponse<AdminContentModel> _value;
+    late DataResponse<Object?> _value;
     try {
-      _value = DataResponse<AdminContentModel>.fromJson(
+      _value = DataResponse<Object?>.fromJson(
         _result.data!,
-        (json) => AdminContentModel.fromJson(json as Map<String, dynamic>),
+        (json) => json as Object?,
       );
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
@@ -297,9 +197,71 @@ class _ContentApi implements ContentApi {
   }
 
   @override
-  Future<DataResponse<ContentVideoModel>> getContentVideos(
-    String contentId,
+  Future<DataResponse<Object?>> archiveContent(String id) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<DataResponse<Object?>>(
+      Options(method: 'PATCH', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/admin/contents/${id}/archive',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late DataResponse<Object?> _value;
+    try {
+      _value = DataResponse<Object?>.fromJson(
+        _result.data!,
+        (json) => json as Object?,
+      );
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<DataResponse<Object?>> updateRentalPrice(
+    String id,
+    Map<String, dynamic> body,
   ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(body);
+    final _options = _setStreamType<DataResponse<Object?>>(
+      Options(method: 'PATCH', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/admin/contents/${id}/rental-price',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late DataResponse<Object?> _value;
+    try {
+      _value = DataResponse<Object?>.fromJson(
+        _result.data!,
+        (json) => json as Object?,
+      );
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<DataResponse<ContentVideoModel>> getContentVideos(String id) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
@@ -308,7 +270,7 @@ class _ContentApi implements ContentApi {
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            '/admin/contents/${contentId}/videos',
+            '/admin/contents/${id}/videos',
             queryParameters: queryParameters,
             data: _data,
           )
@@ -329,9 +291,7 @@ class _ContentApi implements ContentApi {
   }
 
   @override
-  Future<DataResponse<SeasonModel>> getContentSeasonVideos(
-    String contentId,
-  ) async {
+  Future<DataResponse<SeasonModel>> getContentSeasons(String id) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
@@ -340,7 +300,7 @@ class _ContentApi implements ContentApi {
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            '/admin/contents/${contentId}/seasons',
+            '/admin/contents/${id}/seasons',
             queryParameters: queryParameters,
             data: _data,
           )
@@ -361,9 +321,38 @@ class _ContentApi implements ContentApi {
   }
 
   @override
-  Future<DataResponse<StatContentModel>> getContentStats(
-    String contentId,
-  ) async {
+  Future<DataResponse<Object?>> addSeason(String id, SeasonModel body) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(body.toJson());
+    final _options = _setStreamType<DataResponse<Object?>>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/admin/contents/${id}/seasons',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late DataResponse<Object?> _value;
+    try {
+      _value = DataResponse<Object?>.fromJson(
+        _result.data!,
+        (json) => json as Object?,
+      );
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<DataResponse<StatContentModel>> getContentStats(String id) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
@@ -372,7 +361,7 @@ class _ContentApi implements ContentApi {
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            '/admin/stats/contents/${contentId}',
+            '/admin/stats/contents/${id}',
             queryParameters: queryParameters,
             data: _data,
           )
@@ -393,29 +382,30 @@ class _ContentApi implements ContentApi {
   }
 
   @override
-  Future<DataResponse<AdminContentModel>> publishContent(
-    String contentId,
+  Future<DataResponse<ContentPayoutSummaryModel>> getContentPayouts(
+    String id,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<DataResponse<AdminContentModel>>(
-      Options(method: 'PATCH', headers: _headers, extra: _extra)
+    final _options = _setStreamType<DataResponse<ContentPayoutSummaryModel>>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            '/admin/contents/${contentId}/publish',
+            '/admin/contents/${id}/payouts',
             queryParameters: queryParameters,
             data: _data,
           )
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late DataResponse<AdminContentModel> _value;
+    late DataResponse<ContentPayoutSummaryModel> _value;
     try {
-      _value = DataResponse<AdminContentModel>.fromJson(
+      _value = DataResponse<ContentPayoutSummaryModel>.fromJson(
         _result.data!,
-        (json) => AdminContentModel.fromJson(json as Map<String, dynamic>),
+        (json) =>
+            ContentPayoutSummaryModel.fromJson(json as Map<String, dynamic>),
       );
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
@@ -425,29 +415,96 @@ class _ContentApi implements ContentApi {
   }
 
   @override
-  Future<DataResponse<AdminContentModel>> archiveContent(
-    String contentId,
+  Future<DataResponse<UploadTicketModel>> initiateVideoUpload(
+    String id,
+    String segment,
+    Map<String, dynamic> body,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<DataResponse<AdminContentModel>>(
-      Options(method: 'PATCH', headers: _headers, extra: _extra)
+    final _data = <String, dynamic>{};
+    _data.addAll(body);
+    final _options = _setStreamType<DataResponse<UploadTicketModel>>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            '/admin/contents/${contentId}/archive',
+            '/admin/contents/${id}/videos/${segment}/upload',
             queryParameters: queryParameters,
             data: _data,
           )
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late DataResponse<AdminContentModel> _value;
+    late DataResponse<UploadTicketModel> _value;
     try {
-      _value = DataResponse<AdminContentModel>.fromJson(
+      _value = DataResponse<UploadTicketModel>.fromJson(
         _result.data!,
-        (json) => AdminContentModel.fromJson(json as Map<String, dynamic>),
+        (json) => UploadTicketModel.fromJson(json as Map<String, dynamic>),
+      );
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<DataResponse<UploadTicketModel>> initiateEpisodeUpload(
+    String id,
+    Map<String, dynamic> body,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(body);
+    final _options = _setStreamType<DataResponse<UploadTicketModel>>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/admin/contents/${id}/episodes/upload',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late DataResponse<UploadTicketModel> _value;
+    try {
+      _value = DataResponse<UploadTicketModel>.fromJson(
+        _result.data!,
+        (json) => UploadTicketModel.fromJson(json as Map<String, dynamic>),
+      );
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<DataResponse<VideoStatusModel>> getVideoStatus(String videoId) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<DataResponse<VideoStatusModel>>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/admin/contents/videos/${videoId}',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late DataResponse<VideoStatusModel> _value;
+    try {
+      _value = DataResponse<VideoStatusModel>.fromJson(
+        _result.data!,
+        (json) => VideoStatusModel.fromJson(json as Map<String, dynamic>),
       );
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);

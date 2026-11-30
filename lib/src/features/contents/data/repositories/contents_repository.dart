@@ -1,245 +1,90 @@
-import 'package:dio/dio.dart';
+import 'package:fpdart/fpdart.dart';
 
-import '../../../../common/common.dart';
-import '../api/api.dart';
-import '../models/models.dart';
+import 'package:ivistream_dashboard_admin/src/core/core.dart';
+import 'package:ivistream_dashboard_admin/src/features/contents/data/api/api.dart';
+import 'package:ivistream_dashboard_admin/src/features/contents/data/models/models.dart';
 
 class ContentsRepository {
-  final ContentApi _api;
-
   ContentsRepository(this._api);
 
-  Future<({List<AdminContentModel>? contents, PaginationModel? pagination})> getContents({
+  final ContentApi _api;
+
+  T _required<T>(T? value) => value ?? (throw const ServerFailure(null, statusCode: 404));
+
+  Future<Result<Paginated<AdminContentModel>>> getAll({
     int page = 1,
     int limit = 20,
     String? search,
     String? status,
     String? type,
-  }) async {
-    try {
-      final response = await _api.getContents(page: page, limit: limit, search: search, status: status, type: type);
+  }) => safeApiCall(
+    () => _api.getContents(page: page, limit: limit, search: search, status: status, type: type),
+    (r) => r.paginated,
+  );
 
-      if (response.hasError == true) {
-        throw Exception(response.message);
-      }
+  Future<Result<AdminContentModel>> getById(String id) =>
+      safeApiCall(() => _api.getContent(id), (r) => _required(r.item));
 
-      return (contents: response.items, pagination: response.pagination);
-    } on DioException catch (e) {
-      if (e.response != null && e.response!.data != null) {
-        final message = e.response!.data['message'];
-        throw Exception(message ?? "Une erreur inconnue est survenue");
-      }
-      throw Exception("Problème de connexion internet");
-    }
-  }
+  /// Le `FormData` est construit à chaque appel (un FormData ne s'envoie qu'une fois).
+  Future<Result<AdminContentModel?>> create(CreateContentModel body) =>
+      safeApiCall(() => _api.createContent(body.toFormData()), (r) => r.item);
 
-  Future<AdminContentModel?> getContentDetail(String contentId) async {
-    try {
-      final response = await _api.getContentDetail(contentId);
+  Future<Result<Unit>> update(String id, CreateContentModel body) =>
+      safeApiCall(() => _api.updateContent(id, body.toFormData()), (_) => unit);
 
-      if (response.hasError == true) {
-        throw Exception(response.message);
-      }
+  Future<Result<Unit>> publish(String id) => safeApiCall(() => _api.publishContent(id), (_) => unit);
 
-      return response.item;
-    } on DioException catch (e) {
-      if (e.response != null && e.response!.data != null) {
-        final message = e.response!.data['message'];
-        throw Exception(message ?? "Une erreur inconnue est survenue");
-      }
-      throw Exception("Problème de connexion internet");
-    }
-  }
+  Future<Result<Unit>> archive(String id) => safeApiCall(() => _api.archiveContent(id), (_) => unit);
 
-  Future<List<ContentVideoModel>> getContentVideos(String contentId) async {
-    try {
-      final response = await _api.getContentVideos(contentId);
+  Future<Result<Unit>> updateRentalPrice(String id, num price) =>
+      safeApiCall(() => _api.updateRentalPrice(id, {'price': price}), (_) => unit);
 
-      if (response.hasError == true) {
-        throw Exception(response.message);
-      }
+  Future<Result<List<ContentVideoModel>>> getVideos(String id) =>
+      safeApiCall(() => _api.getContentVideos(id), (r) => r.items ?? const []);
 
-      return response.items ?? [];
-    } on DioException catch (e) {
-      if (e.response != null && e.response!.data != null) {
-        final message = e.response!.data['message'];
-        throw Exception(message ?? "Une erreur inconnue est survenue");
-      }
-      throw Exception("Problème de connexion internet");
-    }
-  }
+  Future<Result<List<SeasonModel>>> getSeasons(String id) =>
+      safeApiCall(() => _api.getContentSeasons(id), (r) => r.items ?? const []);
 
-  Future<List<SeasonModel>> getContentSeasonVideos(String contentId) async {
-    try {
-      final response = await _api.getContentSeasonVideos(contentId);
+  Future<Result<Unit>> addSeason(String id, {required int number, String? title}) =>
+      safeApiCall(() => _api.addSeason(id, SeasonModel(number: number, title: title)), (_) => unit);
 
-      if (response.hasError == true) {
-        throw Exception(response.message);
-      }
+  Future<Result<StatContentModel>> getStats(String id) =>
+      safeApiCall(() => _api.getContentStats(id), (r) => r.item ?? const StatContentModel());
 
-      return response.items ?? [];
-    } on DioException catch (e) {
-      if (e.response != null && e.response!.data != null) {
-        final message = e.response!.data['message'];
-        throw Exception(message ?? "Une erreur inconnue est survenue");
-      }
-      throw Exception("Problème de connexion internet");
-    }
-  }
+  Future<Result<ContentPayoutSummaryModel?>> getPayouts(String id) =>
+      safeApiCall(() => _api.getContentPayouts(id), (r) => r.item);
 
-  Future<StatContentModel?> getContentStats(String contentId) async {
-    try {
-      final response = await _api.getContentStats(contentId);
+  Future<Result<UploadTicketModel>> initiateVideoUpload(
+    String id, {
+    required String segment,
+    required String fileName,
+    String? title,
+  }) => safeApiCall(
+    () => _api.initiateVideoUpload(id, segment, {
+      'originalFilename': fileName,
+      if (title != null && title.trim().isNotEmpty) 'title': title.trim(),
+    }),
+    (r) => _required(r.item),
+  );
 
-      if (response.hasError == true) {
-        throw Exception(response.message);
-      }
+  Future<Result<UploadTicketModel>> initiateEpisodeUpload(
+    String id, {
+    required int seasonNumber,
+    required int episodeNumber,
+    required String title,
+    required String fileName,
+    String? description,
+  }) => safeApiCall(
+    () => _api.initiateEpisodeUpload(id, {
+      'seasonNumber': seasonNumber,
+      'episodeNumber': episodeNumber,
+      'title': title.trim(),
+      if (description != null && description.trim().isNotEmpty) 'description': description.trim(),
+      'originalFilename': fileName,
+    }),
+    (r) => _required(r.item),
+  );
 
-      return response.item;
-    } on DioException catch (e) {
-      if (e.response != null && e.response!.data != null) {
-        final message = e.response!.data['message'];
-        throw Exception(message ?? "Une erreur inconnue est survenue");
-      }
-      throw Exception("Problème de connexion internet");
-    }
-  }
-
-  Future<AdminContentModel?> createContent(CreateContentModel content) async {
-    try {
-      final partMap = content.toFormData();
-
-      final response = await _api.addContent(partMap);
-
-      if (response.hasError == true) {
-        throw Exception(response.message);
-      }
-
-      return response.item;
-    } on DioException catch (e) {
-      if (e.response != null && e.response!.data != null) {
-        final message = e.response!.data['message'];
-        throw Exception(message ?? "Une erreur inconnue est survenue");
-      }
-      throw Exception("Problème de connexion internet");
-    }
-  }
-
-  Future<bool?> updateContent(String contentId, CreateContentModel updates) async {
-    try {
-      final partMap = updates.toFormData();
-
-      final response = await _api.updateContent(contentId, partMap);
-
-      if (response.hasError == true) {
-        throw Exception(response.message);
-      }
-
-      return response.hasError;
-    } on DioException catch (e) {
-      if (e.response != null && e.response!.data != null) {
-        final message = e.response!.data['message'];
-        throw Exception(message ?? "Une erreur inconnue est survenue");
-      }
-      throw Exception("Problème de connexion internet");
-    }
-  }
-
-  Future<bool?> publishContent(String contentId) async {
-    try {
-      final response = await _api.publishContent(contentId);
-
-      if (response.hasError == true) {
-        throw Exception(response.message);
-      }
-
-      return response.hasError;
-    } on DioException catch (e) {
-      if (e.response != null && e.response!.data != null) {
-        final message = e.response!.data['message'];
-        throw Exception(message ?? "Une erreur inconnue est survenue");
-      }
-      throw Exception("Problème de connexion internet");
-    }
-  }
-
-  Future<bool?> archiveContent(String contentId) async {
-    try {
-      final response = await _api.archiveContent(contentId);
-
-      if (response.hasError == true) {
-        throw Exception(response.message);
-      }
-
-      return response.hasError;
-    } on DioException catch (e) {
-      if (e.response != null && e.response!.data != null) {
-        final message = e.response!.data['message'];
-        throw Exception(message ?? "Une erreur inconnue est survenue");
-      }
-      throw Exception("Problème de connexion internet");
-    }
-  }
-
-  Future<bool?> updateGenres(String contentId, AdminContentModel updates) async {
-    try {
-      final response = await _api.updateGenresContent(contentId, updates);
-
-      if (response.hasError == true) {
-        throw Exception(response.message);
-      }
-
-      return response.hasError;
-    } on DioException catch (e) {
-      if (e.response != null && e.response!.data != null) {
-        final message = e.response!.data['message'];
-        throw Exception(message ?? "Une erreur inconnue est survenue");
-      }
-      throw Exception("Problème de connexion internet");
-    }
-  }
-
-  Future<bool?> addSeason(String contentId, int number, String? title) async {
-    try {
-      final response = await _api.addSeason(contentId, SeasonModel(number: number, title: title));
-
-      if (response.hasError == true) {
-        throw Exception(response.message);
-      }
-
-      return response.hasError;
-    } on DioException catch (e) {
-      if (e.response != null && e.response!.data != null) {
-        final message = e.response!.data['message'];
-        throw Exception(message ?? "Une erreur inconnue est survenue");
-      }
-      throw Exception("Problème de connexion internet");
-    }
-  }
-
-  Future<void> linkVideo(String contentId, {required String videoId, required String role, int position = 0}) async {
-    // await _dio.post('/admin/contents/$contentId/videos', data: {
-    //   'videoId': videoId,
-    //   'role': role,
-    //   'position': position,
-    // });
-  }
-
-  Future<ContentPayoutSummary?> getPayoutsContent(String contentId) async {
-    try {
-      final response = await _api.getPayoutsContent(contentId);
-
-      if (response.hasError == true) {
-        throw Exception(response.message);
-      }
-
-      return response.item;
-    } on DioException catch (e) {
-      if (e.response != null && e.response!.data != null) {
-        final message = e.response!.data['message'];
-        throw Exception(message ?? "Une erreur inconnue est survenue");
-      }
-      throw Exception("Problème de connexion internet");
-    }
-  }
+  Future<Result<VideoStatusModel>> getVideoStatus(String videoId) =>
+      safeApiCall(() => _api.getVideoStatus(videoId), (r) => _required(r.item));
 }
