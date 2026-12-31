@@ -19,5 +19,6 @@ Future<Result<R>> safeApiCall<T, R>(Future<T> Function() call, R Function(T resp
     return Right(map(response));
   } on Object catch (error, stackTrace) {
     return Left(ErrorHandler.handle(error, stackTrace));
+    
   }
 }
