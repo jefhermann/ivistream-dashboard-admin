@@ -9,11 +9,10 @@ export 'app_router.gr.dart';
 
 /// Routeur de l'application.
 ///
-/// `deferredLoading` : chaque écran est chargé à la demande (bundle web
-/// initial plus léger → écran de connexion affiché plus vite).
-/// Les routes sont générées dans `app_router.gr.dart` (bibliothèque séparée,
-/// le mode `part` étant incompatible avec le chargement différé).
-@AutoRouterConfig(replaceInRouteName: 'Screen|Page,Route', deferredLoading: true)
+/// Pas de `deferredLoading` : incompatible avec `--web-content-hash`, et un onglet resté ouvert
+/// après un déploiement ne retrouvait plus les morceaux de code de l'ancienne version.
+/// Les routes sont générées dans `app_router.gr.dart` (bibliothèque séparée).
+@AutoRouterConfig(replaceInRouteName: 'Screen|Page,Route')
 class AppRouter extends RootStackRouter {
   AppRouter(this._ref);
 

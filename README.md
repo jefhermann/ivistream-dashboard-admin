@@ -46,5 +46,14 @@ flutter test
 ## Déploiement
 
 GitHub Actions (`.github/workflows/firebase-hosting-merge.yml`) : analyse + tests sur chaque PR,
-build `--release --no-source-maps` et déploiement Firebase Hosting sur `main` (prod) et `staging`.
+build `--wasm --web-content-hash` et déploiement Firebase Hosting sur `main` (prod) et `staging`.
 La variable de dépôt `API_URL` alimente `.env` et `--dart-define`.
+
+Pour reproduire le build de production :
+
+```bash
+flutter build web --release --wasm --web-content-hash --no-source-maps
+dart run tool/web_postbuild.dart   # retire les polices inutiles, précharge les autres
+```
+
+Ne pas réintroduire d'imports différés : `--web-content-hash` les refuse.

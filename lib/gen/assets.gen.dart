@@ -11,6 +11,16 @@
 
 import 'package:flutter/widgets.dart';
 
+class $AssetsFontsGen {
+  const $AssetsFontsGen();
+
+  /// File path: assets/fonts/OFL.txt
+  String get ofl => 'assets/fonts/OFL.txt';
+
+  /// List of all assets
+  List<String> get values => [ofl];
+}
+
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
@@ -21,9 +31,8 @@ class $AssetsImagesGen {
   List<AssetGenImage> get values => [logo];
 }
 
-class Assets {
-  const Assets._();
-
+abstract final class Assets {
+  static const $AssetsFontsGen fonts = $AssetsFontsGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
 }
 

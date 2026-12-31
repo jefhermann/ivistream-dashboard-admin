@@ -75,9 +75,12 @@ jobs:
           flutter gen-l10n
           dart run build_runner build -d
 
-      # --no-source-maps : bundle plus léger ; --pwa-strategy=none : pas de cache SW
-      # (les mises à jour sont visibles immédiatement grâce aux en-têtes no-cache).
-      - run: flutter build web --release --pwa-strategy=none --no-source-maps --dart-define=API_URL=${{ vars.API_URL }}
+      # --wasm : démarrage plus rapide (repli JavaScript automatique sur Safari et Firefox).
+      # --web-content-hash : noms de fichiers uniques, donc cache navigateur illimité (voir firebase.json).
+      - name: Build web
+        run: |
+          flutter build web --release --wasm --web-content-hash --no-source-maps --dart-define=API_URL=${{ vars.API_URL }}
+          dart run tool/web_postbuild.dart
 
       - name: Determine Firebase Hosting target
         id: target

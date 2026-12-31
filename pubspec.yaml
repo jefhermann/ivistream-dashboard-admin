@@ -6,6 +6,7 @@ version: 1.0.0+1
 
 environment:
   sdk: ^3.10.0
+  flutter: '>=3.50.4'
 
 dependencies:
   auto_route: ^11.2.0
@@ -22,7 +23,6 @@ dependencies:
     sdk: flutter
   fpdart: ^1.2.0
   gap: ^3.1.0
-  google_fonts: ^9.0.0
   hooks_riverpod: ^3.5.0
   image_picker: ^1.2.3
   intl: any
@@ -49,6 +49,16 @@ flutter:
   generate: true
   assets:
     - assets/images/
+    - assets/fonts/OFL.txt
+  # Inter variable (400-800, latin étendu), embarquée : aucune requête à Google Fonts au démarrage.
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter.woff2
+    # Sans famille « Roboto » déclarée, Flutter web la télécharge avant la première image.
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Inter.woff2
 
 flutter_gen:
   output: lib/gen/

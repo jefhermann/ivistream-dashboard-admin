@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'package:ivistream_dashboard_admin/src/app/theme/app_colors.dart';
 
 abstract final class AppTheme {
+  /// Police embarquée (`assets/fonts`), voir `pubspec.yaml`.
+  static const String fontFamily = 'Inter';
+
   static const double radiusSm = 8;
   static const double radius = 12;
   static const double radiusLg = 16;
@@ -31,9 +33,9 @@ abstract final class AppTheme {
       surfaceContainerHighest: palette.surfaceMuted,
     );
 
-    final baseText = GoogleFonts.interTextTheme(
-      ThemeData(brightness: brightness).textTheme,
-    ).apply(bodyColor: palette.textPrimary, displayColor: palette.textPrimary);
+    final baseText = ThemeData(
+      brightness: brightness,
+    ).textTheme.apply(fontFamily: fontFamily, bodyColor: palette.textPrimary, displayColor: palette.textPrimary);
     final textTheme = baseText.copyWith(
       headlineMedium: baseText.headlineMedium?.copyWith(fontWeight: FontWeight.w700, letterSpacing: -0.5),
       headlineSmall: baseText.headlineSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: -0.3),
@@ -58,7 +60,7 @@ abstract final class AppTheme {
       brightness: brightness,
       colorScheme: scheme,
       textTheme: textTheme,
-      fontFamily: textTheme.bodyMedium?.fontFamily,
+      fontFamily: fontFamily,
       scaffoldBackgroundColor: palette.background,
       canvasColor: palette.surface,
       dividerColor: palette.border,
