@@ -3,6 +3,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:ivistream_dashboard_admin/src/features/auth/auth.dart';
 import 'package:ivistream_dashboard_admin/src/features/content_gender/application/application.dart';
 import 'package:ivistream_dashboard_admin/src/features/content_gender/data/data.dart';
 import 'package:ivistream_dashboard_admin/src/features/content_gender/presentation/widgets/widgets.dart';
@@ -33,6 +34,25 @@ class ContentGenderScreen extends ConsumerWidget {
           .updateGenre(genre.id ?? '', name: genre.name, isActive: value);
       if (context.mounted && !ref.read(contentGenderControllerProvider).hasError) {
         context.showSuccess(l10n.genresUpdated);
+      }
+    }
+
+    // Suppression réservée au super admin (règle de l'API).
+    final canDelete = ref.watch(currentAdminProvider.select((a) => a?.isSuperAdmin ?? false));
+
+    Future<void> confirmDelete(GenreModel item) async {
+      final confirmed = await showConfirmDialog(
+        context,
+        title: l10n.catalogDeleteTitle(item.name ?? ''),
+        message: l10n.genresDeleteMessage,
+        confirmLabel: l10n.commonDelete,
+        icon: LucideIcons.trash2,
+        destructive: true,
+      );
+      if (!confirmed) return;
+      await ref.read(contentGenderControllerProvider.notifier).delete(item.id ?? '');
+      if (context.mounted && !ref.read(contentGenderControllerProvider).hasError) {
+        context.showSuccess(l10n.commonDeleted);
       }
     }
 
@@ -96,6 +116,7 @@ class ContentGenderScreen extends ConsumerWidget {
                 ),
               ),
             ],
+            actionWidth: 160,
             actionBuilder: (g) => Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -108,6 +129,12 @@ class ContentGenderScreen extends ConsumerWidget {
                   icon: const Icon(LucideIcons.pencil, size: 18),
                   onPressed: () => openForm(g),
                 ),
+                if (canDelete)
+                  IconButton(
+                    tooltip: l10n.commonDelete,
+                    icon: Icon(LucideIcons.trash2, size: 18, color: context.colors.error),
+                    onPressed: () => confirmDelete(g),
+                  ),
               ],
             ),
           ),

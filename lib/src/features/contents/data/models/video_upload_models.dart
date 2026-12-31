@@ -22,6 +22,7 @@ class VideoStatusModel {
     this.durationSeconds,
     this.thumbnailUrl,
     this.errorMessage,
+    this.markers = const VideoMarkersModel(),
   });
 
   factory VideoStatusModel.fromJson(Map<String, dynamic> json) => VideoStatusModel(
@@ -30,6 +31,7 @@ class VideoStatusModel {
     durationSeconds: (json['duration_seconds'] as num?)?.round(),
     thumbnailUrl: json['thumbnailUrl']?.toString(),
     errorMessage: json['error_message']?.toString(),
+    markers: VideoMarkersModel.fromJson(json),
   );
 
   final String status;
@@ -37,6 +39,7 @@ class VideoStatusModel {
   final int? durationSeconds;
   final String? thumbnailUrl;
   final String? errorMessage;
+  final VideoMarkersModel markers;
 
   Map<String, dynamic> toJson() => {
     'status': status,
@@ -52,5 +55,28 @@ class VideoStatusModel {
     durationSeconds: durationSeconds,
     thumbnailUrl: thumbnailUrl,
     errorMessage: errorMessage,
+    markers: markers,
   );
+}
+
+/// Marqueurs de lecture (secondes) : « Passer l'intro » et générique de fin.
+class VideoMarkersModel {
+  const VideoMarkersModel({this.introStart, this.introEnd, this.creditsStart});
+
+  factory VideoMarkersModel.fromJson(Map<String, dynamic> json) => VideoMarkersModel(
+    introStart: (json['intro_start_seconds'] as num?)?.toInt(),
+    introEnd: (json['intro_end_seconds'] as num?)?.toInt(),
+    creditsStart: (json['credits_start_seconds'] as num?)?.toInt(),
+  );
+
+  final int? introStart;
+  final int? introEnd;
+  final int? creditsStart;
+
+  /// Corps du PATCH : `null` retire le marqueur.
+  Map<String, dynamic> toJson() => {
+    'introStartSeconds': introStart,
+    'introEndSeconds': introEnd,
+    'creditsStartSeconds': creditsStart,
+  };
 }

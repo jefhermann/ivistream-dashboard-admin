@@ -55,5 +55,6 @@
   "producersRoleOwner": "Propriétaire",
   "producersRoleManager": "Manager",
   "producersRoleAccountant": "Comptable",
-  "producersRoleViewer": "Lecteur"
+  "producersRoleViewer": "Lecteur",
+  "producersLogoUrl": "URL du logo"
 }

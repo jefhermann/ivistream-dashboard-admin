@@ -4,7 +4,9 @@ import 'package:flutter/foundation.dart' show immutable;
 import 'package:ivistream_dashboard_admin/src/core/core.dart';
 import 'package:ivistream_dashboard_admin/src/features/contents/application/content_uploader.dart';
 import 'package:ivistream_dashboard_admin/src/features/contents/application/contents_controller.dart';
+import 'package:ivistream_dashboard_admin/src/features/contents/application/mux_assets_notifier.dart';
 import 'package:ivistream_dashboard_admin/src/features/contents/data/data.dart';
+import 'package:ivistream_dashboard_admin/src/shared/shared.dart';
 import 'package:hooks_riverpod/misc.dart' show FutureProviderFamily;
 
 final contentApiProvider = Provider<ContentApi>((ref) => ContentApi(ref.watch(dioProvider)));
@@ -21,7 +23,7 @@ class ContentsFilter {
   final int page;
   final String? search;
 
-  /// draft | processing | published | archived
+  /// draft | processing | scheduled | published | archived
   final String? status;
 
   /// movie | series | documentary | short
@@ -96,6 +98,46 @@ final FutureProviderFamily<ContentPayoutSummaryModel?, String> contentPayoutsPro
     .family<ContentPayoutSummaryModel?, String>(
       (ref, id) async => (await ref.watch(contentsRepositoryProvider).getPayouts(id)).getOrThrow(),
     );
+
+final FutureProviderFamily<List<ContentPriceModel>, String> contentPricesProvider = FutureProvider.autoDispose
+    .family<List<ContentPriceModel>, String>(
+      (ref, id) async => (await ref.watch(contentsRepositoryProvider).getPrices(id)).getOrThrow(),
+    );
+
+final FutureProviderFamily<List<ContentAvailabilityModel>, String> contentAvailabilityProvider = FutureProvider
+    .autoDispose
+    .family<List<ContentAvailabilityModel>, String>(
+      (ref, id) async => (await ref.watch(contentsRepositoryProvider).getAvailability(id)).getOrThrow(),
+    );
+
+/// Statut et marqueurs d'une vidéo.
+final FutureProviderFamily<VideoStatusModel, String> videoStatusProvider = FutureProvider.autoDispose
+    .family<VideoStatusModel, String>(
+      (ref, id) async => (await ref.watch(contentsRepositoryProvider).getVideoStatus(id)).getOrThrow(),
+    );
+
+/// Vidéos prêtes, réutilisables sur un autre contenu.
+final FutureProviderFamily<Paginated<LibraryVideoModel>, PageQuery> videoLibraryProvider = FutureProvider.autoDispose
+    .family<Paginated<LibraryVideoModel>, PageQuery>((ref, query) async {
+      final result = await ref
+          .watch(contentsRepositoryProvider)
+          .getVideoLibrary(page: query.page, limit: query.limit, search: query.search);
+      return result.getOrThrow();
+    });
+
+final AsyncNotifierProvider<MuxAssetsNotifier, MuxAssetsPage> muxAssetsProvider =
+    AsyncNotifierProvider.autoDispose<MuxAssetsNotifier, MuxAssetsPage>(MuxAssetsNotifier.new);
+
+/// Contenus publiés ou programmés (les seuls qui peuvent être mis à la une).
+final FutureProviderFamily<List<AdminContentModel>, String> releasedContentSearchProvider = FutureProvider.autoDispose
+    .family<List<AdminContentModel>, String>((ref, search) async {
+      final repository = ref.watch(contentsRepositoryProvider);
+      final pages = await Future.wait([
+        for (final status in const ['published', 'scheduled'])
+          repository.getAll(limit: 30, search: search.trimmedOrNull, status: status),
+      ]);
+      return [for (final page in pages) ...page.getOrThrow().items];
+    });
 
 final AsyncNotifierProvider<ContentsController, void> contentsControllerProvider =
     AsyncNotifierProvider.autoDispose<ContentsController, void>(ContentsController.new);

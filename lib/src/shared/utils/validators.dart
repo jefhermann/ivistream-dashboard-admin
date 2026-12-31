@@ -21,6 +21,14 @@ abstract final class Validators {
     return null;
   };
 
+  /// URL absolue, facultative.
+  static String? Function(String?) url(String message) => (value) {
+    final v = value?.trim() ?? '';
+    if (v.isEmpty) return null;
+    final uri = Uri.tryParse(v);
+    return uri != null && uri.hasScheme && uri.host.isNotEmpty ? null : message;
+  };
+
   /// Combine plusieurs validateurs : renvoie la première erreur.
   static String? Function(String?) all(List<String? Function(String?)> validators) => (value) {
     for (final validator in validators) {

@@ -20,6 +20,8 @@ const _tabs = <PageRouteInfo>[
   CountryRoute(),
   RevenuesRoute(),
   AdminTeamRoute(),
+  FeaturedRoute(),
+  VideoLibraryRoute(),
 ];
 
 final _sections = <NavSection>[
@@ -30,6 +32,8 @@ final _sections = <NavSection>[
     title: (l) => l.navSectionCatalog,
     items: [
       NavDestination(index: 2, icon: LucideIcons.clapperboard, label: (l) => l.navContents),
+      NavDestination(index: 9, icon: LucideIcons.sparkles, label: (l) => l.navFeatured),
+      NavDestination(index: 10, icon: LucideIcons.library, label: (l) => l.navVideoLibrary),
       NavDestination(index: 3, icon: LucideIcons.tags, label: (l) => l.navGenres),
       NavDestination(index: 5, icon: LucideIcons.contact, label: (l) => l.navPersons),
       NavDestination(index: 6, icon: LucideIcons.earth, label: (l) => l.navCountries),

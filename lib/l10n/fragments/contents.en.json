@@ -48,8 +48,6 @@
   "contentsPublished": "Content published",
   "contentsPublishedAt": "Published on",
   "contentsReleaseYear": "Release year",
-  "contentsRentalPrice": "Rental price",
-  "contentsRentalPriceValue": "Rental price: {price}",
   "contentsRentals": "Rentals",
   "contentsSearchHint": "Search by title…",
   "contentsSeasonCreated": "Season created",
@@ -124,13 +122,6 @@
       }
     }
   },
-  "@contentsRentalPriceValue": {
-    "placeholders": {
-      "price": {
-        "type": "String"
-      }
-    }
-  },
   "@contentsSeasonLabel": {
     "placeholders": {
       "number": {
@@ -144,5 +135,79 @@
         "type": "String"
       }
     }
-  }
+  },
+  "contentsPublishNow": "Now",
+  "contentsSchedule": "Schedule",
+  "contentsReschedule": "Publish / reschedule",
+  "contentsScheduleDate": "Release date",
+  "contentsScheduleHint": "The content will be published automatically on this date.",
+  "contentsScheduleInvalid": "Choose a future date",
+  "contentsScheduled": "Publication scheduled",
+  "contentsScheduledFor": "Release scheduled for",
+  "contentsUnschedule": "Unschedule",
+  "contentsUnscheduleTitle": "Cancel the release of “{title}”?",
+  "@contentsUnscheduleTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "contentsUnscheduleMessage": "The content will go back to draft.",
+  "contentsUnscheduled": "Schedule cancelled",
+  "contentsAvailabilityGlobalHint": "Available in every country. Edit the content to restrict it.",
+  "contentsAddCountries": "Add countries",
+  "contentsNoCountry": "No country allowed: the content is not visible anywhere",
+  "contentsRentalPrices": "Rental prices by zone",
+  "contentsRentalPricesHint": "Without a price for their zone, users cannot rent the content",
+  "contentsRentalPricesEmptyHint": "Leave empty to remove the price",
+  "contentsRentalDuration": "Rental duration",
+  "contentsRentalDurationHours": "Rental duration (hours)",
+  "contentsEditSeason": "Edit season",
+  "contentsEditEpisode": "Edit episode",
+  "contentsEpisodeCreated": "Episode created",
+  "contentsCreateWithoutVideo": "Create without video",
+  "contentsPosterUrl": "Poster URL",
+  "contentsThumbnailUrl": "Thumbnail URL",
+  "contentsAvailableAt": "Available from",
+  "contentsAvailableAtHint": "Leave empty for immediate availability",
+  "contentsAvailableFrom": "available on {date}",
+  "@contentsAvailableFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "contentsNewFile": "New file",
+  "contentsExistingVideo": "Existing video",
+  "contentsVideoAttached": "Video attached",
+  "contentsLibrary": "Library",
+  "contentsMuxAssets": "Mux account",
+  "contentsLibrarySubtitle": "Videos ready to be reused and Mux assets to import",
+  "contentsLibraryEmpty": "No video available",
+  "contentsUseVideo": "Use",
+  "contentsImportVideo": "Import",
+  "contentsVideoImported": "Video imported",
+  "contentsVideoAlreadyImported": "Imported",
+  "contentsVideoUsedBy": "Used by: {titles}",
+  "@contentsVideoUsedBy": {
+    "placeholders": {
+      "titles": {
+        "type": "String"
+      }
+    }
+  },
+  "contentsVideoUnused": "Not used",
+  "contentsLoadMore": "Load more",
+  "contentsMarkers": "Playback markers",
+  "contentsMarkersHint": "Format m:ss or h:mm:ss. Leave empty to remove a marker.",
+  "contentsMarkersInvalid": "Expected format: m:ss or h:mm:ss",
+  "contentsMarkersTooLong": "Exceeds the video duration",
+  "contentsIntroStart": "Intro start",
+  "contentsIntroEnd": "Intro end",
+  "contentsCreditsStart": "End credits start",
+  "contentsIntroBothRequired": "Fill in both intro start and end",
+  "contentsIntroOrder": "The end must be after the start",
+  "contentsCreditsOrder": "Credits must start after the intro"
 }

@@ -14,6 +14,13 @@ void main() {
       expect(v('a'), isNull);
     });
 
+    test('url facultative', () {
+      final v = Validators.url('invalide');
+      expect(v(''), isNull);
+      expect(v('https://ivi.tv/a.png'), isNull);
+      expect(v('a.png'), 'invalide');
+    });
+
     test('email', () {
       final v = Validators.email('invalide');
       expect(v('jean@ivistream.com'), isNull);
@@ -65,5 +72,15 @@ void main() {
       expect(next.search, 'b');
       expect(query.withSearch('  ').search, isNull);
     });
+  });
+
+  test('TimecodeUtil format et parse', () {
+    expect(TimecodeUtil.format(95), '1:35');
+    expect(TimecodeUtil.format(3725), '1:02:05');
+    expect(TimecodeUtil.parse('95'), 95);
+    expect(TimecodeUtil.parse('1:35'), 95);
+    expect(TimecodeUtil.parse('1:02:05'), 3725);
+    expect(TimecodeUtil.parse('1:75'), isNull);
+    expect(TimecodeUtil.parse('abc'), isNull);
   });
 }

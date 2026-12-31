@@ -60,14 +60,18 @@ class _PersonApi implements PersonApi {
   }
 
   @override
-  Future<DataResponse<PersonModel>> createPerson(PersonModel body) async {
+  Future<DataResponse<PersonModel>> createPerson(FormData body) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    final _data = <String, dynamic>{};
-    _data.addAll(body.toJson());
+    final _data = body;
     final _options = _setStreamType<DataResponse<PersonModel>>(
-      Options(method: 'POST', headers: _headers, extra: _extra)
+      Options(
+            method: 'POST',
+            headers: _headers,
+            extra: _extra,
+            contentType: 'multipart/form-data',
+          )
           .compose(
             _dio.options,
             '/admin/persons',
@@ -93,15 +97,19 @@ class _PersonApi implements PersonApi {
   @override
   Future<DataResponse<PersonModel>> updatePerson(
     String id,
-    PersonModel body,
+    FormData body,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    final _data = <String, dynamic>{};
-    _data.addAll(body.toJson());
+    final _data = body;
     final _options = _setStreamType<DataResponse<PersonModel>>(
-      Options(method: 'PUT', headers: _headers, extra: _extra)
+      Options(
+            method: 'PUT',
+            headers: _headers,
+            extra: _extra,
+            contentType: 'multipart/form-data',
+          )
           .compose(
             _dio.options,
             '/admin/persons/${id}',
@@ -116,6 +124,36 @@ class _PersonApi implements PersonApi {
       _value = DataResponse<PersonModel>.fromJson(
         _result.data!,
         (json) => PersonModel.fromJson(json as Map<String, dynamic>),
+      );
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<DataResponse<Object?>> deletePerson(String id) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<DataResponse<Object?>>(
+      Options(method: 'DELETE', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/admin/persons/${id}',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late DataResponse<Object?> _value;
+    try {
+      _value = DataResponse<Object?>.fromJson(
+        _result.data!,
+        (json) => json as Object?,
       );
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);

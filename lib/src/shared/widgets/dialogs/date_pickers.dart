@@ -30,3 +30,15 @@ Future<DateTime?> pickDate(BuildContext context, {DateTime? initial, DateTime? f
     lastDate: lastDate ?? DateTime(now.year + 10),
   );
 }
+
+/// Sélection d'une date puis d'une heure (heure locale). `null` si annulé.
+Future<DateTime?> pickDateTime(BuildContext context, {DateTime? initial, DateTime? firstDate}) async {
+  final start = (initial ?? DateTime.now()).toLocal();
+  // `showDatePicker` exige initialDate >= firstDate.
+  final first = firstDate != null && firstDate.isAfter(start) ? start : firstDate;
+  final date = await pickDate(context, initial: start, firstDate: first);
+  if (date == null || !context.mounted) return null;
+  final time = await showTimePicker(context: context, initialTime: TimeOfDay.fromDateTime(start));
+  if (time == null) return null;
+  return DateTime(date.year, date.month, date.day, time.hour, time.minute);
+}

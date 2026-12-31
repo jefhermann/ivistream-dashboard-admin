@@ -48,7 +48,6 @@
     }
   },
   "personsBio": "Biography",
-  "personsPhotoUrl": "Photo URL",
   "personsCreated": "Person created",
   "personsUpdated": "Person updated",
   "personsRoleDirector": "Director",
@@ -83,6 +82,18 @@
   "countriesZoneInternational": "International",
   "countriesCreated": "Country created",
   "countriesUpdated": "Country updated",
+  "catalogDeleteTitle": "Delete “{name}”?",
+  "@catalogDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "genresDeleteMessage": "The genre will be permanently removed.",
+  "personsDeleteMessage": "The person, their photo and their links to contents will be permanently deleted.",
+  "countriesDeleteMessage": "Permanent deletion. Not possible if a content or a producer uses this country.",
+  "personsPhoto": "Photo",
   "appName": "IviStream Admin",
   "appTagline": "Administration area",
   "commonSave": "Save",
@@ -220,6 +231,9 @@
   "trialStatusActive": "Trial running",
   "trialStatusExpired": "Expired",
   "trialStatusConverted": "Converted",
+  "navFeatured": "Featured",
+  "navVideoLibrary": "Video library",
+  "contentStatusScheduled": "Scheduled",
   "contentsAccess": "Access",
   "contentsActors": "Actors",
   "contentsAddEpisode": "Add an episode",
@@ -269,8 +283,6 @@
   "contentsPublished": "Content published",
   "contentsPublishedAt": "Published on",
   "contentsReleaseYear": "Release year",
-  "contentsRentalPrice": "Rental price",
-  "contentsRentalPriceValue": "Rental price: {price}",
   "contentsRentals": "Rentals",
   "contentsSearchHint": "Search by title…",
   "contentsSeasonCreated": "Season created",
@@ -345,13 +357,6 @@
       }
     }
   },
-  "@contentsRentalPriceValue": {
-    "placeholders": {
-      "price": {
-        "type": "String"
-      }
-    }
-  },
   "@contentsSeasonLabel": {
     "placeholders": {
       "number": {
@@ -366,6 +371,80 @@
       }
     }
   },
+  "contentsPublishNow": "Now",
+  "contentsSchedule": "Schedule",
+  "contentsReschedule": "Publish / reschedule",
+  "contentsScheduleDate": "Release date",
+  "contentsScheduleHint": "The content will be published automatically on this date.",
+  "contentsScheduleInvalid": "Choose a future date",
+  "contentsScheduled": "Publication scheduled",
+  "contentsScheduledFor": "Release scheduled for",
+  "contentsUnschedule": "Unschedule",
+  "contentsUnscheduleTitle": "Cancel the release of “{title}”?",
+  "@contentsUnscheduleTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "contentsUnscheduleMessage": "The content will go back to draft.",
+  "contentsUnscheduled": "Schedule cancelled",
+  "contentsAvailabilityGlobalHint": "Available in every country. Edit the content to restrict it.",
+  "contentsAddCountries": "Add countries",
+  "contentsNoCountry": "No country allowed: the content is not visible anywhere",
+  "contentsRentalPrices": "Rental prices by zone",
+  "contentsRentalPricesHint": "Without a price for their zone, users cannot rent the content",
+  "contentsRentalPricesEmptyHint": "Leave empty to remove the price",
+  "contentsRentalDuration": "Rental duration",
+  "contentsRentalDurationHours": "Rental duration (hours)",
+  "contentsEditSeason": "Edit season",
+  "contentsEditEpisode": "Edit episode",
+  "contentsEpisodeCreated": "Episode created",
+  "contentsCreateWithoutVideo": "Create without video",
+  "contentsPosterUrl": "Poster URL",
+  "contentsThumbnailUrl": "Thumbnail URL",
+  "contentsAvailableAt": "Available from",
+  "contentsAvailableAtHint": "Leave empty for immediate availability",
+  "contentsAvailableFrom": "available on {date}",
+  "@contentsAvailableFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "contentsNewFile": "New file",
+  "contentsExistingVideo": "Existing video",
+  "contentsVideoAttached": "Video attached",
+  "contentsLibrary": "Library",
+  "contentsMuxAssets": "Mux account",
+  "contentsLibrarySubtitle": "Videos ready to be reused and Mux assets to import",
+  "contentsLibraryEmpty": "No video available",
+  "contentsUseVideo": "Use",
+  "contentsImportVideo": "Import",
+  "contentsVideoImported": "Video imported",
+  "contentsVideoAlreadyImported": "Imported",
+  "contentsVideoUsedBy": "Used by: {titles}",
+  "@contentsVideoUsedBy": {
+    "placeholders": {
+      "titles": {
+        "type": "String"
+      }
+    }
+  },
+  "contentsVideoUnused": "Not used",
+  "contentsLoadMore": "Load more",
+  "contentsMarkers": "Playback markers",
+  "contentsMarkersHint": "Format m:ss or h:mm:ss. Leave empty to remove a marker.",
+  "contentsMarkersInvalid": "Expected format: m:ss or h:mm:ss",
+  "contentsMarkersTooLong": "Exceeds the video duration",
+  "contentsIntroStart": "Intro start",
+  "contentsIntroEnd": "Intro end",
+  "contentsCreditsStart": "End credits start",
+  "contentsIntroBothRequired": "Fill in both intro start and end",
+  "contentsIntroOrder": "The end must be after the start",
+  "contentsCreditsOrder": "Credits must start after the intro",
   "dashboardTitle": "Overview",
   "dashboardSubtitle": "Key platform figures in real time",
   "dashboardUsers": "Users",
@@ -398,6 +477,37 @@
   "dashboardSeeAll": "See all",
   "dashboardPublicationRate": "Publication rate",
   "dashboardActivationRate": "Activation rate",
+  "featuredSubtitle": "Contents highlighted on the app home page",
+  "featuredNew": "Feature a content",
+  "featuredEdit": "Edit featured content",
+  "featuredEmpty": "No featured content",
+  "featuredCreated": "Content featured",
+  "featuredRemoved": "Featured content removed",
+  "featuredRemoveTitle": "Remove “{title}” from featured?",
+  "@featuredRemoveTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "featuredRemoveMessage": "The content stays published, it is just no longer featured.",
+  "featuredContent": "Content",
+  "featuredContentHint": "Published or scheduled contents only",
+  "featuredStartsAt": "Start",
+  "featuredStartsAtHint": "Leave empty to start now",
+  "featuredEndsAt": "End",
+  "featuredEndsAtHint": "Leave empty for no end date",
+  "featuredNoEnd": "No end",
+  "featuredInvalidPeriod": "The end must be after the start",
+  "featuredPosition": "Position",
+  "featuredPositionHint": "1 = shown first",
+  "featuredPinned": "Pinned",
+  "featuredPinnedHint": "Shown to every profile",
+  "featuredStateActive": "Active",
+  "featuredStateUpcoming": "Upcoming",
+  "featuredStateExpired": "Expired",
+  "featuredFilterCurrent": "Active and upcoming",
   "producersTitle": "Producers",
   "producersSubtitle": "Production companies, verification and teams",
   "producersAdd": "New producer",
@@ -455,6 +565,7 @@
   "producersRoleManager": "Manager",
   "producersRoleAccountant": "Accountant",
   "producersRoleViewer": "Viewer",
+  "producersLogoUrl": "Logo URL",
   "revenuesTitle": "Revenues",
   "revenuesSubtitle": "Turnover, breakdown and producer payouts",
   "revenuesTabOverview": "Overview",

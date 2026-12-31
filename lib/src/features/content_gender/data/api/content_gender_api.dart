@@ -22,4 +22,7 @@ abstract class ContentGenderApi {
 
   @PUT('/admin/genres/{id}')
   Future<DataResponse<GenreModel>> updateGenre(@Path('id') String id, @Body() GenreModel body);
+
+  @DELETE('/admin/genres/{id}')
+  Future<DataResponse<Object?>> deleteGenre(@Path('id') String id);
 }

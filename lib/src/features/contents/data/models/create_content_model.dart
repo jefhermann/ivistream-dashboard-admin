@@ -1,7 +1,8 @@
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
+
+import 'package:ivistream_dashboard_admin/src/shared/models/models.dart';
 
 class CreateContentModel {
   final String producerId;
@@ -41,7 +42,7 @@ class CreateContentModel {
     this.banner,
     this.directors,
     this.actors,
-    this.isGlobal = false,
+    this.isGlobal = true,
   });
 
   FormData toFormData() {
@@ -73,7 +74,8 @@ class CreateContentModel {
 
     if (actors != null && actors!.isNotEmpty) map['actors'] = actors;
 
-    if (isGlobal) map['isGlobal'] = isGlobal;
+    // Toujours envoyé : absent, l'API retient « disponible partout » à la création.
+    map['isGlobal'] = isGlobal.toString();
 
     return FormData.fromMap(map);
   }
@@ -104,27 +106,8 @@ class CreateContentModel {
 
     if (actors != null && actors!.isNotEmpty) map['actors'] = actors;
 
+    map['isGlobal'] = isGlobal;
+
     return map;
-  }
-}
-
-class ImageUpload {
-  final Uint8List bytes;
-  final String filename;
-
-  const ImageUpload({required this.bytes, required this.filename});
-
-  MultipartFile toMultipartFile() => MultipartFile.fromBytes(bytes, filename: filename, contentType: _mediaType());
-
-  DioMediaType _mediaType() {
-    final ext = filename.split('.').last.toLowerCase();
-    switch (ext) {
-      case 'png':
-        return DioMediaType('image', 'png');
-      case 'webp':
-        return DioMediaType('image', 'webp');
-      default:
-        return DioMediaType('image', 'jpeg');
-    }
   }
 }

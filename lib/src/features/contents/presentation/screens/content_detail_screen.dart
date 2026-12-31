@@ -38,6 +38,8 @@ class ContentDetailScreen extends ConsumerWidget {
             ..invalidate(contentStatsProvider(contentId))
             ..invalidate(contentVideosProvider(contentId))
             ..invalidate(contentSeasonsProvider(contentId))
+            ..invalidate(contentPricesProvider(contentId))
+            ..invalidate(contentAvailabilityProvider(contentId))
             ..invalidate(contentPayoutsProvider(contentId));
           await ref.read(contentDetailsProvider(contentId).future);
         },
@@ -52,9 +54,15 @@ class ContentDetailScreen extends ConsumerWidget {
                 icon: LucideIcons.pencil,
                 onPressed: () => context.router.push(EditContentRoute(contentId: contentId)),
               ),
+              if (value.isScheduled)
+                AppButton.danger(
+                  label: l10n.contentsUnschedule,
+                  icon: LucideIcons.calendarX,
+                  onPressed: () => cancelContentSchedule(context, ref, value),
+                ),
               if (!value.isPublished)
                 AppButton(
-                  label: l10n.contentsPublish,
+                  label: value.isScheduled ? l10n.contentsReschedule : l10n.contentsPublish,
                   icon: LucideIcons.send,
                   onPressed: () => publishContent(context, ref, value),
                 )
@@ -138,9 +146,11 @@ class _Sections extends StatelessWidget {
       ContentStatsSection(contentId: id),
       ContentInfoSection(content: content),
       ContentCastSection(content: content),
-      if (content.isSeries) ContentSeasonsSection(contentId: id) else ContentMainVideoSection(content: content),
+      if (content.isSeries) ContentSeasonsSection(content: content) else ContentMainVideoSection(content: content),
       ContentPromoVideosSection(contentId: id),
-      ContentRevenueSection(content: content),
+      ContentAvailabilitySection(content: content),
+      ContentPricesSection(contentId: id),
+      ContentRevenueSection(contentId: id),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

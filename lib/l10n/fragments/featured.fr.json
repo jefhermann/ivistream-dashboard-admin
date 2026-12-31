@@ -1,0 +1,33 @@
+{
+  "featuredSubtitle": "Contenus mis en avant sur l'accueil de l'application",
+  "featuredNew": "Mettre à la une",
+  "featuredEdit": "Modifier la mise en avant",
+  "featuredEmpty": "Aucune mise en avant",
+  "featuredCreated": "Contenu mis à la une",
+  "featuredRemoved": "Mise en avant retirée",
+  "featuredRemoveTitle": "Retirer « {title} » de la une ?",
+  "@featuredRemoveTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "featuredRemoveMessage": "Le contenu reste publié, il n'est simplement plus mis en avant.",
+  "featuredContent": "Contenu",
+  "featuredContentHint": "Contenus publiés ou programmés uniquement",
+  "featuredStartsAt": "Début",
+  "featuredStartsAtHint": "Laissez vide pour commencer maintenant",
+  "featuredEndsAt": "Fin",
+  "featuredEndsAtHint": "Laissez vide pour ne pas fixer de fin",
+  "featuredNoEnd": "Sans fin",
+  "featuredInvalidPeriod": "La fin doit être après le début",
+  "featuredPosition": "Position",
+  "featuredPositionHint": "1 = premier affiché",
+  "featuredPinned": "Épinglé",
+  "featuredPinnedHint": "Imposé à tous les profils",
+  "featuredStateActive": "En cours",
+  "featuredStateUpcoming": "À venir",
+  "featuredStateExpired": "Terminée",
+  "featuredFilterCurrent": "En cours et à venir"
+}

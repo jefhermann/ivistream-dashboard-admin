@@ -30,6 +30,7 @@ class ProducerFormDialog extends HookConsumerWidget {
     final descriptionController = useTextEditingController(text: producer?.description);
     final contactController = useTextEditingController(text: producer?.contact);
     final emailController = useTextEditingController(text: producer?.email);
+    final logoController = useTextEditingController(text: producer?.logoUrl);
     final country = useRef<String?>(producer?.countryCode);
     final isLoading = ref.watch(producersControllerProvider).isLoading;
 
@@ -39,6 +40,7 @@ class ProducerFormDialog extends HookConsumerWidget {
         name: nameController.text.trim(),
         description: descriptionController.text.trimmedOrNull,
         countryCode: country.value,
+        logoUrl: logoController.text.trimmedOrNull,
         contact: contactController.text.trimmedOrNull,
         email: emailController.text.trimmedOrNull,
       );
@@ -84,6 +86,14 @@ class ProducerFormDialog extends HookConsumerWidget {
               label: l10n.commonDescription,
               maxLines: 3,
               textCapitalization: TextCapitalization.sentences,
+            ),
+            Spacers.md,
+            AppTextField(
+              controller: logoController,
+              label: l10n.producersLogoUrl,
+              prefixIcon: LucideIcons.image,
+              keyboardType: TextInputType.url,
+              validator: Validators.url(l10n.personsInvalidUrl),
             ),
             Spacers.md,
             SearchDropdownField(

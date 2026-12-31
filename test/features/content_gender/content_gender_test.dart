@@ -6,6 +6,7 @@ import 'package:ivistream_dashboard_admin/src/core/core.dart';
 import 'package:ivistream_dashboard_admin/src/features/content_gender/application/application.dart';
 import 'package:ivistream_dashboard_admin/src/features/content_gender/data/data.dart';
 
+import '../../helpers/fake_http.dart';
 import '../../helpers/helpers.dart';
 
 class _MockApi extends Mock implements ContentGenderApi {}
@@ -54,5 +55,22 @@ void main() {
 
     final sent = verify(() => repository.create(captureAny())).captured.single as GenreModel;
     expect(sent.name, 'Action');
+  });
+
+  test('delete → DELETE /admin/genres/1', () async {
+    final http = FakeHttpAdapter();
+    expect((await ContentGenderRepository(ContentGenderApi(fakeDio(http))).delete('1')).isRight(), isTrue);
+    expect(http.lastCall, 'DELETE /admin/genres/1');
+  });
+
+  test('suppression refusée → AsyncError avec le message du backend', () async {
+    final repository = _MockRepository();
+    when(() => repository.delete(any())).thenAnswer((_) async => const Left(ServerFailure('Utilisé')));
+    final container = createContainer(overrides: [contentGenderRepositoryProvider.overrideWithValue(repository)]);
+    final sub = container.listen(contentGenderControllerProvider, (_, _) {});
+
+    await container.read(contentGenderControllerProvider.notifier).delete('1');
+
+    expect(sub.read().error, isA<ServerFailure>().having((f) => f.message, 'message', 'Utilisé'));
   });
 }

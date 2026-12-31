@@ -3,6 +3,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:ivistream_dashboard_admin/src/features/auth/auth.dart';
 import 'package:ivistream_dashboard_admin/src/features/person/application/application.dart';
 import 'package:ivistream_dashboard_admin/src/features/person/data/data.dart';
 import 'package:ivistream_dashboard_admin/src/features/person/presentation/widgets/widgets.dart';
@@ -28,10 +29,28 @@ class PersonScreen extends ConsumerWidget {
     }
 
     Future<void> toggleActive(PersonModel person, bool value) async {
-      // PUT : on renvoie la fiche complète pour ne rien écraser.
-      final body = PersonModel(name: person.name, bio: person.bio, photoUrl: person.photoUrl, isActive: value);
-      await ref.read(personControllerProvider.notifier).updatePerson(person.id ?? '', body);
+      // L'API ne modifie que les champs envoyés.
+      await ref.read(personControllerProvider.notifier).updatePerson(person.id ?? '', PersonModel(isActive: value));
       if (context.mounted && !ref.read(personControllerProvider).hasError) context.showSuccess(l10n.personsUpdated);
+    }
+
+    // Suppression réservée au super admin (règle de l'API).
+    final canDelete = ref.watch(currentAdminProvider.select((a) => a?.isSuperAdmin ?? false));
+
+    Future<void> confirmDelete(PersonModel item) async {
+      final confirmed = await showConfirmDialog(
+        context,
+        title: l10n.catalogDeleteTitle(item.name ?? ''),
+        message: l10n.personsDeleteMessage,
+        confirmLabel: l10n.commonDelete,
+        icon: LucideIcons.trash2,
+        destructive: true,
+      );
+      if (!confirmed) return;
+      await ref.read(personControllerProvider.notifier).delete(item.id ?? '');
+      if (context.mounted && !ref.read(personControllerProvider).hasError) {
+        context.showSuccess(l10n.commonDeleted);
+      }
     }
 
     return PageBody(
@@ -105,6 +124,7 @@ class PersonScreen extends ConsumerWidget {
                 ),
               ),
             ],
+            actionWidth: 160,
             actionBuilder: (p) => Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -114,6 +134,12 @@ class PersonScreen extends ConsumerWidget {
                   icon: const Icon(LucideIcons.pencil, size: 18),
                   onPressed: () => openForm(p),
                 ),
+                if (canDelete)
+                  IconButton(
+                    tooltip: l10n.commonDelete,
+                    icon: Icon(LucideIcons.trash2, size: 18, color: context.colors.error),
+                    onPressed: () => confirmDelete(p),
+                  ),
               ],
             ),
           ),
