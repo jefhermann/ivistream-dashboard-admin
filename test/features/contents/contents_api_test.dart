@@ -29,6 +29,18 @@ void main() {
         'zones': ['africa'],
       },
     ),
+    'PUT /admin/contents/c/prices': (
+      () => repository.setPrices('c', const [
+        ContentPriceModel(zone: 'africa', amount: 500),
+        ContentPriceModel(zone: 'africa', amount: 300, seasonId: 's'),
+      ]),
+      {
+        'prices': [
+          {'zone': 'africa', 'amount': 500},
+          {'zone': 'africa', 'amount': 300, 'seasonId': 's'},
+        ],
+      },
+    ),
     'GET /admin/contents/c/availability': (() => repository.getAvailability('c'), null),
     'POST /admin/contents/c/availability': (
       () => repository.addAvailability('c', ['CI', 'SN']),
@@ -90,6 +102,14 @@ void main() {
     expect(http.last.uri.queryParameters['cursor'], 'n1');
     expect(page.pagination.nextCursor, 'n2');
     expect((page.items.single.isReady, page.items.single.isImported), (true, false));
+  });
+
+  test('retrait du prix d’une saison : seasonId transmis', () async {
+    await repository.removePrices('c', ['africa'], seasonId: 's');
+    expect(http.last.data, {
+      'zones': ['africa'],
+      'seasonId': 's',
+    });
   });
 
   test('prix : montant numérique ou texte', () async {

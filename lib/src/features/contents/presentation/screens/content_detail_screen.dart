@@ -149,7 +149,7 @@ class _Sections extends StatelessWidget {
       if (content.isSeries) ContentSeasonsSection(content: content) else ContentMainVideoSection(content: content),
       ContentPromoVideosSection(contentId: id),
       ContentAvailabilitySection(content: content),
-      ContentPricesSection(contentId: id),
+      ContentPricesSection(content: content),
       ContentRevenueSection(contentId: id),
     ];
     return Column(

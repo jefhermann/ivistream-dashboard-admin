@@ -1,3 +1,4 @@
+export 'ads/ads.dart';
 export 'auth/auth.dart';
 export 'content_gender/content_gender.dart';
 export 'contents/contents.dart';

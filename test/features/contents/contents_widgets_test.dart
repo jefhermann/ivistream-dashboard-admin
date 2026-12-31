@@ -12,6 +12,7 @@ import 'package:ivistream_dashboard_admin/src/features/contents/application/appl
 import 'package:ivistream_dashboard_admin/src/features/contents/data/data.dart';
 import 'package:ivistream_dashboard_admin/src/features/contents/presentation/widgets/widgets.dart';
 import 'package:ivistream_dashboard_admin/src/features/featured/featured.dart';
+import 'package:ivistream_dashboard_admin/src/shared/shared.dart';
 
 class _MockRepository extends Mock implements ContentsRepository {}
 
@@ -35,6 +36,7 @@ void main() {
   setUpAll(() async {
     await initializeDateFormatting('fr_FR');
     registerFallbackValue(const VideoMarkersModel());
+    registerFallbackValue(const <ContentPriceModel>[]);
     registerFallbackValue(const ExistingVideoRef.library('v'));
   });
 
@@ -45,7 +47,7 @@ void main() {
     ).thenAnswer((_) async => const Right([ContentAvailabilityModel(countryCode: 'CI', name: 'Côte d’Ivoire')]));
     when(
       () => repository.getPrices(any()),
-    ).thenAnswer((_) async => const Right([ContentPriceModel(zone: 'international', amount: 2.5, currency: 'USD')]));
+    ).thenAnswer((_) async => const Right([ContentPriceModel(zone: 'international', amount: 2500)]));
     when(() => repository.getSeasons(any())).thenAnswer(
       (_) async => const Right([
         SeasonModel(
@@ -129,22 +131,60 @@ void main() {
     child: Column(
       children: [
         ContentAvailabilitySection(content: _content),
-        ContentPricesSection(contentId: 'c'),
+        ContentPricesSection(content: _content),
         ContentSeasonsSection(content: _content),
       ],
     ),
   );
 
   testWidgets('pays et prix par zone affichés', (tester) async {
+    final n = AmountUtil.format(2500);
     await pump(tester, sections);
     expect(find.text('Côte d’Ivoire'), findsOneWidget);
-    expect(find.text('2,5 USD'), findsOneWidget);
+    expect(find.text('$n XOF'), findsOneWidget);
     expect(find.text('Aucun prix de location défini'), findsOneWidget);
+    // Sans prix propre, la saison reprend celui de la série.
+    expect(find.text('$n XOF (par défaut)'), findsOneWidget);
+  });
+
+  testWidgets('prix d’une saison : distinct du prix par défaut, 0 refusé, retrait ciblé', (tester) async {
+    when(() => repository.getPrices(any())).thenAnswer(
+      (_) async => const Right([
+        ContentPriceModel(zone: 'africa', amount: 300, seasonId: 's1'),
+        ContentPriceModel(zone: 'africa', amount: 500),
+        ContentPriceModel(zone: 'international', amount: 4, currency: 'USD', seasonId: 's1'),
+      ]),
+    );
+    when(() => repository.setPrices(any(), any())).thenAnswer((_) async => const Right(unit));
+    when(
+      () => repository.removePrices(any(), any(), seasonId: any(named: 'seasonId')),
+    ).thenAnswer((_) async => const Right(unit));
+    await pump(tester, sections);
+    expect(find.text('500 XOF'), findsOneWidget);
+    expect(find.text('300 XOF · 4 USD'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Prix de la saison 1'));
+    await tester.pumpAndSettle();
+    // L'ancien prix en USD est rappelé, mais pas repris comme montant en XOF.
+    expect(tester.widget<TextFormField>(find.byType(TextFormField).at(1)).controller?.text, isEmpty);
+    for (final invalid in ['0', '2,5']) {
+      await tester.enterText(find.byType(TextFormField).at(0), invalid);
+      await tester.tap(find.text('Enregistrer'));
+      await tester.pumpAndSettle();
+      verifyNever(() => repository.setPrices(any(), any()));
+    }
+
+    await tester.enterText(find.byType(TextFormField).at(0), '350');
+    await tester.tap(find.text('Enregistrer'));
+    await tester.pumpAndSettle();
+    final sent = verify(() => repository.setPrices('c', captureAny())).captured.single as List<ContentPriceModel>;
+    expect(sent.map((p) => (p.zone, p.amount, p.seasonId)), [('africa', 350, 's1')]);
+    verify(() => repository.removePrices('c', ['international'], seasonId: 's1')).called(1);
   });
 
   testWidgets('épisode sans vidéo : rattacher une vidéo existante', (tester) async {
     await pump(tester, sections);
-    await tester.tap(find.text('Saison 1'));
+    await tester.tap(find.widgetWithText(ExpansionTile, 'Saison 1'));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Ajouter la vidéo'));
     await tester.pumpAndSettle();
@@ -172,7 +212,7 @@ void main() {
 
   testWidgets('marqueurs : intro incomplète refusée, puis enregistrée', (tester) async {
     await pump(tester, sections);
-    await tester.tap(find.text('Saison 1'));
+    await tester.tap(find.widgetWithText(ExpansionTile, 'Saison 1'));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Marqueurs de lecture'));
     await tester.pumpAndSettle();
@@ -216,7 +256,7 @@ void main() {
 
   testWidgets('mobile : sections sans débordement', (tester) async {
     await pump(tester, sections, size: const Size(400, 1400));
-    await tester.tap(find.text('Saison 1'));
+    await tester.tap(find.widgetWithText(ExpansionTile, 'Saison 1'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });

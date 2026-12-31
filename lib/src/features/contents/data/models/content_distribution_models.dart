@@ -22,20 +22,25 @@ class ContentAvailabilityModel {
 }
 
 /// Prix de location d'une zone. La devise est déduite de la zone par l'API.
+///
+/// Une série se loue par saison : [seasonId] null est alors le prix par défaut
+/// de chaque saison, remplacé par le prix propre à la saison s'il existe.
 class ContentPriceModel {
-  const ContentPriceModel({required this.zone, required this.amount, this.currency = 'XOF'});
+  const ContentPriceModel({required this.zone, required this.amount, this.currency = 'XOF', this.seasonId});
 
   factory ContentPriceModel.fromJson(Map<String, dynamic> json) => ContentPriceModel(
     zone: json['zone']?.toString() ?? '',
     amount: num.tryParse('${json['price_amount']}') ?? 0,
     currency: json['currency']?.toString() ?? 'XOF',
+    seasonId: json['season_id']?.toString(),
   );
 
   /// africa | international
   final String zone;
   final num amount;
   final String currency;
+  final String? seasonId;
 
   /// Corps attendu par `PUT /prices`.
-  Map<String, dynamic> toJson() => {'zone': zone, 'amount': amount};
+  Map<String, dynamic> toJson() => {'zone': zone, 'amount': amount, 'seasonId': ?seasonId};
 }

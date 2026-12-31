@@ -120,18 +120,21 @@ class _AddCountriesDialog extends HookConsumerWidget {
 }
 
 /// Prix de location par zone (ceux réellement facturés aux utilisateurs).
+/// Série : prix par défaut, puis prix propres à chaque saison.
 class ContentPricesSection extends ConsumerWidget {
-  const ContentPricesSection({super.key, required this.contentId});
+  const ContentPricesSection({super.key, required this.content});
 
-  final String contentId;
+  final AdminContentModel content;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final prices = ref.watch(contentPricesProvider(contentId));
+    final id = content.id ?? '';
+    final prices = ref.watch(contentPricesProvider(id));
+    final defaults = [...?prices.value?.where((p) => p.seasonId == null)];
     return AppCard(
       title: l10n.contentsRentalPrices,
-      subtitle: l10n.contentsRentalPricesHint,
+      subtitle: content.isSeries ? l10n.contentsRentalPricesSeriesHint : l10n.contentsRentalPricesHint,
       icon: LucideIcons.ticket,
       trailing: prices.hasValue
           ? AppButton.ghost(
@@ -140,7 +143,7 @@ class ContentPricesSection extends ConsumerWidget {
               compact: true,
               onPressed: () => showDialog<void>(
                 context: context,
-                builder: (_) => _PricesDialog(contentId: contentId, prices: prices.requireValue),
+                builder: (_) => _PricesDialog(contentId: id, prices: defaults),
               ),
             )
           : null,
@@ -148,16 +151,14 @@ class ContentPricesSection extends ConsumerWidget {
         AsyncValue(:final value?) => Column(
           children: [
             for (final zone in CountryZones.values)
-              InfoRow(l10n.countryZone(zone), switch (value.where((p) => p.zone == zone).firstOrNull) {
-                final price? => '${AmountUtil.format(price.amount)} ${price.currency}',
-                null => l10n.contentsNoRentalPrice,
-              }),
+              InfoRow(l10n.countryZone(zone), defaults.ofZone(zone)?.label ?? l10n.contentsNoRentalPrice),
+            if (content.isSeries) _SeasonPrices(contentId: id, prices: value, defaults: defaults),
           ],
         ),
         AsyncValue(:final error?) => ErrorView(
           error: error,
           compact: true,
-          onRetry: () => ref.invalidate(contentPricesProvider(contentId)),
+          onRetry: () => ref.invalidate(contentPricesProvider(id)),
         ),
         _ => const LoadingView(),
       },
@@ -165,22 +166,94 @@ class ContentPricesSection extends ConsumerWidget {
   }
 }
 
-class _PricesDialog extends HookConsumerWidget {
-  const _PricesDialog({required this.contentId, required this.prices});
+extension on List<ContentPriceModel> {
+  ContentPriceModel? ofZone(String zone) => where((p) => p.zone == zone).firstOrNull;
+}
+
+extension on ContentPriceModel {
+  String get label => '${AmountUtil.format(amount)} $currency';
+}
+
+class _SeasonPrices extends ConsumerWidget {
+  const _SeasonPrices({required this.contentId, required this.prices, required this.defaults});
 
   final String contentId;
   final List<ContentPriceModel> prices;
+  final List<ContentPriceModel> defaults;
 
-  /// Devise imposée par l'API selon la zone.
-  static const Map<String, String> _currencies = {CountryZones.africa: 'XOF', CountryZones.international: 'USD'};
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final seasons = ref.watch(contentSeasonsProvider(contentId));
+    if (seasons.value == null && seasons.hasError) {
+      return ErrorView(
+        error: seasons.error!,
+        compact: true,
+        onRetry: () => ref.invalidate(contentSeasonsProvider(contentId)),
+      );
+    }
+    final list = [...?seasons.value]..sort((a, b) => (a.number ?? 0).compareTo(b.number ?? 0));
 
-  static num? _parse(String? value) => num.tryParse((value ?? '').replaceAll(',', '.').trim());
+    /// Prix facturé dans chaque zone : celui de la saison, sinon celui par défaut.
+    String summary(List<ContentPriceModel> own) => [
+      for (final zone in CountryZones.values)
+        if (own.ofZone(zone) case final price?)
+          price.label
+        else if (defaults.ofZone(zone) case final price?)
+          l10n.contentsPriceByDefault(price.label),
+    ].join(' · ');
+
+    return Column(
+      children: [
+        if (list.isNotEmpty) const Divider(),
+        for (final season in list)
+          Builder(
+            builder: (context) {
+              final own = [...prices.where((p) => p.seasonId == season.id)];
+              final text = summary(own);
+              final title = l10n.contentsSeasonPrices(season.number ?? 0);
+              return InfoRow(
+                l10n.contentsSeasonLabel(season.number ?? 0),
+                text.isEmpty ? l10n.contentsNoRentalPrice : text,
+                trailing: IconButton(
+                  tooltip: title,
+                  icon: const Icon(LucideIcons.pencil, size: 16),
+                  onPressed: () => showDialog<void>(
+                    context: context,
+                    builder: (_) => _PricesDialog(contentId: contentId, prices: own, seasonId: season.id, title: title),
+                  ),
+                ),
+              );
+            },
+          ),
+      ],
+    );
+  }
+}
+
+class _PricesDialog extends HookConsumerWidget {
+  const _PricesDialog({required this.contentId, required this.prices, this.seasonId, this.title});
+
+  final String contentId;
+
+  /// Prix actuels de la saison [seasonId], sinon du contenu.
+  final List<ContentPriceModel> prices;
+  final String? seasonId;
+  final String? title;
+
+  /// Devise de toutes les zones, imposée par l'API (pas de centimes).
+  static const _currency = 'XOF';
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final formKey = useMemoized(GlobalKey<FormState>.new);
-    String initial(String zone) => prices.where((p) => p.zone == zone).firstOrNull?.amount.toString() ?? '';
+    // Un ancien prix dans une autre devise n'est pas repris : 4 USD ne vaut pas 4 XOF.
+    String initial(String zone) {
+      final price = prices.ofZone(zone);
+      return price != null && price.currency == _currency ? '${price.amount.round()}' : '';
+    }
+
     final africa = useTextEditingController(text: initial(CountryZones.africa));
     final international = useTextEditingController(text: initial(CountryZones.international));
     final controllers = {CountryZones.africa: africa, CountryZones.international: international};
@@ -192,9 +265,11 @@ class _PricesDialog extends HookConsumerWidget {
           .read(contentsControllerProvider.notifier)
           .savePrices(
             contentId,
+            seasonId: seasonId,
             prices: [
               for (final MapEntry(key: zone, value: controller) in controllers.entries)
-                if (_parse(controller.text) case final amount?) ContentPriceModel(zone: zone, amount: amount),
+                if (int.tryParse(controller.text.trim()) case final amount?)
+                  ContentPriceModel(zone: zone, amount: amount, seasonId: seasonId),
             ],
             // Champ vidé → le prix existant est retiré.
             removedZones: [
@@ -208,8 +283,8 @@ class _PricesDialog extends HookConsumerWidget {
     }
 
     return FormDialog(
-      title: l10n.contentsRentalPrices,
-      subtitle: l10n.contentsRentalPricesEmptyHint,
+      title: title ?? l10n.contentsRentalPrices,
+      subtitle: seasonId == null ? l10n.contentsRentalPricesEmptyHint : l10n.contentsSeasonPricesEmptyHint,
       icon: LucideIcons.ticket,
       maxWidth: 460,
       actions: [
@@ -224,12 +299,14 @@ class _PricesDialog extends HookConsumerWidget {
               if (zone != CountryZones.values.first) Spacers.md,
               AppTextField(
                 controller: controllers[zone],
-                label: '${l10n.countryZone(zone)} (${_currencies[zone]})',
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                label: '${l10n.countryZone(zone)} ($_currency)',
+                hint: prices.ofZone(zone)?.label,
+                keyboardType: TextInputType.number,
                 validator: (v) {
                   if (v.isNullOrBlank) return null;
-                  final amount = _parse(v);
-                  return amount == null || amount < 0 ? l10n.commonInvalidNumber : null;
+                  final amount = int.tryParse(v!.trim());
+                  // Un prix à 0 lancerait un paiement de 0 : pas de prix = pas de location.
+                  return amount == null || amount <= 0 ? l10n.commonInvalidNumber : null;
                 },
               ),
             ],

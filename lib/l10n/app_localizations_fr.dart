@@ -9,6 +9,120 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
+  String get adsSubtitle =>
+      'Publicités vidéo diffusées aux utilisateurs en période d\'essai';
+
+  @override
+  String get adsNew => 'Nouvelle campagne';
+
+  @override
+  String get adsEdit => 'Modifier la campagne';
+
+  @override
+  String get adsEmpty => 'Aucune campagne';
+
+  @override
+  String get adsCreated => 'Campagne créée';
+
+  @override
+  String get adsDeactivated =>
+      'Campagne désactivée : elle a déjà été diffusée, ses statistiques sont conservées';
+
+  @override
+  String adsDeleteTitle(String title) {
+    return 'Supprimer « $title » ?';
+  }
+
+  @override
+  String get adsDeleteMessage =>
+      'Si elle a déjà été diffusée, elle sera seulement désactivée.';
+
+  @override
+  String get adsCampaign => 'Campagne';
+
+  @override
+  String get adsActive => 'Actives';
+
+  @override
+  String get adsInactive => 'Inactives';
+
+  @override
+  String get adsLive => 'En diffusion';
+
+  @override
+  String get adsOutOfPeriod => 'Hors période';
+
+  @override
+  String get adsAllCountries => 'Tous';
+
+  @override
+  String get adsEndsAt => 'Fin';
+
+  @override
+  String get adsNoLimit => 'Sans fin';
+
+  @override
+  String get adsImpressions => 'Impressions';
+
+  @override
+  String adsSkipped(int count) {
+    return '$count passées';
+  }
+
+  @override
+  String get adsRevenue => 'Revenu estimé';
+
+  @override
+  String get adsAdvertiser => 'Annonceur';
+
+  @override
+  String get adsTitle => 'Titre';
+
+  @override
+  String get adsVideoUrl => 'URL de la vidéo';
+
+  @override
+  String get adsVideoUrlHint => 'Lien HLS ou MP4';
+
+  @override
+  String get adsDuration => 'Durée (secondes)';
+
+  @override
+  String get adsDurationHint => 'De 1 à 300';
+
+  @override
+  String get adsSkippableAfter => 'Passable après (secondes)';
+
+  @override
+  String get adsSkippableAfterHint =>
+      'Laissez vide pour empêcher de passer la publicité';
+
+  @override
+  String get adsSkippableInvalid => 'Doit être inférieur à la durée';
+
+  @override
+  String get adsClickUrl => 'Lien « En savoir plus »';
+
+  @override
+  String get adsTargetCountries => 'Pays ciblés';
+
+  @override
+  String get adsTargetCountriesHint => 'Aucun pays choisi = diffusée partout';
+
+  @override
+  String get adsCpm => 'CPM';
+
+  @override
+  String get adsCpmHint => 'Revenu pour 1000 impressions';
+
+  @override
+  String get adsWeight => 'Poids';
+
+  @override
+  String get adsWeightHint =>
+      'De 1 à 100 ; 2 = diffusée deux fois plus souvent que 1';
+
+  @override
   String get genresTitle => 'Genres';
 
   @override
@@ -546,6 +660,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get navFeatured => 'À la une';
 
   @override
+  String get navAds => 'Publicités';
+
+  @override
   String get navVideoLibrary => 'Vidéothèque';
 
   @override
@@ -905,7 +1022,25 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get contentsRentalPricesHint =>
-      'Sans prix pour sa zone, l\'utilisateur ne peut pas louer le contenu';
+      'Proposés aux utilisateurs sans abonnement payant, essai compris. Sans prix pour leur zone, pas de location';
+
+  @override
+  String get contentsRentalPricesSeriesHint =>
+      'Une série se loue par saison, sans abonnement payant (essai compris). Le prix ci-dessous vaut pour toute saison sans prix propre';
+
+  @override
+  String contentsSeasonPrices(int number) {
+    return 'Prix de la saison $number';
+  }
+
+  @override
+  String get contentsSeasonPricesEmptyHint =>
+      'Laissez vide pour reprendre le prix par défaut de la série';
+
+  @override
+  String contentsPriceByDefault(String price) {
+    return '$price (par défaut)';
+  }
 
   @override
   String get contentsRentalPricesEmptyHint =>

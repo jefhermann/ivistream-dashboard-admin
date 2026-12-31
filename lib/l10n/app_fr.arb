@@ -1,5 +1,54 @@
 {
   "@@locale": "fr",
+  "adsSubtitle": "Publicités vidéo diffusées aux utilisateurs en période d'essai",
+  "adsNew": "Nouvelle campagne",
+  "adsEdit": "Modifier la campagne",
+  "adsEmpty": "Aucune campagne",
+  "adsCreated": "Campagne créée",
+  "adsDeactivated": "Campagne désactivée : elle a déjà été diffusée, ses statistiques sont conservées",
+  "adsDeleteTitle": "Supprimer « {title} » ?",
+  "@adsDeleteTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "adsDeleteMessage": "Si elle a déjà été diffusée, elle sera seulement désactivée.",
+  "adsCampaign": "Campagne",
+  "adsActive": "Actives",
+  "adsInactive": "Inactives",
+  "adsLive": "En diffusion",
+  "adsOutOfPeriod": "Hors période",
+  "adsAllCountries": "Tous",
+  "adsEndsAt": "Fin",
+  "adsNoLimit": "Sans fin",
+  "adsImpressions": "Impressions",
+  "adsSkipped": "{count} passées",
+  "@adsSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adsRevenue": "Revenu estimé",
+  "adsAdvertiser": "Annonceur",
+  "adsTitle": "Titre",
+  "adsVideoUrl": "URL de la vidéo",
+  "adsVideoUrlHint": "Lien HLS ou MP4",
+  "adsDuration": "Durée (secondes)",
+  "adsDurationHint": "De 1 à 300",
+  "adsSkippableAfter": "Passable après (secondes)",
+  "adsSkippableAfterHint": "Laissez vide pour empêcher de passer la publicité",
+  "adsSkippableInvalid": "Doit être inférieur à la durée",
+  "adsClickUrl": "Lien « En savoir plus »",
+  "adsTargetCountries": "Pays ciblés",
+  "adsTargetCountriesHint": "Aucun pays choisi = diffusée partout",
+  "adsCpm": "CPM",
+  "adsCpmHint": "Revenu pour 1000 impressions",
+  "adsWeight": "Poids",
+  "adsWeightHint": "De 1 à 100 ; 2 = diffusée deux fois plus souvent que 1",
   "genresTitle": "Genres",
   "genresSubtitle": "{count, plural, =0{Aucun genre} =1{1 genre au total} other{{count} genres au total}}",
   "@genresSubtitle": {
@@ -232,6 +281,7 @@
   "trialStatusExpired": "Expiré",
   "trialStatusConverted": "Converti",
   "navFeatured": "À la une",
+  "navAds": "Publicités",
   "navVideoLibrary": "Vidéothèque",
   "contentStatusScheduled": "Programmé",
   "contentsAccess": "Accès",
@@ -394,7 +444,25 @@
   "contentsAddCountries": "Ajouter des pays",
   "contentsNoCountry": "Aucun pays autorisé : le contenu n'est visible nulle part",
   "contentsRentalPrices": "Prix de location par zone",
-  "contentsRentalPricesHint": "Sans prix pour sa zone, l'utilisateur ne peut pas louer le contenu",
+  "contentsRentalPricesHint": "Proposés aux utilisateurs sans abonnement payant, essai compris. Sans prix pour leur zone, pas de location",
+  "contentsRentalPricesSeriesHint": "Une série se loue par saison, sans abonnement payant (essai compris). Le prix ci-dessous vaut pour toute saison sans prix propre",
+  "contentsSeasonPrices": "Prix de la saison {number}",
+  "@contentsSeasonPrices": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "contentsSeasonPricesEmptyHint": "Laissez vide pour reprendre le prix par défaut de la série",
+  "contentsPriceByDefault": "{price} (par défaut)",
+  "@contentsPriceByDefault": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "contentsRentalPricesEmptyHint": "Laissez vide pour retirer le prix",
   "contentsRentalDuration": "Durée de location",
   "contentsRentalDurationHours": "Durée de location (heures)",

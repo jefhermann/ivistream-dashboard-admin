@@ -1,0 +1,51 @@
+{
+  "adsSubtitle": "Video ads shown to users on a trial",
+  "adsNew": "New campaign",
+  "adsEdit": "Edit campaign",
+  "adsEmpty": "No campaign",
+  "adsCreated": "Campaign created",
+  "adsDeactivated": "Campaign deactivated: it has already been shown, so its statistics are kept",
+  "adsDeleteTitle": "Delete “{title}”?",
+  "@adsDeleteTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "adsDeleteMessage": "If it has already been shown, it will only be deactivated.",
+  "adsCampaign": "Campaign",
+  "adsActive": "Active",
+  "adsInactive": "Inactive",
+  "adsLive": "Live",
+  "adsOutOfPeriod": "Outside its dates",
+  "adsAllCountries": "All",
+  "adsEndsAt": "End",
+  "adsNoLimit": "No end",
+  "adsImpressions": "Impressions",
+  "adsSkipped": "{count} skipped",
+  "@adsSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adsRevenue": "Estimated revenue",
+  "adsAdvertiser": "Advertiser",
+  "adsTitle": "Title",
+  "adsVideoUrl": "Video URL",
+  "adsVideoUrlHint": "HLS or MP4 link",
+  "adsDuration": "Duration (seconds)",
+  "adsDurationHint": "From 1 to 300",
+  "adsSkippableAfter": "Skippable after (seconds)",
+  "adsSkippableAfterHint": "Leave empty to prevent skipping",
+  "adsSkippableInvalid": "Must be less than the duration",
+  "adsClickUrl": "“Learn more” link",
+  "adsTargetCountries": "Target countries",
+  "adsTargetCountriesHint": "No country selected = shown everywhere",
+  "adsCpm": "CPM",
+  "adsCpmHint": "Revenue per 1000 impressions",
+  "adsWeight": "Weight",
+  "adsWeightHint": "From 1 to 100; 2 = shown twice as often as 1"
+}

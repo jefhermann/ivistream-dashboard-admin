@@ -53,8 +53,9 @@ class ContentsRepository {
     (_) => unit,
   );
 
-  Future<Result<Unit>> removePrices(String id, List<String> zones) =>
-      safeApiCall(() => _api.removePrices(id, {'zones': zones}), (_) => unit);
+  /// Sans [seasonId], seul le prix du contenu est retiré, pas ceux des saisons.
+  Future<Result<Unit>> removePrices(String id, List<String> zones, {String? seasonId}) =>
+      safeApiCall(() => _api.removePrices(id, {'zones': zones, 'seasonId': ?seasonId}), (_) => unit);
 
   Future<Result<List<ContentAvailabilityModel>>> getAvailability(String id) =>
       safeApiCall(() => _api.getAvailability(id), (r) => r.items ?? const []);

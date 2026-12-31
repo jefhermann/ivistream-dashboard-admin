@@ -33,6 +33,7 @@ List<AutoRoute> dashboardRoutes(AuthGuard authGuard) => [
       AutoRoute(path: 'team', page: AdminTeamRoute.page),
       AutoRoute(path: 'featured', page: FeaturedRoute.page),
       AutoRoute(path: 'videos', page: VideoLibraryRoute.page),
+      AutoRoute(path: 'ads', page: AdsRoute.page),
     ],
   ),
 ];

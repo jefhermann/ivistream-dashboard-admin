@@ -22,6 +22,7 @@ const _tabs = <PageRouteInfo>[
   AdminTeamRoute(),
   FeaturedRoute(),
   VideoLibraryRoute(),
+  AdsRoute(),
 ];
 
 final _sections = <NavSection>[
@@ -48,7 +49,10 @@ final _sections = <NavSection>[
   ),
   NavSection(
     title: (l) => l.navSectionFinance,
-    items: [NavDestination(index: 7, icon: LucideIcons.handCoins, label: (l) => l.navRevenues)],
+    items: [
+      NavDestination(index: 7, icon: LucideIcons.handCoins, label: (l) => l.navRevenues),
+      NavDestination(index: 11, icon: LucideIcons.megaphone, label: (l) => l.navAds),
+    ],
   ),
   NavSection(
     title: (l) => l.navSectionAdmin,

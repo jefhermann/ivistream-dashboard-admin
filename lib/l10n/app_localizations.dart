@@ -95,6 +95,216 @@ abstract class AppLocalizations {
     Locale('fr'),
   ];
 
+  /// No description provided for @adsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publicités vidéo diffusées aux utilisateurs en période d\'essai'**
+  String get adsSubtitle;
+
+  /// No description provided for @adsNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle campagne'**
+  String get adsNew;
+
+  /// No description provided for @adsEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier la campagne'**
+  String get adsEdit;
+
+  /// No description provided for @adsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune campagne'**
+  String get adsEmpty;
+
+  /// No description provided for @adsCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Campagne créée'**
+  String get adsCreated;
+
+  /// No description provided for @adsDeactivated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Campagne désactivée : elle a déjà été diffusée, ses statistiques sont conservées'**
+  String get adsDeactivated;
+
+  /// No description provided for @adsDeleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer « {title} » ?'**
+  String adsDeleteTitle(String title);
+
+  /// No description provided for @adsDeleteMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Si elle a déjà été diffusée, elle sera seulement désactivée.'**
+  String get adsDeleteMessage;
+
+  /// No description provided for @adsCampaign.
+  ///
+  /// In fr, this message translates to:
+  /// **'Campagne'**
+  String get adsCampaign;
+
+  /// No description provided for @adsActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actives'**
+  String get adsActive;
+
+  /// No description provided for @adsInactive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inactives'**
+  String get adsInactive;
+
+  /// No description provided for @adsLive.
+  ///
+  /// In fr, this message translates to:
+  /// **'En diffusion'**
+  String get adsLive;
+
+  /// No description provided for @adsOutOfPeriod.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hors période'**
+  String get adsOutOfPeriod;
+
+  /// No description provided for @adsAllCountries.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous'**
+  String get adsAllCountries;
+
+  /// No description provided for @adsEndsAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fin'**
+  String get adsEndsAt;
+
+  /// No description provided for @adsNoLimit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans fin'**
+  String get adsNoLimit;
+
+  /// No description provided for @adsImpressions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impressions'**
+  String get adsImpressions;
+
+  /// No description provided for @adsSkipped.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} passées'**
+  String adsSkipped(int count);
+
+  /// No description provided for @adsRevenue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenu estimé'**
+  String get adsRevenue;
+
+  /// No description provided for @adsAdvertiser.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annonceur'**
+  String get adsAdvertiser;
+
+  /// No description provided for @adsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre'**
+  String get adsTitle;
+
+  /// No description provided for @adsVideoUrl.
+  ///
+  /// In fr, this message translates to:
+  /// **'URL de la vidéo'**
+  String get adsVideoUrl;
+
+  /// No description provided for @adsVideoUrlHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien HLS ou MP4'**
+  String get adsVideoUrlHint;
+
+  /// No description provided for @adsDuration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée (secondes)'**
+  String get adsDuration;
+
+  /// No description provided for @adsDurationHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'De 1 à 300'**
+  String get adsDurationHint;
+
+  /// No description provided for @adsSkippableAfter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passable après (secondes)'**
+  String get adsSkippableAfter;
+
+  /// No description provided for @adsSkippableAfterHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Laissez vide pour empêcher de passer la publicité'**
+  String get adsSkippableAfterHint;
+
+  /// No description provided for @adsSkippableInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Doit être inférieur à la durée'**
+  String get adsSkippableInvalid;
+
+  /// No description provided for @adsClickUrl.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien « En savoir plus »'**
+  String get adsClickUrl;
+
+  /// No description provided for @adsTargetCountries.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pays ciblés'**
+  String get adsTargetCountries;
+
+  /// No description provided for @adsTargetCountriesHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun pays choisi = diffusée partout'**
+  String get adsTargetCountriesHint;
+
+  /// No description provided for @adsCpm.
+  ///
+  /// In fr, this message translates to:
+  /// **'CPM'**
+  String get adsCpm;
+
+  /// No description provided for @adsCpmHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenu pour 1000 impressions'**
+  String get adsCpmHint;
+
+  /// No description provided for @adsWeight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Poids'**
+  String get adsWeight;
+
+  /// No description provided for @adsWeightHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'De 1 à 100 ; 2 = diffusée deux fois plus souvent que 1'**
+  String get adsWeightHint;
+
   /// No description provided for @genresTitle.
   ///
   /// In fr, this message translates to:
@@ -1049,6 +1259,12 @@ abstract class AppLocalizations {
   /// **'À la une'**
   String get navFeatured;
 
+  /// No description provided for @navAds.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publicités'**
+  String get navAds;
+
   /// No description provided for @navVideoLibrary.
   ///
   /// In fr, this message translates to:
@@ -1712,8 +1928,32 @@ abstract class AppLocalizations {
   /// No description provided for @contentsRentalPricesHint.
   ///
   /// In fr, this message translates to:
-  /// **'Sans prix pour sa zone, l\'utilisateur ne peut pas louer le contenu'**
+  /// **'Proposés aux utilisateurs sans abonnement payant, essai compris. Sans prix pour leur zone, pas de location'**
   String get contentsRentalPricesHint;
+
+  /// No description provided for @contentsRentalPricesSeriesHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une série se loue par saison, sans abonnement payant (essai compris). Le prix ci-dessous vaut pour toute saison sans prix propre'**
+  String get contentsRentalPricesSeriesHint;
+
+  /// No description provided for @contentsSeasonPrices.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix de la saison {number}'**
+  String contentsSeasonPrices(int number);
+
+  /// No description provided for @contentsSeasonPricesEmptyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Laissez vide pour reprendre le prix par défaut de la série'**
+  String get contentsSeasonPricesEmptyHint;
+
+  /// No description provided for @contentsPriceByDefault.
+  ///
+  /// In fr, this message translates to:
+  /// **'{price} (par défaut)'**
+  String contentsPriceByDefault(String price);
 
   /// No description provided for @contentsRentalPricesEmptyHint.
   ///

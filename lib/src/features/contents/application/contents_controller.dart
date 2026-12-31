@@ -45,15 +45,17 @@ class ContentsController extends AsyncNotifier<void> {
     _refresh(id);
   });
 
-  /// Enregistre les prix de [prices] et retire ceux des zones [removedZones].
+  /// Enregistre les prix de [prices] et retire ceux des zones [removedZones]
+  /// (de la saison [seasonId], sinon du contenu).
   Future<bool> savePrices(
     String id, {
     List<ContentPriceModel> prices = const [],
     List<String> removedZones = const [],
+    String? seasonId,
   }) => _run(() async {
     try {
       if (prices.isNotEmpty) (await _repository.setPrices(id, prices)).getOrThrow();
-      if (removedZones.isNotEmpty) (await _repository.removePrices(id, removedZones)).getOrThrow();
+      if (removedZones.isNotEmpty) (await _repository.removePrices(id, removedZones, seasonId: seasonId)).getOrThrow();
     } finally {
       // Même si le second appel échoue, le premier a pu passer.
       ref.invalidate(contentPricesProvider(id));

@@ -159,7 +159,25 @@
   "contentsAddCountries": "Add countries",
   "contentsNoCountry": "No country allowed: the content is not visible anywhere",
   "contentsRentalPrices": "Rental prices by zone",
-  "contentsRentalPricesHint": "Without a price for their zone, users cannot rent the content",
+  "contentsRentalPricesHint": "Offered to users without a paid subscription, trial included. No price for their zone means no rental",
+  "contentsRentalPricesSeriesHint": "Series are rented by season, without a paid subscription (trial included). The price below applies to any season without its own price",
+  "contentsSeasonPrices": "Season {number} prices",
+  "@contentsSeasonPrices": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "contentsSeasonPricesEmptyHint": "Leave empty to use the series default price",
+  "contentsPriceByDefault": "{price} (default)",
+  "@contentsPriceByDefault": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "contentsRentalPricesEmptyHint": "Leave empty to remove the price",
   "contentsRentalDuration": "Rental duration",
   "contentsRentalDurationHours": "Rental duration (hours)",

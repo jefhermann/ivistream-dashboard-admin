@@ -1,5 +1,54 @@
 {
   "@@locale": "en",
+  "adsSubtitle": "Video ads shown to users on a trial",
+  "adsNew": "New campaign",
+  "adsEdit": "Edit campaign",
+  "adsEmpty": "No campaign",
+  "adsCreated": "Campaign created",
+  "adsDeactivated": "Campaign deactivated: it has already been shown, so its statistics are kept",
+  "adsDeleteTitle": "Delete “{title}”?",
+  "@adsDeleteTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "adsDeleteMessage": "If it has already been shown, it will only be deactivated.",
+  "adsCampaign": "Campaign",
+  "adsActive": "Active",
+  "adsInactive": "Inactive",
+  "adsLive": "Live",
+  "adsOutOfPeriod": "Outside its dates",
+  "adsAllCountries": "All",
+  "adsEndsAt": "End",
+  "adsNoLimit": "No end",
+  "adsImpressions": "Impressions",
+  "adsSkipped": "{count} skipped",
+  "@adsSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adsRevenue": "Estimated revenue",
+  "adsAdvertiser": "Advertiser",
+  "adsTitle": "Title",
+  "adsVideoUrl": "Video URL",
+  "adsVideoUrlHint": "HLS or MP4 link",
+  "adsDuration": "Duration (seconds)",
+  "adsDurationHint": "From 1 to 300",
+  "adsSkippableAfter": "Skippable after (seconds)",
+  "adsSkippableAfterHint": "Leave empty to prevent skipping",
+  "adsSkippableInvalid": "Must be less than the duration",
+  "adsClickUrl": "“Learn more” link",
+  "adsTargetCountries": "Target countries",
+  "adsTargetCountriesHint": "No country selected = shown everywhere",
+  "adsCpm": "CPM",
+  "adsCpmHint": "Revenue per 1000 impressions",
+  "adsWeight": "Weight",
+  "adsWeightHint": "From 1 to 100; 2 = shown twice as often as 1",
   "genresTitle": "Genres",
   "genresSubtitle": "{count, plural, =0{No genres} =1{1 genre in total} other{{count} genres in total}}",
   "@genresSubtitle": {
@@ -232,6 +281,7 @@
   "trialStatusExpired": "Expired",
   "trialStatusConverted": "Converted",
   "navFeatured": "Featured",
+  "navAds": "Ads",
   "navVideoLibrary": "Video library",
   "contentStatusScheduled": "Scheduled",
   "contentsAccess": "Access",
@@ -394,7 +444,25 @@
   "contentsAddCountries": "Add countries",
   "contentsNoCountry": "No country allowed: the content is not visible anywhere",
   "contentsRentalPrices": "Rental prices by zone",
-  "contentsRentalPricesHint": "Without a price for their zone, users cannot rent the content",
+  "contentsRentalPricesHint": "Offered to users without a paid subscription, trial included. No price for their zone means no rental",
+  "contentsRentalPricesSeriesHint": "Series are rented by season, without a paid subscription (trial included). The price below applies to any season without its own price",
+  "contentsSeasonPrices": "Season {number} prices",
+  "@contentsSeasonPrices": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "contentsSeasonPricesEmptyHint": "Leave empty to use the series default price",
+  "contentsPriceByDefault": "{price} (default)",
+  "@contentsPriceByDefault": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "contentsRentalPricesEmptyHint": "Leave empty to remove the price",
   "contentsRentalDuration": "Rental duration",
   "contentsRentalDurationHours": "Rental duration (hours)",

@@ -159,7 +159,25 @@
   "contentsAddCountries": "Ajouter des pays",
   "contentsNoCountry": "Aucun pays autorisé : le contenu n'est visible nulle part",
   "contentsRentalPrices": "Prix de location par zone",
-  "contentsRentalPricesHint": "Sans prix pour sa zone, l'utilisateur ne peut pas louer le contenu",
+  "contentsRentalPricesHint": "Proposés aux utilisateurs sans abonnement payant, essai compris. Sans prix pour leur zone, pas de location",
+  "contentsRentalPricesSeriesHint": "Une série se loue par saison, sans abonnement payant (essai compris). Le prix ci-dessous vaut pour toute saison sans prix propre",
+  "contentsSeasonPrices": "Prix de la saison {number}",
+  "@contentsSeasonPrices": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "contentsSeasonPricesEmptyHint": "Laissez vide pour reprendre le prix par défaut de la série",
+  "contentsPriceByDefault": "{price} (par défaut)",
+  "@contentsPriceByDefault": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "contentsRentalPricesEmptyHint": "Laissez vide pour retirer le prix",
   "contentsRentalDuration": "Durée de location",
   "contentsRentalDurationHours": "Durée de location (heures)",
