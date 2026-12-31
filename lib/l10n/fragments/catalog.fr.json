@@ -47,7 +47,6 @@
     }
   },
   "personsBio": "Biographie",
-  "personsPhotoUrl": "URL de la photo",
   "personsCreated": "Personne créée",
   "personsUpdated": "Personne mise à jour",
   "personsRoleDirector": "Réalisateur",
@@ -81,5 +80,17 @@
   "countriesZoneAfrica": "Afrique",
   "countriesZoneInternational": "International",
   "countriesCreated": "Pays créé",
-  "countriesUpdated": "Pays mis à jour"
+  "countriesUpdated": "Pays mis à jour",
+  "catalogDeleteTitle": "Supprimer « {name} » ?",
+  "@catalogDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "genresDeleteMessage": "Le genre sera retiré définitivement.",
+  "personsDeleteMessage": "La personne, sa photo et ses liens avec les contenus seront supprimés définitivement.",
+  "countriesDeleteMessage": "Suppression définitive. Impossible si le pays est utilisé par un contenu ou un producteur.",
+  "personsPhoto": "Photo"
 }

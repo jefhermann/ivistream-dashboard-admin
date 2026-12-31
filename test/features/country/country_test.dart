@@ -26,7 +26,7 @@ void main() {
     });
 
     test('getAll succès → Paginated', () async {
-      when(() => api.getCountries(any(), any(), any())).thenAnswer(
+      when(() => api.getCountries(any(), any(), any(), any())).thenAnswer(
         (_) async => const DataResponse(
           items: [CountryModel(code: 'CI', name: "Côte d'Ivoire")],
           pagination: Pagination(total: 1, totalPages: 1),
@@ -34,11 +34,11 @@ void main() {
       );
       final page = (await repository.getAll(search: 'cote')).getOrThrow();
       expect(page.items.single.code, 'CI');
-      verify(() => api.getCountries('cote', 1, 20)).called(1);
+      verify(() => api.getCountries('cote', 1, 20, null)).called(1);
     });
 
     test('getAll hasError → ServerFailure', () async {
-      when(() => api.getCountries(any(), any(), any())).thenAnswer((_) async => backendError('Interdit'));
+      when(() => api.getCountries(any(), any(), any(), any())).thenAnswer((_) async => backendError('Interdit'));
       expect((await repository.getAll()).getLeft().toNullable(), isA<ServerFailure>());
     });
 

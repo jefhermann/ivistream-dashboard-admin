@@ -27,33 +27,24 @@ class PersonFormDialog extends HookConsumerWidget {
     final formKey = useMemoized(GlobalKey<FormState>.new);
     final nameController = useTextEditingController(text: person?.name);
     final bioController = useTextEditingController(text: person?.bio);
-    final photoController = useTextEditingController(text: person?.photoUrl);
+    final photo = useState<ImageUpload?>(null);
     final isActive = useState(person?.isActive ?? true);
-    useListenable(nameController);
-    useListenable(photoController);
     final state = ref.watch(personControllerProvider);
     final isEdit = person != null;
-
-    String? validateUrl(String? value) {
-      final v = value?.trim() ?? '';
-      if (v.isEmpty) return null;
-      final uri = Uri.tryParse(v);
-      return (uri != null && uri.hasScheme && uri.host.isNotEmpty) ? null : l10n.personsInvalidUrl;
-    }
 
     Future<void> submit() async {
       if (!(formKey.currentState?.validate() ?? false)) return;
       final body = PersonModel(
         name: nameController.text.trim(),
-        bio: bioController.text.trim().trimmedOrNull,
-        photoUrl: photoController.text.trimmedOrNull,
+        // En modification, une bio vide est envoyée pour pouvoir l'effacer.
+        bio: isEdit ? bioController.text.trim() : bioController.text.trimmedOrNull,
         isActive: isEdit ? isActive.value : null,
       );
       final notifier = ref.read(personControllerProvider.notifier);
       if (isEdit) {
-        await notifier.updatePerson(person!.id ?? '', body);
+        await notifier.updatePerson(person!.id ?? '', body, photo: photo.value);
       } else {
-        await notifier.create(body);
+        await notifier.create(body, photo: photo.value);
       }
       if (!context.mounted) return;
       if (!ref.read(personControllerProvider).hasError) Navigator.of(context).pop(true);
@@ -77,32 +68,21 @@ class PersonFormDialog extends HookConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (state.hasError) ...[ErrorView(error: state.error!, compact: true), const SizedBox(height: 16)],
-            Row(
-              children: [
-                AppAvatar(
-                  name: nameController.text.isEmpty ? '?' : nameController.text,
-                  imageUrl: validateUrl(photoController.text) == null ? photoController.text.trim() : null,
-                  size: 56,
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: AppTextField(
-                    controller: nameController,
-                    label: l10n.commonName,
-                    autofocus: true,
-                    textCapitalization: TextCapitalization.words,
-                    validator: Validators.required(l10n.commonRequiredField),
-                  ),
-                ),
-              ],
+            AppTextField(
+              controller: nameController,
+              label: l10n.commonName,
+              autofocus: true,
+              textCapitalization: TextCapitalization.words,
+              validator: Validators.required(l10n.commonRequiredField),
             ),
             const SizedBox(height: 16),
-            AppTextField(
-              controller: photoController,
-              label: l10n.personsPhotoUrl,
-              prefixIcon: LucideIcons.image,
-              keyboardType: TextInputType.url,
-              validator: validateUrl,
+            ImagePickerField(
+              label: l10n.personsPhoto,
+              height: 180,
+              maxWidth: 800,
+              initialImageUrl: person?.photoUrl,
+              onImageSelected: (bytes, name) =>
+                  photo.value = bytes == null || name == null ? null : ImageUpload(bytes: bytes, filename: name),
             ),
             const SizedBox(height: 16),
             AppTextField(

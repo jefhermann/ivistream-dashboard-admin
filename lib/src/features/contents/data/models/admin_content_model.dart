@@ -26,6 +26,7 @@ class AdminContentModel {
     this.createdAt,
     this.publishedAt,
     this.country,
+    this.isGlobal = true,
     this.producer,
     this.genres,
     this.videos,
@@ -54,6 +55,7 @@ class AdminContentModel {
     country: json['origin_country'] is Map
         ? CountryModel.fromJson(Map<String, dynamic>.from(json['origin_country'] as Map))
         : null,
+    isGlobal: json['is_global'] as bool? ?? true,
     producer: json['producers'] is Map
         ? AdminProducerModel.fromJson(Map<String, dynamic>.from(json['producers'] as Map))
         : null,
@@ -70,7 +72,7 @@ class AdminContentModel {
   /// movie | series | documentary | short
   final String? type;
 
-  /// draft | processing | published | archived
+  /// draft | processing | scheduled | published | archived
   final String? status;
 
   /// free | premium | rental
@@ -88,6 +90,9 @@ class AdminContentModel {
   final String? publishedAt;
   final CountryModel? country;
 
+  /// `false` → visible uniquement dans les pays de `/availability`.
+  final bool isGlobal;
+
   // Jointures
   final AdminProducerModel? producer;
   final List<ContentGenreModel>? genres;
@@ -103,6 +108,7 @@ class AdminContentModel {
   bool get isPremium => access == 'premium';
   bool get isPublished => status == 'published';
   bool get isArchived => status == 'archived';
+  bool get isScheduled => status == 'scheduled';
 
   Map<String, dynamic> toJson() => {
     if (id != null) 'id': id,
@@ -136,6 +142,7 @@ class AdminContentModel {
     createdAt: createdAt,
     publishedAt: publishedAt,
     country: country,
+    isGlobal: isGlobal,
     producer: producer,
     genres: genres ?? this.genres,
     videos: videos,
@@ -266,6 +273,8 @@ class EpisodeModel {
     this.thumbnailUrl,
     this.videoStatus,
     this.durationSeconds,
+    this.availableAt,
+    this.videoId,
   });
 
   factory EpisodeModel.fromJson(Map<String, dynamic> json) => EpisodeModel(
@@ -276,6 +285,8 @@ class EpisodeModel {
     thumbnailUrl: json['thumbnailUrl']?.toString(),
     videoStatus: json['videoStatus']?.toString(),
     durationSeconds: (json['durationSeconds'] as num?)?.toInt(),
+    availableAt: json['availableAt']?.toString(),
+    videoId: json['video_id']?.toString(),
   );
 
   final String? id;
@@ -285,6 +296,12 @@ class EpisodeModel {
   final String? thumbnailUrl;
   final String? videoStatus;
   final int? durationSeconds;
+
+  /// Date ISO à partir de laquelle l'épisode est lisible (`null` = immédiatement).
+  final String? availableAt;
+
+  /// Présent uniquement dans le détail du contenu (pas dans `/seasons`).
+  final String? videoId;
 
   Duration? get duration => durationSeconds == null ? null : Duration(seconds: durationSeconds!);
 
@@ -296,6 +313,8 @@ class EpisodeModel {
     'thumbnailUrl': thumbnailUrl,
     'videoStatus': videoStatus,
     'durationSeconds': durationSeconds,
+    'availableAt': availableAt,
+    'video_id': videoId,
   };
 
   EpisodeModel copyWith({String? title}) => EpisodeModel(
@@ -306,6 +325,8 @@ class EpisodeModel {
     thumbnailUrl: thumbnailUrl,
     videoStatus: videoStatus,
     durationSeconds: durationSeconds,
+    availableAt: availableAt,
+    videoId: videoId,
   );
 }
 

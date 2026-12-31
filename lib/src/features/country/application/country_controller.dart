@@ -19,6 +19,11 @@ class CountryController extends AsyncNotifier<void> {
     (await ref.read(countryRepositoryProvider).update(code, country)).getOrThrow();
   });
 
+  /// Réservé au super admin par l'API.
+  Future<void> delete(String code) => _run(() async {
+    (await ref.read(countryRepositoryProvider).delete(code)).getOrThrow();
+  });
+
   Future<void> _run(Future<void> Function() action) async {
     if (state.isLoading) return;
     state = const AsyncLoading();

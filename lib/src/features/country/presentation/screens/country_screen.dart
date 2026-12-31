@@ -3,6 +3,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:ivistream_dashboard_admin/src/features/auth/auth.dart';
 import 'package:ivistream_dashboard_admin/src/features/country/application/application.dart';
 import 'package:ivistream_dashboard_admin/src/features/country/data/data.dart';
 import 'package:ivistream_dashboard_admin/src/features/country/presentation/widgets/widgets.dart';
@@ -16,6 +17,7 @@ class CountryScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final query = ref.watch(countryQueryProvider);
+    final zone = ref.watch(countryZoneProvider);
     final countries = ref.watch(countriesProvider);
 
     ref.listen(countryControllerProvider, (_, next) {
@@ -35,6 +37,25 @@ class CountryScreen extends ConsumerWidget {
       if (context.mounted && !ref.read(countryControllerProvider).hasError) context.showSuccess(l10n.countriesUpdated);
     }
 
+    // Suppression réservée au super admin (règle de l'API).
+    final canDelete = ref.watch(currentAdminProvider.select((a) => a?.isSuperAdmin ?? false));
+
+    Future<void> confirmDelete(CountryModel item) async {
+      final confirmed = await showConfirmDialog(
+        context,
+        title: l10n.catalogDeleteTitle(item.name ?? ''),
+        message: l10n.countriesDeleteMessage,
+        confirmLabel: l10n.commonDelete,
+        icon: LucideIcons.trash2,
+        destructive: true,
+      );
+      if (!confirmed) return;
+      await ref.read(countryControllerProvider.notifier).delete(item.code ?? '');
+      if (context.mounted && !ref.read(countryControllerProvider).hasError) {
+        context.showSuccess(l10n.commonDeleted);
+      }
+    }
+
     return PageBody(
       onRefresh: () async {
         ref.invalidate(countriesProvider);
@@ -48,14 +69,24 @@ class CountryScreen extends ConsumerWidget {
               : l10n.commonLoading,
           actions: [AppButton(label: l10n.countriesNew, icon: LucideIcons.plus, onPressed: openForm)],
         ),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: SearchField(
-            width: 380,
-            initialValue: query.search,
-            hint: l10n.countriesSearch,
-            onChanged: ref.read(countryQueryProvider.notifier).search,
-          ),
+        Wrap(
+          spacing: 12,
+          runSpacing: 12,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            SearchField(
+              width: 380,
+              initialValue: query.search,
+              hint: l10n.countriesSearch,
+              onChanged: ref.read(countryQueryProvider.notifier).search,
+            ),
+            for (final z in [null, ...CountryZones.values])
+              ChoiceChip(
+                label: Text(z == null ? l10n.commonAll : l10n.countryZone(z)),
+                selected: zone == z,
+                onSelected: (_) => ref.read(countryZoneProvider.notifier).select(z),
+              ),
+          ],
         ),
         switch (countries) {
           AsyncValue(:final value?) => AppTable<CountryModel>(
@@ -63,7 +94,7 @@ class CountryScreen extends ConsumerWidget {
             pagination: value.pagination,
             onPageChanged: ref.read(countryQueryProvider.notifier).goToPage,
             isRefreshing: countries.isLoading,
-            emptyMessage: query.search == null ? l10n.countriesEmpty : l10n.commonNoResults,
+            emptyMessage: query.search == null && zone == null ? l10n.countriesEmpty : l10n.commonNoResults,
             minWidth: 640,
             onRowTap: openForm,
             columns: [
@@ -116,6 +147,7 @@ class CountryScreen extends ConsumerWidget {
                 ),
               ),
             ],
+            actionWidth: 160,
             actionBuilder: (c) => Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -125,6 +157,12 @@ class CountryScreen extends ConsumerWidget {
                   icon: const Icon(LucideIcons.pencil, size: 18),
                   onPressed: () => openForm(c),
                 ),
+                if (canDelete)
+                  IconButton(
+                    tooltip: l10n.commonDelete,
+                    icon: Icon(LucideIcons.trash2, size: 18, color: context.colors.error),
+                    onPressed: () => confirmDelete(c),
+                  ),
               ],
             ),
           ),

@@ -36,12 +36,14 @@ class ContentForm extends HookConsumerWidget {
     final descriptionController = useTextEditingController(text: content?.description ?? '');
     final yearController = useTextEditingController(text: content?.releaseYear?.toString() ?? '');
 
+    final rentalController = useTextEditingController(text: '${content?.rentalDurationHours ?? 72}');
+
     final type = useState<String?>(content?.type);
     final access = useState<String?>(content?.access);
     final maturity = useState<String?>(
       ContentOptions.maturities.contains(content?.maturity) ? content?.maturity : null,
     );
-    final isGlobal = useState(false);
+    final isGlobal = useState(content?.isGlobal ?? true);
     final producerIds = useState<List<String>>([?content?.producer?.id ?? content?.producerId]);
     final actorIds = useState<List<String>>([for (final p in content?.actors ?? const <PersonModel>[]) ?p.id]);
     final directorIds = useState<List<String>>([for (final p in content?.directors ?? const <PersonModel>[]) ?p.id]);
@@ -63,6 +65,9 @@ class ContentForm extends HookConsumerWidget {
         access: access.value,
         maturity: maturity.value,
         releaseYear: int.tryParse(yearController.text),
+        rentalDurationHours: int.tryParse(rentalController.text.trim()),
+        // Le PUT remplace `metadata` : on renvoie l'existant pour ne pas l'effacer.
+        metadata: content?.metadata,
         genreIds: genreIds.value,
         directors: directorIds.value,
         actors: actorIds.value,
@@ -211,6 +216,12 @@ class ContentForm extends HookConsumerWidget {
                 value: isGlobal.value,
                 options: {true: l10n.contentsAvailabilityGlobal, false: l10n.contentsAvailabilityExclusive},
                 onChanged: (v) => isGlobal.value = v ?? false,
+              ),
+              AppTextField(
+                controller: rentalController,
+                label: l10n.contentsRentalDurationHours,
+                keyboardType: TextInputType.number,
+                validator: Validators.integer(l10n.commonInvalidNumber, optional: false, min: 1),
               ),
               SearchDropdownField(
                 label: l10n.contentsOriginCountry,

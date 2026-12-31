@@ -1,4 +1,3 @@
-import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,7 +7,9 @@ import 'package:ivistream_dashboard_admin/src/features/contents/application/appl
 import 'package:ivistream_dashboard_admin/src/features/contents/data/data.dart';
 import 'package:ivistream_dashboard_admin/src/features/contents/presentation/widgets/content_labels.dart';
 import 'package:ivistream_dashboard_admin/src/features/contents/presentation/widgets/content_poster.dart';
+import 'package:ivistream_dashboard_admin/src/features/contents/presentation/widgets/episode_dialogs.dart';
 import 'package:ivistream_dashboard_admin/src/features/contents/presentation/widgets/video_dialogs.dart';
+import 'package:ivistream_dashboard_admin/src/features/contents/presentation/widgets/video_markers_dialog.dart';
 import 'package:ivistream_dashboard_admin/src/features/person/person.dart';
 import 'package:ivistream_dashboard_admin/src/shared/shared.dart';
 
@@ -84,9 +85,15 @@ class ContentInfoSection extends StatelessWidget {
           InfoRow(l10n.contentsAccess, l10n.contentAccess(content.access)),
           InfoRow(l10n.contentsMaturity, l10n.contentMaturity(content.maturity)),
           InfoRow(l10n.contentsReleaseYear, content.releaseYear?.toString() ?? '—'),
+          if (content.rentalDurationHours != null)
+            InfoRow(l10n.contentsRentalDuration, '${content.rentalDurationHours} h'),
           InfoRow(l10n.contentsOriginCountry, content.country?.name ?? '—'),
           InfoRow(l10n.commonCreatedAt, content.createdAt.toShortDate()),
-          if (content.publishedAt != null) InfoRow(l10n.contentsPublishedAt, content.publishedAt.toShortDate()),
+          if (content.publishedAt != null)
+            InfoRow(
+              content.isScheduled ? l10n.contentsScheduledFor : l10n.contentsPublishedAt,
+              content.isScheduled ? content.publishedAt.toDateTime() : content.publishedAt.toShortDate(),
+            ),
           if (content.description?.trim().isNotEmpty ?? false) ...[
             Spacers.md,
             Text(l10n.contentsSynopsis, style: context.textTheme.titleSmall),
@@ -157,121 +164,33 @@ class ContentCastSection extends StatelessWidget {
   }
 }
 
-/// Prix de location (édition en ligne) + revenus reversés.
-class ContentRevenueSection extends HookConsumerWidget {
-  const ContentRevenueSection({super.key, required this.content});
+/// Revenus reversés.
+class ContentRevenueSection extends ConsumerWidget {
+  const ContentRevenueSection({super.key, required this.contentId});
 
-  final AdminContentModel content;
+  final String contentId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final id = content.id ?? '';
-    final payouts = ref.watch(contentPayoutsProvider(id));
-    final editing = useState(false);
-    final saving = useState(false);
-    final priceController = useTextEditingController(text: content.rentalPrice?.toString() ?? '');
-    final error = useState<String?>(null);
-
-    Future<void> save() async {
-      final price = double.tryParse(priceController.text.replaceAll(',', '.').trim());
-      if (price == null || price < 0) {
-        error.value = l10n.commonInvalidNumber;
-        return;
-      }
-      error.value = null;
-      saving.value = true;
-      final ok = await ref.read(contentsControllerProvider.notifier).updateRentalPrice(id, price);
-      if (!context.mounted) return;
-      saving.value = false;
-      if (ok) {
-        editing.value = false;
-        context.showSuccess(l10n.commonSaved);
-      }
-    }
-
-    final priceRow = editing.value
-        ? Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                width: 180,
-                child: AppTextField(
-                  controller: priceController,
-                  label: l10n.contentsRentalPrice,
-                  autofocus: true,
-                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                  onSubmitted: (_) => save(),
-                ),
-              ),
-              Spacers.sm,
-              Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: AppButton(label: l10n.commonSave, isLoading: saving.value, compact: true, onPressed: save),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: AppButton.ghost(
-                  label: l10n.commonCancel,
-                  compact: true,
-                  onPressed: () {
-                    priceController.text = content.rentalPrice?.toString() ?? '';
-                    error.value = null;
-                    editing.value = false;
-                  },
-                ),
-              ),
-            ],
-          )
-        : Row(
-            children: [
-              const Icon(LucideIcons.ticket, size: 18),
-              Spacers.sm,
-              Expanded(
-                child: Text(
-                  content.rentalPrice == null
-                      ? l10n.contentsNoRentalPrice
-                      : l10n.contentsRentalPriceValue(AmountUtil.money(content.rentalPrice!)),
-                  style: context.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
-                ),
-              ),
-              IconButton(
-                tooltip: l10n.commonEdit,
-                onPressed: () => editing.value = true,
-                icon: const Icon(LucideIcons.pencil, size: 16),
-              ),
-            ],
-          );
-
+    final payouts = ref.watch(contentPayoutsProvider(contentId));
     return AppCard(
       title: l10n.contentsSectionRevenue,
       icon: LucideIcons.handCoins,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          priceRow,
-          if (error.value != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Text(error.value!, style: TextStyle(color: context.colors.error, fontSize: 12)),
-            ),
-          const Divider(height: 32),
-          switch (payouts) {
-            AsyncValue(hasValue: true, :final value) when value == null || value.details.isEmpty => EmptyView(
-              message: l10n.contentsNoRevenue,
-              icon: LucideIcons.wallet,
-              compact: true,
-            ),
-            AsyncValue(hasValue: true, :final value) => _PayoutSummary(summary: value!),
-            AsyncValue(:final error?) => ErrorView(
-              error: error,
-              compact: true,
-              onRetry: () => ref.invalidate(contentPayoutsProvider(id)),
-            ),
-            _ => const LoadingView(),
-          },
-        ],
-      ),
+      child: switch (payouts) {
+        AsyncValue(hasValue: true, :final value) when value == null || value.details.isEmpty => EmptyView(
+          message: l10n.contentsNoRevenue,
+          icon: LucideIcons.wallet,
+          compact: true,
+        ),
+        AsyncValue(hasValue: true, :final value) => _PayoutSummary(summary: value!),
+        AsyncValue(:final error?) => ErrorView(
+          error: error,
+          compact: true,
+          onRetry: () => ref.invalidate(contentPayoutsProvider(contentId)),
+        ),
+        _ => const LoadingView(),
+      },
     );
   }
 }
@@ -341,36 +260,64 @@ class _PayoutSummary extends StatelessWidget {
 }
 
 class _VideoRow extends StatelessWidget {
-  const _VideoRow({required this.thumbnailUrl, required this.title, required this.status, this.subtitle});
+  const _VideoRow({
+    required this.thumbnailUrl,
+    required this.title,
+    required this.status,
+    this.subtitle,
+    this.actions = const [],
+  });
 
   final String? thumbnailUrl;
   final String title;
   final String? subtitle;
   final String? status;
+  final List<Widget> actions;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 6),
-    child: Row(
-      children: [
-        VideoThumbnail(url: thumbnailUrl),
-        Spacers.md,
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                overflow: TextOverflow.ellipsis,
-                style: context.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
-              ),
-              if (subtitle != null) Text(subtitle!, style: context.textTheme.bodySmall),
-            ],
+  Widget build(BuildContext context) {
+    final badge = StatusBadge(context.l10n.videoStatus(status), tone: ContentTones.video(status));
+    // Sur mobile, statut et actions passent sous le titre.
+    final stacked = context.isMobile;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
+        children: [
+          VideoThumbnail(url: thumbnailUrl),
+          Spacers.md,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                ),
+                if (subtitle != null) Text(subtitle!, style: context.textTheme.bodySmall),
+                if (stacked) Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [badge, ...actions]),
+              ],
+            ),
           ),
-        ),
-        StatusBadge(context.l10n.videoStatus(status), tone: ContentTones.video(status)),
-      ],
-    ),
+          if (!stacked) ...[badge, ...actions],
+        ],
+      ),
+    );
+  }
+}
+
+/// Ouvre l'édition des marqueurs (intro, générique).
+class _MarkersButton extends StatelessWidget {
+  const _MarkersButton({required this.videoId, required this.title});
+
+  final String videoId;
+  final String title;
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+    tooltip: context.l10n.contentsMarkers,
+    icon: const Icon(LucideIcons.timer, size: 18),
+    onPressed: () => showVideoMarkersDialog(context, videoId: videoId, title: title),
   );
 }
 
@@ -410,6 +357,10 @@ class ContentMainVideoSection extends ConsumerWidget {
                 title: v.title?.trim().isNotEmpty ?? false ? v.title! : l10n.videoRole(v.role),
                 subtitle: [formatVideoDuration(v.duration), ?v.resolution].join(' · '),
                 status: v.status,
+                actions: [
+                  if (v.isReady && v.videoId != null)
+                    _MarkersButton(videoId: v.videoId!, title: v.title ?? content.title ?? ''),
+                ],
               ),
           ],
         ),
@@ -490,13 +441,19 @@ class ContentPromoVideosSection extends ConsumerWidget {
 
 /// Saisons et épisodes d'une série.
 class ContentSeasonsSection extends ConsumerWidget {
-  const ContentSeasonsSection({super.key, required this.contentId});
+  const ContentSeasonsSection({super.key, required this.content});
 
-  final String contentId;
+  final AdminContentModel content;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final contentId = content.id ?? '';
+    // `/seasons` ne renvoie pas l'id des vidéos : on le prend dans le détail.
+    final videoIds = {
+      for (final s in content.seasons ?? const <SeasonModel>[])
+        for (final e in s.episodes ?? const <EpisodeModel>[]) e.id: e.videoId,
+    };
     final seasons = ref.watch(contentSeasonsProvider(contentId));
     final list = [...?seasons.value]..sort((a, b) => (a.number ?? 0).compareTo(b.number ?? 0));
     final nextNumber = list.isEmpty ? 1 : (list.last.number ?? list.length) + 1;
@@ -517,7 +474,7 @@ class ContentSeasonsSection extends ConsumerWidget {
           compact: true,
         ),
         AsyncValue(hasValue: true) => Column(
-          children: [for (final s in list) _SeasonTile(contentId: contentId, season: s)],
+          children: [for (final s in list) _SeasonTile(contentId: contentId, season: s, videoIds: videoIds)],
         ),
         AsyncValue(:final error?) => ErrorView(
           error: error,
@@ -531,10 +488,13 @@ class ContentSeasonsSection extends ConsumerWidget {
 }
 
 class _SeasonTile extends StatelessWidget {
-  const _SeasonTile({required this.contentId, required this.season});
+  const _SeasonTile({required this.contentId, required this.season, required this.videoIds});
 
   final String contentId;
   final SeasonModel season;
+
+  /// Id d'épisode → id de vidéo.
+  final Map<String?, String?> videoIds;
 
   @override
   Widget build(BuildContext context) {
@@ -566,25 +526,68 @@ class _SeasonTile extends StatelessWidget {
             _VideoRow(
               thumbnailUrl: e.thumbnailUrl,
               title: '${e.number ?? '?'}. ${e.title ?? ''}',
-              subtitle: e.duration == null ? null : formatVideoDuration(e.duration),
+              subtitle: _episodeSubtitle(context, e),
               status: e.videoStatus,
+              actions: [
+                if (e.videoStatus == null || e.videoStatus == 'failed')
+                  IconButton(
+                    tooltip: l10n.contentsAddVideo,
+                    icon: const Icon(LucideIcons.upload, size: 18),
+                    onPressed: () => showEpisodeVideoDialog(
+                      context,
+                      contentId: contentId,
+                      seasonNumber: number,
+                      nextEpisodeNumber: nextEpisode,
+                      episode: e,
+                    ),
+                  ),
+                if (e.videoStatus == 'ready' && videoIds[e.id] != null)
+                  _MarkersButton(videoId: videoIds[e.id]!, title: e.title ?? ''),
+                IconButton(
+                  tooltip: l10n.commonEdit,
+                  icon: const Icon(LucideIcons.pencil, size: 18),
+                  onPressed: () => showEditEpisodeDialog(context, contentId: contentId, episode: e),
+                ),
+              ],
             ),
           Align(
             alignment: Alignment.centerLeft,
-            child: AppButton.ghost(
-              label: l10n.contentsAddEpisode,
-              icon: LucideIcons.plus,
-              compact: true,
-              onPressed: () => showAddEpisodeDialog(
-                context,
-                contentId: contentId,
-                seasonNumber: number,
-                nextEpisodeNumber: nextEpisode,
-              ),
+            child: Wrap(
+              spacing: 8,
+              children: [
+                AppButton.ghost(
+                  label: l10n.contentsAddEpisode,
+                  icon: LucideIcons.plus,
+                  compact: true,
+                  onPressed: () => showEpisodeVideoDialog(
+                    context,
+                    contentId: contentId,
+                    seasonId: season.id,
+                    seasonNumber: number,
+                    nextEpisodeNumber: nextEpisode,
+                  ),
+                ),
+                AppButton.ghost(
+                  label: l10n.contentsEditSeason,
+                  icon: LucideIcons.pencil,
+                  compact: true,
+                  onPressed: () => showEditSeasonDialog(context, contentId: contentId, season: season),
+                ),
+              ],
             ),
           ),
         ],
       ),
     );
+  }
+
+  String? _episodeSubtitle(BuildContext context, EpisodeModel episode) {
+    final availableAt = episode.availableAt.toDateOrNull;
+    final parts = [
+      if (episode.duration != null) formatVideoDuration(episode.duration),
+      if (availableAt != null && availableAt.isAfter(DateTime.now()))
+        context.l10n.contentsAvailableFrom(availableAt.dateTime),
+    ];
+    return parts.isEmpty ? null : parts.join(' · ');
   }
 }

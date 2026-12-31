@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -218,12 +215,6 @@ abstract class AppLocalizations {
   /// **'Biographie'**
   String get personsBio;
 
-  /// No description provided for @personsPhotoUrl.
-  ///
-  /// In fr, this message translates to:
-  /// **'URL de la photo'**
-  String get personsPhotoUrl;
-
   /// No description provided for @personsCreated.
   ///
   /// In fr, this message translates to:
@@ -343,6 +334,36 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Pays mis à jour'**
   String get countriesUpdated;
+
+  /// No description provided for @catalogDeleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer « {name} » ?'**
+  String catalogDeleteTitle(String name);
+
+  /// No description provided for @genresDeleteMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le genre sera retiré définitivement.'**
+  String get genresDeleteMessage;
+
+  /// No description provided for @personsDeleteMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'La personne, sa photo et ses liens avec les contenus seront supprimés définitivement.'**
+  String get personsDeleteMessage;
+
+  /// No description provided for @countriesDeleteMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suppression définitive. Impossible si le pays est utilisé par un contenu ou un producteur.'**
+  String get countriesDeleteMessage;
+
+  /// No description provided for @personsPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo'**
+  String get personsPhoto;
 
   /// No description provided for @appName.
   ///
@@ -1022,6 +1043,24 @@ abstract class AppLocalizations {
   /// **'Converti'**
   String get trialStatusConverted;
 
+  /// No description provided for @navFeatured.
+  ///
+  /// In fr, this message translates to:
+  /// **'À la une'**
+  String get navFeatured;
+
+  /// No description provided for @navVideoLibrary.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vidéothèque'**
+  String get navVideoLibrary;
+
+  /// No description provided for @contentStatusScheduled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Programmé'**
+  String get contentStatusScheduled;
+
   /// No description provided for @contentsAccess.
   ///
   /// In fr, this message translates to:
@@ -1316,18 +1355,6 @@ abstract class AppLocalizations {
   /// **'Année de sortie'**
   String get contentsReleaseYear;
 
-  /// No description provided for @contentsRentalPrice.
-  ///
-  /// In fr, this message translates to:
-  /// **'Prix de location'**
-  String get contentsRentalPrice;
-
-  /// No description provided for @contentsRentalPriceValue.
-  ///
-  /// In fr, this message translates to:
-  /// **'Prix de location : {price}'**
-  String contentsRentalPriceValue(String price);
-
   /// No description provided for @contentsRentals.
   ///
   /// In fr, this message translates to:
@@ -1586,6 +1613,324 @@ abstract class AppLocalizations {
   /// **'Publicité'**
   String get contentsSourceAdvertising;
 
+  /// No description provided for @contentsPublishNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maintenant'**
+  String get contentsPublishNow;
+
+  /// No description provided for @contentsSchedule.
+  ///
+  /// In fr, this message translates to:
+  /// **'Programmer'**
+  String get contentsSchedule;
+
+  /// No description provided for @contentsReschedule.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publier / reprogrammer'**
+  String get contentsReschedule;
+
+  /// No description provided for @contentsScheduleDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date de sortie'**
+  String get contentsScheduleDate;
+
+  /// No description provided for @contentsScheduleHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le contenu sera publié automatiquement à cette date.'**
+  String get contentsScheduleHint;
+
+  /// No description provided for @contentsScheduleInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez une date future'**
+  String get contentsScheduleInvalid;
+
+  /// No description provided for @contentsScheduled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publication programmée'**
+  String get contentsScheduled;
+
+  /// No description provided for @contentsScheduledFor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sortie prévue le'**
+  String get contentsScheduledFor;
+
+  /// No description provided for @contentsUnschedule.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déprogrammer'**
+  String get contentsUnschedule;
+
+  /// No description provided for @contentsUnscheduleTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler la sortie de « {title} » ?'**
+  String contentsUnscheduleTitle(String title);
+
+  /// No description provided for @contentsUnscheduleMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le contenu repassera en brouillon.'**
+  String get contentsUnscheduleMessage;
+
+  /// No description provided for @contentsUnscheduled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Programmation annulée'**
+  String get contentsUnscheduled;
+
+  /// No description provided for @contentsAvailabilityGlobalHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Disponible dans tous les pays. Pour le restreindre, modifiez le contenu.'**
+  String get contentsAvailabilityGlobalHint;
+
+  /// No description provided for @contentsAddCountries.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter des pays'**
+  String get contentsAddCountries;
+
+  /// No description provided for @contentsNoCountry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun pays autorisé : le contenu n\'est visible nulle part'**
+  String get contentsNoCountry;
+
+  /// No description provided for @contentsRentalPrices.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix de location par zone'**
+  String get contentsRentalPrices;
+
+  /// No description provided for @contentsRentalPricesHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans prix pour sa zone, l\'utilisateur ne peut pas louer le contenu'**
+  String get contentsRentalPricesHint;
+
+  /// No description provided for @contentsRentalPricesEmptyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Laissez vide pour retirer le prix'**
+  String get contentsRentalPricesEmptyHint;
+
+  /// No description provided for @contentsRentalDuration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée de location'**
+  String get contentsRentalDuration;
+
+  /// No description provided for @contentsRentalDurationHours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée de location (heures)'**
+  String get contentsRentalDurationHours;
+
+  /// No description provided for @contentsEditSeason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier la saison'**
+  String get contentsEditSeason;
+
+  /// No description provided for @contentsEditEpisode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier l\'épisode'**
+  String get contentsEditEpisode;
+
+  /// No description provided for @contentsEpisodeCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Épisode créé'**
+  String get contentsEpisodeCreated;
+
+  /// No description provided for @contentsCreateWithoutVideo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer sans vidéo'**
+  String get contentsCreateWithoutVideo;
+
+  /// No description provided for @contentsPosterUrl.
+  ///
+  /// In fr, this message translates to:
+  /// **'URL de l\'affiche'**
+  String get contentsPosterUrl;
+
+  /// No description provided for @contentsThumbnailUrl.
+  ///
+  /// In fr, this message translates to:
+  /// **'URL de la miniature'**
+  String get contentsThumbnailUrl;
+
+  /// No description provided for @contentsAvailableAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Disponible à partir du'**
+  String get contentsAvailableAt;
+
+  /// No description provided for @contentsAvailableAtHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Laissez vide pour une disponibilité immédiate'**
+  String get contentsAvailableAtHint;
+
+  /// No description provided for @contentsAvailableFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'disponible le {date}'**
+  String contentsAvailableFrom(String date);
+
+  /// No description provided for @contentsNewFile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau fichier'**
+  String get contentsNewFile;
+
+  /// No description provided for @contentsExistingVideo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vidéo existante'**
+  String get contentsExistingVideo;
+
+  /// No description provided for @contentsVideoAttached.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vidéo rattachée'**
+  String get contentsVideoAttached;
+
+  /// No description provided for @contentsLibrary.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bibliothèque'**
+  String get contentsLibrary;
+
+  /// No description provided for @contentsMuxAssets.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte Mux'**
+  String get contentsMuxAssets;
+
+  /// No description provided for @contentsLibrarySubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vidéos prêtes à être réutilisées et assets Mux à importer'**
+  String get contentsLibrarySubtitle;
+
+  /// No description provided for @contentsLibraryEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune vidéo disponible'**
+  String get contentsLibraryEmpty;
+
+  /// No description provided for @contentsUseVideo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utiliser'**
+  String get contentsUseVideo;
+
+  /// No description provided for @contentsImportVideo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer'**
+  String get contentsImportVideo;
+
+  /// No description provided for @contentsVideoImported.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vidéo importée'**
+  String get contentsVideoImported;
+
+  /// No description provided for @contentsVideoAlreadyImported.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importée'**
+  String get contentsVideoAlreadyImported;
+
+  /// No description provided for @contentsVideoUsedBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilisée par : {titles}'**
+  String contentsVideoUsedBy(String titles);
+
+  /// No description provided for @contentsVideoUnused.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non utilisée'**
+  String get contentsVideoUnused;
+
+  /// No description provided for @contentsLoadMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Charger plus'**
+  String get contentsLoadMore;
+
+  /// No description provided for @contentsMarkers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marqueurs de lecture'**
+  String get contentsMarkers;
+
+  /// No description provided for @contentsMarkersHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Format m:ss ou h:mm:ss. Laissez vide pour retirer un marqueur.'**
+  String get contentsMarkersHint;
+
+  /// No description provided for @contentsMarkersInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Format attendu : m:ss ou h:mm:ss'**
+  String get contentsMarkersInvalid;
+
+  /// No description provided for @contentsMarkersTooLong.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépasse la durée de la vidéo'**
+  String get contentsMarkersTooLong;
+
+  /// No description provided for @contentsIntroStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Début de l\'intro'**
+  String get contentsIntroStart;
+
+  /// No description provided for @contentsIntroEnd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fin de l\'intro'**
+  String get contentsIntroEnd;
+
+  /// No description provided for @contentsCreditsStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Début du générique de fin'**
+  String get contentsCreditsStart;
+
+  /// No description provided for @contentsIntroBothRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renseignez le début et la fin de l\'intro'**
+  String get contentsIntroBothRequired;
+
+  /// No description provided for @contentsIntroOrder.
+  ///
+  /// In fr, this message translates to:
+  /// **'La fin doit être après le début'**
+  String get contentsIntroOrder;
+
+  /// No description provided for @contentsCreditsOrder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le générique doit commencer après l\'intro'**
+  String get contentsCreditsOrder;
+
   /// No description provided for @dashboardTitle.
   ///
   /// In fr, this message translates to:
@@ -1693,6 +2038,150 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Taux d\'activation'**
   String get dashboardActivationRate;
+
+  /// No description provided for @featuredSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenus mis en avant sur l\'accueil de l\'application'**
+  String get featuredSubtitle;
+
+  /// No description provided for @featuredNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre à la une'**
+  String get featuredNew;
+
+  /// No description provided for @featuredEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier la mise en avant'**
+  String get featuredEdit;
+
+  /// No description provided for @featuredEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune mise en avant'**
+  String get featuredEmpty;
+
+  /// No description provided for @featuredCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenu mis à la une'**
+  String get featuredCreated;
+
+  /// No description provided for @featuredRemoved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mise en avant retirée'**
+  String get featuredRemoved;
+
+  /// No description provided for @featuredRemoveTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer « {title} » de la une ?'**
+  String featuredRemoveTitle(String title);
+
+  /// No description provided for @featuredRemoveMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le contenu reste publié, il n\'est simplement plus mis en avant.'**
+  String get featuredRemoveMessage;
+
+  /// No description provided for @featuredContent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenu'**
+  String get featuredContent;
+
+  /// No description provided for @featuredContentHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenus publiés ou programmés uniquement'**
+  String get featuredContentHint;
+
+  /// No description provided for @featuredStartsAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Début'**
+  String get featuredStartsAt;
+
+  /// No description provided for @featuredStartsAtHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Laissez vide pour commencer maintenant'**
+  String get featuredStartsAtHint;
+
+  /// No description provided for @featuredEndsAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fin'**
+  String get featuredEndsAt;
+
+  /// No description provided for @featuredEndsAtHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Laissez vide pour ne pas fixer de fin'**
+  String get featuredEndsAtHint;
+
+  /// No description provided for @featuredNoEnd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans fin'**
+  String get featuredNoEnd;
+
+  /// No description provided for @featuredInvalidPeriod.
+  ///
+  /// In fr, this message translates to:
+  /// **'La fin doit être après le début'**
+  String get featuredInvalidPeriod;
+
+  /// No description provided for @featuredPosition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Position'**
+  String get featuredPosition;
+
+  /// No description provided for @featuredPositionHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'1 = premier affiché'**
+  String get featuredPositionHint;
+
+  /// No description provided for @featuredPinned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Épinglé'**
+  String get featuredPinned;
+
+  /// No description provided for @featuredPinnedHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Imposé à tous les profils'**
+  String get featuredPinnedHint;
+
+  /// No description provided for @featuredStateActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours'**
+  String get featuredStateActive;
+
+  /// No description provided for @featuredStateUpcoming.
+  ///
+  /// In fr, this message translates to:
+  /// **'À venir'**
+  String get featuredStateUpcoming;
+
+  /// No description provided for @featuredStateExpired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminée'**
+  String get featuredStateExpired;
+
+  /// No description provided for @featuredFilterCurrent.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours et à venir'**
+  String get featuredFilterCurrent;
 
   /// No description provided for @producersTitle.
   ///
@@ -1909,6 +2398,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Lecteur'**
   String get producersRoleViewer;
+
+  /// No description provided for @producersLogoUrl.
+  ///
+  /// In fr, this message translates to:
+  /// **'URL du logo'**
+  String get producersLogoUrl;
 
   /// No description provided for @revenuesTitle.
   ///

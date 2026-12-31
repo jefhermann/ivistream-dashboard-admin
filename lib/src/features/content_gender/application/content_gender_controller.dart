@@ -19,6 +19,11 @@ class ContentGenderController extends AsyncNotifier<void> {
     (await ref.read(contentGenderRepositoryProvider).update(id, body)).getOrThrow();
   });
 
+  /// Réservé au super admin par l'API.
+  Future<void> delete(String id) => _run(() async {
+    (await ref.read(contentGenderRepositoryProvider).delete(id)).getOrThrow();
+  });
+
   Future<void> _run(Future<void> Function() action) async {
     if (state.isLoading) return;
     state = const AsyncLoading();

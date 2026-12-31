@@ -15,6 +15,7 @@ abstract class CountryApi {
     @Query('q') String? query,
     @Query('page') int page,
     @Query('limit') int limit,
+    @Query('zone') String? zone,
   );
 
   @POST('/admin/countries')
@@ -22,4 +23,7 @@ abstract class CountryApi {
 
   @PUT('/admin/countries/{code}')
   Future<DataResponse<CountryModel>> updateCountry(@Path('code') String code, @Body() CountryModel body);
+
+  @DELETE('/admin/countries/{code}')
+  Future<DataResponse<Object?>> deleteCountry(@Path('code') String code);
 }

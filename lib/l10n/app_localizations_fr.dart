@@ -91,9 +91,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get personsBio => 'Biographie';
 
   @override
-  String get personsPhotoUrl => 'URL de la photo';
-
-  @override
   String get personsCreated => 'Personne créée';
 
   @override
@@ -163,6 +160,25 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get countriesUpdated => 'Pays mis à jour';
+
+  @override
+  String catalogDeleteTitle(String name) {
+    return 'Supprimer « $name » ?';
+  }
+
+  @override
+  String get genresDeleteMessage => 'Le genre sera retiré définitivement.';
+
+  @override
+  String get personsDeleteMessage =>
+      'La personne, sa photo et ses liens avec les contenus seront supprimés définitivement.';
+
+  @override
+  String get countriesDeleteMessage =>
+      'Suppression définitive. Impossible si le pays est utilisé par un contenu ou un producteur.';
+
+  @override
+  String get personsPhoto => 'Photo';
 
   @override
   String get appName => 'IviStream Admin';
@@ -527,6 +543,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get trialStatusConverted => 'Converti';
 
   @override
+  String get navFeatured => 'À la une';
+
+  @override
+  String get navVideoLibrary => 'Vidéothèque';
+
+  @override
+  String get contentStatusScheduled => 'Programmé';
+
+  @override
   String get contentsAccess => 'Accès';
 
   @override
@@ -693,14 +718,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get contentsReleaseYear => 'Année de sortie';
 
   @override
-  String get contentsRentalPrice => 'Prix de location';
-
-  @override
-  String contentsRentalPriceValue(String price) {
-    return 'Prix de location : $price';
-  }
-
-  @override
   String get contentsRentals => 'Locations';
 
   @override
@@ -834,6 +851,181 @@ class AppLocalizationsFr extends AppLocalizations {
   String get contentsSourceAdvertising => 'Publicité';
 
   @override
+  String get contentsPublishNow => 'Maintenant';
+
+  @override
+  String get contentsSchedule => 'Programmer';
+
+  @override
+  String get contentsReschedule => 'Publier / reprogrammer';
+
+  @override
+  String get contentsScheduleDate => 'Date de sortie';
+
+  @override
+  String get contentsScheduleHint =>
+      'Le contenu sera publié automatiquement à cette date.';
+
+  @override
+  String get contentsScheduleInvalid => 'Choisissez une date future';
+
+  @override
+  String get contentsScheduled => 'Publication programmée';
+
+  @override
+  String get contentsScheduledFor => 'Sortie prévue le';
+
+  @override
+  String get contentsUnschedule => 'Déprogrammer';
+
+  @override
+  String contentsUnscheduleTitle(String title) {
+    return 'Annuler la sortie de « $title » ?';
+  }
+
+  @override
+  String get contentsUnscheduleMessage => 'Le contenu repassera en brouillon.';
+
+  @override
+  String get contentsUnscheduled => 'Programmation annulée';
+
+  @override
+  String get contentsAvailabilityGlobalHint =>
+      'Disponible dans tous les pays. Pour le restreindre, modifiez le contenu.';
+
+  @override
+  String get contentsAddCountries => 'Ajouter des pays';
+
+  @override
+  String get contentsNoCountry =>
+      'Aucun pays autorisé : le contenu n\'est visible nulle part';
+
+  @override
+  String get contentsRentalPrices => 'Prix de location par zone';
+
+  @override
+  String get contentsRentalPricesHint =>
+      'Sans prix pour sa zone, l\'utilisateur ne peut pas louer le contenu';
+
+  @override
+  String get contentsRentalPricesEmptyHint =>
+      'Laissez vide pour retirer le prix';
+
+  @override
+  String get contentsRentalDuration => 'Durée de location';
+
+  @override
+  String get contentsRentalDurationHours => 'Durée de location (heures)';
+
+  @override
+  String get contentsEditSeason => 'Modifier la saison';
+
+  @override
+  String get contentsEditEpisode => 'Modifier l\'épisode';
+
+  @override
+  String get contentsEpisodeCreated => 'Épisode créé';
+
+  @override
+  String get contentsCreateWithoutVideo => 'Créer sans vidéo';
+
+  @override
+  String get contentsPosterUrl => 'URL de l\'affiche';
+
+  @override
+  String get contentsThumbnailUrl => 'URL de la miniature';
+
+  @override
+  String get contentsAvailableAt => 'Disponible à partir du';
+
+  @override
+  String get contentsAvailableAtHint =>
+      'Laissez vide pour une disponibilité immédiate';
+
+  @override
+  String contentsAvailableFrom(String date) {
+    return 'disponible le $date';
+  }
+
+  @override
+  String get contentsNewFile => 'Nouveau fichier';
+
+  @override
+  String get contentsExistingVideo => 'Vidéo existante';
+
+  @override
+  String get contentsVideoAttached => 'Vidéo rattachée';
+
+  @override
+  String get contentsLibrary => 'Bibliothèque';
+
+  @override
+  String get contentsMuxAssets => 'Compte Mux';
+
+  @override
+  String get contentsLibrarySubtitle =>
+      'Vidéos prêtes à être réutilisées et assets Mux à importer';
+
+  @override
+  String get contentsLibraryEmpty => 'Aucune vidéo disponible';
+
+  @override
+  String get contentsUseVideo => 'Utiliser';
+
+  @override
+  String get contentsImportVideo => 'Importer';
+
+  @override
+  String get contentsVideoImported => 'Vidéo importée';
+
+  @override
+  String get contentsVideoAlreadyImported => 'Importée';
+
+  @override
+  String contentsVideoUsedBy(String titles) {
+    return 'Utilisée par : $titles';
+  }
+
+  @override
+  String get contentsVideoUnused => 'Non utilisée';
+
+  @override
+  String get contentsLoadMore => 'Charger plus';
+
+  @override
+  String get contentsMarkers => 'Marqueurs de lecture';
+
+  @override
+  String get contentsMarkersHint =>
+      'Format m:ss ou h:mm:ss. Laissez vide pour retirer un marqueur.';
+
+  @override
+  String get contentsMarkersInvalid => 'Format attendu : m:ss ou h:mm:ss';
+
+  @override
+  String get contentsMarkersTooLong => 'Dépasse la durée de la vidéo';
+
+  @override
+  String get contentsIntroStart => 'Début de l\'intro';
+
+  @override
+  String get contentsIntroEnd => 'Fin de l\'intro';
+
+  @override
+  String get contentsCreditsStart => 'Début du générique de fin';
+
+  @override
+  String get contentsIntroBothRequired =>
+      'Renseignez le début et la fin de l\'intro';
+
+  @override
+  String get contentsIntroOrder => 'La fin doit être après le début';
+
+  @override
+  String get contentsCreditsOrder =>
+      'Le générique doit commencer après l\'intro';
+
+  @override
   String get dashboardTitle => 'Vue d\'ensemble';
 
   @override
@@ -891,6 +1083,82 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get dashboardActivationRate => 'Taux d\'activation';
+
+  @override
+  String get featuredSubtitle =>
+      'Contenus mis en avant sur l\'accueil de l\'application';
+
+  @override
+  String get featuredNew => 'Mettre à la une';
+
+  @override
+  String get featuredEdit => 'Modifier la mise en avant';
+
+  @override
+  String get featuredEmpty => 'Aucune mise en avant';
+
+  @override
+  String get featuredCreated => 'Contenu mis à la une';
+
+  @override
+  String get featuredRemoved => 'Mise en avant retirée';
+
+  @override
+  String featuredRemoveTitle(String title) {
+    return 'Retirer « $title » de la une ?';
+  }
+
+  @override
+  String get featuredRemoveMessage =>
+      'Le contenu reste publié, il n\'est simplement plus mis en avant.';
+
+  @override
+  String get featuredContent => 'Contenu';
+
+  @override
+  String get featuredContentHint => 'Contenus publiés ou programmés uniquement';
+
+  @override
+  String get featuredStartsAt => 'Début';
+
+  @override
+  String get featuredStartsAtHint => 'Laissez vide pour commencer maintenant';
+
+  @override
+  String get featuredEndsAt => 'Fin';
+
+  @override
+  String get featuredEndsAtHint => 'Laissez vide pour ne pas fixer de fin';
+
+  @override
+  String get featuredNoEnd => 'Sans fin';
+
+  @override
+  String get featuredInvalidPeriod => 'La fin doit être après le début';
+
+  @override
+  String get featuredPosition => 'Position';
+
+  @override
+  String get featuredPositionHint => '1 = premier affiché';
+
+  @override
+  String get featuredPinned => 'Épinglé';
+
+  @override
+  String get featuredPinnedHint => 'Imposé à tous les profils';
+
+  @override
+  String get featuredStateActive => 'En cours';
+
+  @override
+  String get featuredStateUpcoming => 'À venir';
+
+  @override
+  String get featuredStateExpired => 'Terminée';
+
+  @override
+  String get featuredFilterCurrent => 'En cours et à venir';
 
   @override
   String get producersTitle => 'Producteurs';
@@ -1007,6 +1275,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get producersRoleViewer => 'Lecteur';
+
+  @override
+  String get producersLogoUrl => 'URL du logo';
 
   @override
   String get revenuesTitle => 'Revenus';

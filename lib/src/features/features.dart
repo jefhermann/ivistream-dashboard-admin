@@ -3,6 +3,7 @@ export 'content_gender/content_gender.dart';
 export 'contents/contents.dart';
 export 'country/country.dart';
 export 'dashboard/dashboard.dart';
+export 'featured/featured.dart';
 export 'person/person.dart';
 export 'producers/producers.dart';
 export 'revenues/revenues.dart';

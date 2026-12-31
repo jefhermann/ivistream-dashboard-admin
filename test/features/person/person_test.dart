@@ -1,3 +1,6 @@
+import 'dart:typed_data';
+
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
@@ -5,6 +8,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:ivistream_dashboard_admin/src/core/core.dart';
 import 'package:ivistream_dashboard_admin/src/features/person/application/application.dart';
 import 'package:ivistream_dashboard_admin/src/features/person/data/data.dart';
+import 'package:ivistream_dashboard_admin/src/shared/shared.dart';
 
 import '../../helpers/helpers.dart';
 
@@ -13,7 +17,10 @@ class _MockApi extends Mock implements PersonApi {}
 class _MockRepository extends Mock implements PersonRepository {}
 
 void main() {
-  setUpAll(() => registerFallbackValue(const PersonModel()));
+  setUpAll(() {
+    registerFallbackValue(const PersonModel());
+    registerFallbackValue(FormData());
+  });
 
   group('PersonRepository', () {
     late _MockApi api;
@@ -36,6 +43,17 @@ void main() {
     test('create hasError → ServerFailure', () async {
       when(() => api.createPerson(any())).thenAnswer((_) async => backendError('KO'));
       expect((await repository.create(const PersonModel())).isLeft(), isTrue);
+    });
+
+    test('create envoie la photo en fichier multipart', () async {
+      when(() => api.createPerson(any())).thenAnswer((_) async => const DataResponse<PersonModel>());
+      await repository.create(
+        const PersonModel(name: 'Ama'),
+        photo: ImageUpload(bytes: Uint8List(1), filename: 'ama.png'),
+      );
+      final form = verify(() => api.createPerson(captureAny())).captured.single as FormData;
+      expect(Map.fromEntries(form.fields), {'name': 'Ama'});
+      expect(form.files.single.key, 'photo');
     });
 
     test('update exception Dio → NetworkFailure', () async {

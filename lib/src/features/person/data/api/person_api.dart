@@ -17,9 +17,15 @@ abstract class PersonApi {
     @Query('limit') int limit,
   );
 
+  /// Multipart : `name`, `bio`, `photo` (fichier).
   @POST('/admin/persons')
-  Future<DataResponse<PersonModel>> createPerson(@Body() PersonModel body);
+  @MultiPart()
+  Future<DataResponse<PersonModel>> createPerson(@Body() FormData body);
 
   @PUT('/admin/persons/{id}')
-  Future<DataResponse<PersonModel>> updatePerson(@Path('id') String id, @Body() PersonModel body);
+  @MultiPart()
+  Future<DataResponse<PersonModel>> updatePerson(@Path('id') String id, @Body() FormData body);
+
+  @DELETE('/admin/persons/{id}')
+  Future<DataResponse<Object?>> deletePerson(@Path('id') String id);
 }

@@ -4,9 +4,11 @@ import 'package:ivistream_dashboard_admin/src/shared/shared.dart';
 /// Valeurs acceptées par l'API pour le formulaire de contenu.
 abstract final class ContentOptions {
   static const types = ['movie', 'series', 'documentary', 'short'];
-  static const statuses = ['draft', 'processing', 'published', 'archived'];
+  static const statuses = ['draft', 'processing', 'scheduled', 'published', 'archived'];
   static const accesses = ['free', 'premium'];
-  static const maturities = ['all', '3+', '10+', '13+', '16+'];
+
+  /// Enum `maturity_rating` du backend.
+  static const maturities = ['all', '7+', '13+', '16+', '18+'];
 }
 
 /// Libellés traduits propres à la feature contenus.

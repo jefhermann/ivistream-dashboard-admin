@@ -23,13 +23,27 @@ class CountryQueryNotifier extends Notifier<PageQuery> {
 
 final countryQueryProvider = NotifierProvider<CountryQueryNotifier, PageQuery>(CountryQueryNotifier.new);
 
+/// Filtre par zone (`null` = toutes).
+class CountryZoneNotifier extends Notifier<String?> {
+  @override
+  String? build() => null;
+
+  void select(String? zone) {
+    state = zone;
+    ref.read(countryQueryProvider.notifier).goToPage(1);
+  }
+}
+
+final countryZoneProvider = NotifierProvider<CountryZoneNotifier, String?>(CountryZoneNotifier.new);
+
 final FutureProvider<Paginated<CountryModel>> countriesProvider = FutureProvider.autoDispose<Paginated<CountryModel>>((
   ref,
 ) async {
   final query = ref.watch(countryQueryProvider);
+  final zone = ref.watch(countryZoneProvider);
   final result = await ref
       .watch(countryRepositoryProvider)
-      .getAll(search: query.search, page: query.page, limit: query.limit);
+      .getAll(search: query.search, zone: zone, page: query.page, limit: query.limit);
   return result.getOrThrow();
 });
 

@@ -16,7 +16,10 @@ class _MockRepository extends Mock implements ContentsRepository {}
 const _body = CreateContentModel(producerId: 'p', title: 'Film', type: 'movie');
 
 void main() {
-  setUpAll(() => registerFallbackValue(_body));
+  setUpAll(() {
+    registerFallbackValue(_body);
+    registerFallbackValue(const VideoMarkersModel());
+  });
 
   group('ContentsRepository', () {
     late _MockApi api;
@@ -51,8 +54,46 @@ void main() {
     });
 
     test('publish hasError → ServerFailure', () async {
-      when(() => api.publishContent(any())).thenAnswer((_) async => backendError('Vidéo manquante'));
+      when(() => api.publishContent(any(), any())).thenAnswer((_) async => backendError('Vidéo manquante'));
       expect((await repository.publish('c')).getLeft().toNullable()?.message, 'Vidéo manquante');
+    });
+
+    test('publish programmé → publishAt en UTC ; immédiat → corps vide', () async {
+      when(() => api.publishContent(any(), any())).thenAnswer((_) async => const DataResponse<Object?>());
+      await repository.publish('c', publishAt: DateTime.utc(2027, 1, 15, 20));
+      await repository.publish('c');
+      expect(verify(() => api.publishContent('c', captureAny())).captured, [
+        {'publishAt': '2027-01-15T20:00:00.000Z'},
+        <String, dynamic>{},
+      ]);
+    });
+
+    test('setPrices → { prices: [{ zone, amount }] }', () async {
+      when(() => api.setPrices(any(), any())).thenAnswer((_) async => const DataResponse<Object?>());
+      await repository.setPrices('c', const [ContentPriceModel(zone: 'africa', amount: 1500)]);
+      expect(verify(() => api.setPrices('c', captureAny())).captured.single, {
+        'prices': [
+          {'zone': 'africa', 'amount': 1500},
+        ],
+      });
+    });
+
+    test('attachEpisodeVideo envoie la référence et la disponibilité', () async {
+      when(() => api.attachEpisodeVideo(any(), any())).thenAnswer((_) async => const DataResponse<Object?>());
+      await repository.attachEpisodeVideo(
+        'c',
+        seasonNumber: 1,
+        episodeNumber: 2,
+        title: ' Pilote ',
+        video: const ExistingVideoRef.mux('asset'),
+      );
+      expect(verify(() => api.attachEpisodeVideo('c', captureAny())).captured.single, {
+        'seasonNumber': 1,
+        'episodeNumber': 2,
+        'title': 'Pilote',
+        'availableAt': null,
+        'muxAssetId': 'asset',
+      });
     });
 
     test('getAll exception Dio → NetworkFailure', () async {
@@ -92,6 +133,53 @@ void main() {
       expect(ok, isFalse);
       expect(sub.read().hasError, isTrue);
     });
+  });
+
+  group('MuxAssetsNotifier.loadMore', () {
+    late _MockRepository repository;
+
+    setUp(() {
+      repository = _MockRepository();
+      when(() => repository.getMuxAssets()).thenAnswer(
+        (_) async => const Right(
+          Paginated(
+            items: [MuxAssetModel(assetId: 'a')],
+            pagination: Pagination(nextCursor: 'n'),
+          ),
+        ),
+      );
+    });
+
+    test('ajoute la page suivante', () async {
+      when(
+        () => repository.getMuxAssets(cursor: 'n'),
+      ).thenAnswer((_) async => const Right(Paginated(items: [MuxAssetModel(assetId: 'b')])));
+      final container = createContainer(overrides: [contentsRepositoryProvider.overrideWithValue(repository)]);
+      final sub = container.listen(muxAssetsProvider, (_, _) {});
+      await container.read(muxAssetsProvider.future);
+
+      expect(await container.read(muxAssetsProvider.notifier).loadMore(), isNull);
+
+      expect(sub.read().requireValue.items.map((a) => a.assetId), ['a', 'b']);
+      expect(sub.read().requireValue.hasMore, isFalse);
+    });
+
+    test('erreur → liste conservée', () async {
+      when(() => repository.getMuxAssets(cursor: 'n')).thenAnswer((_) async => const Left(NetworkFailure()));
+      final container = createContainer(overrides: [contentsRepositoryProvider.overrideWithValue(repository)]);
+      final sub = container.listen(muxAssetsProvider, (_, _) {});
+      await container.read(muxAssetsProvider.future);
+
+      expect(await container.read(muxAssetsProvider.notifier).loadMore(), isA<NetworkFailure>());
+
+      expect(sub.read().requireValue.items, hasLength(1));
+      expect(sub.read().requireValue.hasMore, isTrue);
+    });
+  });
+
+  test('isGlobal: false est transmis (sinon l’API retient « partout »)', () {
+    const body = CreateContentModel(producerId: 'p', title: 'Film', type: 'movie', isGlobal: false);
+    expect(Map.fromEntries(body.toFormData().fields)['isGlobal'], 'false');
   });
 
   test('CreateContentModel.toFormData crée un nouveau FormData à chaque appel', () {

@@ -135,5 +135,8 @@
   "trialStatusAvailable": "Available",
   "trialStatusActive": "Trial running",
   "trialStatusExpired": "Expired",
-  "trialStatusConverted": "Converted"
+  "trialStatusConverted": "Converted",
+  "navFeatured": "Featured",
+  "navVideoLibrary": "Video library",
+  "contentStatusScheduled": "Scheduled"
 }

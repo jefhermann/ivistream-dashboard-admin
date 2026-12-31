@@ -16,4 +16,6 @@ class ContentGenderRepository {
 
   Future<Result<Unit>> update(String id, GenreModel genre) =>
       safeApiCall(() => _api.updateGenre(id, genre), (_) => unit);
+
+  Future<Result<Unit>> delete(String id) => safeApiCall(() => _api.deleteGenre(id), (_) => unit);
 }

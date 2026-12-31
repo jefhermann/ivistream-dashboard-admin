@@ -32,6 +32,7 @@ class ContentUploader {
     required String title,
     required String fileName,
     String? description,
+    DateTime? availableAt,
   }) async {
     final ticket = (await _repository.initiateEpisodeUpload(
       contentId,
@@ -39,6 +40,7 @@ class ContentUploader {
       episodeNumber: episodeNumber,
       title: title,
       description: description,
+      availableAt: availableAt,
       fileName: fileName,
     )).getOrThrow();
     return VideoUploadTicket(videoId: ticket.videoId, uploadUrl: ticket.uploadUrl);

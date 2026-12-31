@@ -16,6 +16,7 @@ extension DomainLabelsX on AppLocalizations {
   String contentStatus(String? status) => switch (status) {
     'draft' => contentStatusDraft,
     'processing' => contentStatusProcessing,
+    'scheduled' => contentStatusScheduled,
     'published' => contentStatusPublished,
     'archived' => contentStatusArchived,
     _ => status ?? commonUnknown,
@@ -35,6 +36,7 @@ abstract final class DomainTones {
   static StatusTone contentStatus(String? status) => switch (status) {
     'published' => StatusTone.success,
     'processing' => StatusTone.info,
+    'scheduled' => StatusTone.violet,
     'archived' => StatusTone.neutral,
     _ => StatusTone.warning,
   };

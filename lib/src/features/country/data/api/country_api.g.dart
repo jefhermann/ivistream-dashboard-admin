@@ -25,12 +25,14 @@ class _CountryApi implements CountryApi {
     String? query,
     int page,
     int limit,
+    String? zone,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'q': query,
       r'page': page,
       r'limit': limit,
+      r'zone': zone,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
@@ -116,6 +118,36 @@ class _CountryApi implements CountryApi {
       _value = DataResponse<CountryModel>.fromJson(
         _result.data!,
         (json) => CountryModel.fromJson(json as Map<String, dynamic>),
+      );
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<DataResponse<Object?>> deleteCountry(String code) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<DataResponse<Object?>>(
+      Options(method: 'DELETE', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/admin/countries/${code}',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late DataResponse<Object?> _value;
+    try {
+      _value = DataResponse<Object?>.fromJson(
+        _result.data!,
+        (json) => json as Object?,
       );
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);

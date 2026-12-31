@@ -1,0 +1,33 @@
+{
+  "featuredSubtitle": "Contents highlighted on the app home page",
+  "featuredNew": "Feature a content",
+  "featuredEdit": "Edit featured content",
+  "featuredEmpty": "No featured content",
+  "featuredCreated": "Content featured",
+  "featuredRemoved": "Featured content removed",
+  "featuredRemoveTitle": "Remove “{title}” from featured?",
+  "@featuredRemoveTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "featuredRemoveMessage": "The content stays published, it is just no longer featured.",
+  "featuredContent": "Content",
+  "featuredContentHint": "Published or scheduled contents only",
+  "featuredStartsAt": "Start",
+  "featuredStartsAtHint": "Leave empty to start now",
+  "featuredEndsAt": "End",
+  "featuredEndsAtHint": "Leave empty for no end date",
+  "featuredNoEnd": "No end",
+  "featuredInvalidPeriod": "The end must be after the start",
+  "featuredPosition": "Position",
+  "featuredPositionHint": "1 = shown first",
+  "featuredPinned": "Pinned",
+  "featuredPinnedHint": "Shown to every profile",
+  "featuredStateActive": "Active",
+  "featuredStateUpcoming": "Upcoming",
+  "featuredStateExpired": "Expired",
+  "featuredFilterCurrent": "Active and upcoming"
+}

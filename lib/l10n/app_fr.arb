@@ -48,7 +48,6 @@
     }
   },
   "personsBio": "Biographie",
-  "personsPhotoUrl": "URL de la photo",
   "personsCreated": "Personne créée",
   "personsUpdated": "Personne mise à jour",
   "personsRoleDirector": "Réalisateur",
@@ -83,6 +82,18 @@
   "countriesZoneInternational": "International",
   "countriesCreated": "Pays créé",
   "countriesUpdated": "Pays mis à jour",
+  "catalogDeleteTitle": "Supprimer « {name} » ?",
+  "@catalogDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "genresDeleteMessage": "Le genre sera retiré définitivement.",
+  "personsDeleteMessage": "La personne, sa photo et ses liens avec les contenus seront supprimés définitivement.",
+  "countriesDeleteMessage": "Suppression définitive. Impossible si le pays est utilisé par un contenu ou un producteur.",
+  "personsPhoto": "Photo",
   "appName": "IviStream Admin",
   "appTagline": "Espace administration",
   "commonSave": "Enregistrer",
@@ -220,6 +231,9 @@
   "trialStatusActive": "Essai en cours",
   "trialStatusExpired": "Expiré",
   "trialStatusConverted": "Converti",
+  "navFeatured": "À la une",
+  "navVideoLibrary": "Vidéothèque",
+  "contentStatusScheduled": "Programmé",
   "contentsAccess": "Accès",
   "contentsActors": "Acteurs",
   "contentsAddEpisode": "Ajouter un épisode",
@@ -300,15 +314,6 @@
   "contentsPublished": "Contenu publié",
   "contentsPublishedAt": "Publié le",
   "contentsReleaseYear": "Année de sortie",
-  "contentsRentalPrice": "Prix de location",
-  "contentsRentalPriceValue": "Prix de location : {price}",
-  "@contentsRentalPriceValue": {
-    "placeholders": {
-      "price": {
-        "type": "String"
-      }
-    }
-  },
   "contentsRentals": "Locations",
   "contentsSearchHint": "Rechercher par titre…",
   "contentsSeasonCreated": "Saison créée",
@@ -366,6 +371,80 @@
   "contentsSourceSubscription": "Abonnements",
   "contentsSourceRental": "Locations",
   "contentsSourceAdvertising": "Publicité",
+  "contentsPublishNow": "Maintenant",
+  "contentsSchedule": "Programmer",
+  "contentsReschedule": "Publier / reprogrammer",
+  "contentsScheduleDate": "Date de sortie",
+  "contentsScheduleHint": "Le contenu sera publié automatiquement à cette date.",
+  "contentsScheduleInvalid": "Choisissez une date future",
+  "contentsScheduled": "Publication programmée",
+  "contentsScheduledFor": "Sortie prévue le",
+  "contentsUnschedule": "Déprogrammer",
+  "contentsUnscheduleTitle": "Annuler la sortie de « {title} » ?",
+  "@contentsUnscheduleTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "contentsUnscheduleMessage": "Le contenu repassera en brouillon.",
+  "contentsUnscheduled": "Programmation annulée",
+  "contentsAvailabilityGlobalHint": "Disponible dans tous les pays. Pour le restreindre, modifiez le contenu.",
+  "contentsAddCountries": "Ajouter des pays",
+  "contentsNoCountry": "Aucun pays autorisé : le contenu n'est visible nulle part",
+  "contentsRentalPrices": "Prix de location par zone",
+  "contentsRentalPricesHint": "Sans prix pour sa zone, l'utilisateur ne peut pas louer le contenu",
+  "contentsRentalPricesEmptyHint": "Laissez vide pour retirer le prix",
+  "contentsRentalDuration": "Durée de location",
+  "contentsRentalDurationHours": "Durée de location (heures)",
+  "contentsEditSeason": "Modifier la saison",
+  "contentsEditEpisode": "Modifier l'épisode",
+  "contentsEpisodeCreated": "Épisode créé",
+  "contentsCreateWithoutVideo": "Créer sans vidéo",
+  "contentsPosterUrl": "URL de l'affiche",
+  "contentsThumbnailUrl": "URL de la miniature",
+  "contentsAvailableAt": "Disponible à partir du",
+  "contentsAvailableAtHint": "Laissez vide pour une disponibilité immédiate",
+  "contentsAvailableFrom": "disponible le {date}",
+  "@contentsAvailableFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "contentsNewFile": "Nouveau fichier",
+  "contentsExistingVideo": "Vidéo existante",
+  "contentsVideoAttached": "Vidéo rattachée",
+  "contentsLibrary": "Bibliothèque",
+  "contentsMuxAssets": "Compte Mux",
+  "contentsLibrarySubtitle": "Vidéos prêtes à être réutilisées et assets Mux à importer",
+  "contentsLibraryEmpty": "Aucune vidéo disponible",
+  "contentsUseVideo": "Utiliser",
+  "contentsImportVideo": "Importer",
+  "contentsVideoImported": "Vidéo importée",
+  "contentsVideoAlreadyImported": "Importée",
+  "contentsVideoUsedBy": "Utilisée par : {titles}",
+  "@contentsVideoUsedBy": {
+    "placeholders": {
+      "titles": {
+        "type": "String"
+      }
+    }
+  },
+  "contentsVideoUnused": "Non utilisée",
+  "contentsLoadMore": "Charger plus",
+  "contentsMarkers": "Marqueurs de lecture",
+  "contentsMarkersHint": "Format m:ss ou h:mm:ss. Laissez vide pour retirer un marqueur.",
+  "contentsMarkersInvalid": "Format attendu : m:ss ou h:mm:ss",
+  "contentsMarkersTooLong": "Dépasse la durée de la vidéo",
+  "contentsIntroStart": "Début de l'intro",
+  "contentsIntroEnd": "Fin de l'intro",
+  "contentsCreditsStart": "Début du générique de fin",
+  "contentsIntroBothRequired": "Renseignez le début et la fin de l'intro",
+  "contentsIntroOrder": "La fin doit être après le début",
+  "contentsCreditsOrder": "Le générique doit commencer après l'intro",
   "dashboardTitle": "Vue d'ensemble",
   "dashboardSubtitle": "Les chiffres clés de la plateforme en temps réel",
   "dashboardUsers": "Utilisateurs",
@@ -398,6 +477,37 @@
   "dashboardSeeAll": "Tout voir",
   "dashboardPublicationRate": "Taux de publication",
   "dashboardActivationRate": "Taux d'activation",
+  "featuredSubtitle": "Contenus mis en avant sur l'accueil de l'application",
+  "featuredNew": "Mettre à la une",
+  "featuredEdit": "Modifier la mise en avant",
+  "featuredEmpty": "Aucune mise en avant",
+  "featuredCreated": "Contenu mis à la une",
+  "featuredRemoved": "Mise en avant retirée",
+  "featuredRemoveTitle": "Retirer « {title} » de la une ?",
+  "@featuredRemoveTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "featuredRemoveMessage": "Le contenu reste publié, il n'est simplement plus mis en avant.",
+  "featuredContent": "Contenu",
+  "featuredContentHint": "Contenus publiés ou programmés uniquement",
+  "featuredStartsAt": "Début",
+  "featuredStartsAtHint": "Laissez vide pour commencer maintenant",
+  "featuredEndsAt": "Fin",
+  "featuredEndsAtHint": "Laissez vide pour ne pas fixer de fin",
+  "featuredNoEnd": "Sans fin",
+  "featuredInvalidPeriod": "La fin doit être après le début",
+  "featuredPosition": "Position",
+  "featuredPositionHint": "1 = premier affiché",
+  "featuredPinned": "Épinglé",
+  "featuredPinnedHint": "Imposé à tous les profils",
+  "featuredStateActive": "En cours",
+  "featuredStateUpcoming": "À venir",
+  "featuredStateExpired": "Terminée",
+  "featuredFilterCurrent": "En cours et à venir",
   "producersTitle": "Producteurs",
   "producersSubtitle": "Maisons de production, vérification et équipes",
   "producersAdd": "Nouveau producteur",
@@ -455,6 +565,7 @@
   "producersRoleManager": "Manager",
   "producersRoleAccountant": "Comptable",
   "producersRoleViewer": "Lecteur",
+  "producersLogoUrl": "URL du logo",
   "revenuesTitle": "Revenus",
   "revenuesSubtitle": "Chiffre d'affaires, répartition et reversements aux producteurs",
   "revenuesTabOverview": "Vue d'ensemble",
