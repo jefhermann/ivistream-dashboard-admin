@@ -7,6 +7,7 @@ import 'package:ivistream_dashboard_admin/src/core/core.dart';
 import 'package:ivistream_dashboard_admin/src/features/featured/application/application.dart';
 import 'package:ivistream_dashboard_admin/src/features/featured/data/data.dart';
 
+import '../../helpers/fake_http.dart';
 import '../../helpers/helpers.dart';
 
 class _MockApi extends Mock implements FeaturedApi {}
@@ -66,5 +67,19 @@ void main() {
 
     expect(await container.read(featuredControllerProvider.notifier).delete('1'), isFalse);
     expect(sub.read().hasError, isTrue);
+  });
+
+  test('contrat HTTP : liste filtrée, création, modification, retrait', () async {
+    final http = FakeHttpAdapter();
+    final repository = FeaturedRepository(FeaturedApi(fakeDio(http)));
+
+    await repository.getAll(state: 'expired');
+    expect(http.last.uri.toString(), endsWith('/admin/featured?state=expired'));
+    await repository.create(_body);
+    expect(http.lastCall, 'POST /admin/featured');
+    await repository.update('f', _body);
+    expect(http.lastCall, 'PATCH /admin/featured/f');
+    await repository.delete('f');
+    expect(http.lastCall, 'DELETE /admin/featured/f');
   });
 }

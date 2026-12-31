@@ -14,6 +14,13 @@ void main() {
       expect(v('a'), isNull);
     });
 
+    test('url facultative', () {
+      final v = Validators.url('invalide');
+      expect(v(''), isNull);
+      expect(v('https://ivi.tv/a.png'), isNull);
+      expect(v('a.png'), 'invalide');
+    });
+
     test('email', () {
       final v = Validators.email('invalide');
       expect(v('jean@ivistream.com'), isNull);

@@ -10,6 +10,7 @@ import 'package:ivistream_dashboard_admin/src/features/person/application/applic
 import 'package:ivistream_dashboard_admin/src/features/person/data/data.dart';
 import 'package:ivistream_dashboard_admin/src/shared/shared.dart';
 
+import '../../helpers/fake_http.dart';
 import '../../helpers/helpers.dart';
 
 class _MockApi extends Mock implements PersonApi {}
@@ -71,5 +72,29 @@ void main() {
     await container.read(personControllerProvider.notifier).updatePerson('1', const PersonModel(name: 'x'));
 
     expect(sub.read().error, isA<NetworkFailure>());
+  });
+
+  test('delete → DELETE /admin/persons/1', () async {
+    final http = FakeHttpAdapter();
+    expect((await PersonRepository(PersonApi(fakeDio(http))).delete('1')).isRight(), isTrue);
+    expect(http.lastCall, 'DELETE /admin/persons/1');
+  });
+
+  test('suppression refusée → AsyncError avec le message du backend', () async {
+    final repository = _MockRepository();
+    when(() => repository.delete(any())).thenAnswer((_) async => const Left(ServerFailure('Utilisé')));
+    final container = createContainer(overrides: [personRepositoryProvider.overrideWithValue(repository)]);
+    final sub = container.listen(personControllerProvider, (_, _) {});
+
+    await container.read(personControllerProvider.notifier).delete('1');
+
+    expect(sub.read().error, isA<ServerFailure>().having((f) => f.message, 'message', 'Utilisé'));
+  });
+
+  test('changement de statut : seul is_active est envoyé', () async {
+    final http = FakeHttpAdapter();
+    await PersonRepository(PersonApi(fakeDio(http))).update('1', const PersonModel(isActive: false));
+    expect(http.lastCall, 'PUT /admin/persons/1');
+    expect(Map.fromEntries((http.last.data as FormData).fields), {'is_active': 'false'});
   });
 }

@@ -6,6 +6,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:ivistream_dashboard_admin/src/core/core.dart';
 import 'package:ivistream_dashboard_admin/src/features/contents/application/application.dart';
 import 'package:ivistream_dashboard_admin/src/features/contents/data/data.dart';
+import 'package:ivistream_dashboard_admin/src/features/contents/presentation/widgets/content_labels.dart';
 
 import '../../helpers/helpers.dart';
 
@@ -135,6 +136,51 @@ void main() {
     });
   });
 
+  group('ContentsController.savePrices', () {
+    late _MockRepository repository;
+
+    setUp(() {
+      repository = _MockRepository();
+      when(() => repository.setPrices(any(), any())).thenAnswer((_) async => const Right(unit));
+      when(() => repository.removePrices(any(), any())).thenAnswer((_) async => const Right(unit));
+      when(() => repository.getPrices(any())).thenAnswer((_) async => const Right([]));
+    });
+
+    test('zones vidées seulement → aucun PUT', () async {
+      final container = createContainer(overrides: [contentsRepositoryProvider.overrideWithValue(repository)]);
+      container.listen(contentsControllerProvider, (_, _) {});
+
+      final ok = await container
+          .read(contentsControllerProvider.notifier)
+          .savePrices('c', removedZones: ['international']);
+
+      expect(ok, isTrue);
+      verify(() => repository.removePrices('c', ['international'])).called(1);
+      verifyNever(() => repository.setPrices(any(), any()));
+    });
+
+    test('échec du retrait → false, mais les prix sont relus', () async {
+      when(() => repository.removePrices(any(), any())).thenAnswer((_) async => const Left(NetworkFailure()));
+      final container = createContainer(overrides: [contentsRepositoryProvider.overrideWithValue(repository)]);
+      container
+        ..listen(contentsControllerProvider, (_, _) {})
+        ..listen(contentPricesProvider('c'), (_, _) {});
+      await container.read(contentPricesProvider('c').future);
+
+      final ok = await container
+          .read(contentsControllerProvider.notifier)
+          .savePrices(
+            'c',
+            prices: const [ContentPriceModel(zone: 'africa', amount: 1)],
+            removedZones: ['international'],
+          );
+      await container.read(contentPricesProvider('c').future);
+
+      expect(ok, isFalse);
+      verify(() => repository.getPrices('c')).called(2);
+    });
+  });
+
   group('MuxAssetsNotifier.loadMore', () {
     late _MockRepository repository;
 
@@ -184,5 +230,9 @@ void main() {
 
   test('CreateContentModel.toFormData crée un nouveau FormData à chaque appel', () {
     expect(identical(_body.toFormData(), _body.toFormData()), isFalse);
+  });
+
+  test('les classifications proposées sont celles de l’enum du backend', () {
+    expect(ContentOptions.maturities, ['all', '7+', '13+', '16+', '18+']);
   });
 }

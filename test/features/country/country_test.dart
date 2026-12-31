@@ -7,6 +7,7 @@ import 'package:ivistream_dashboard_admin/src/core/core.dart';
 import 'package:ivistream_dashboard_admin/src/features/country/application/application.dart';
 import 'package:ivistream_dashboard_admin/src/features/country/data/data.dart';
 
+import '../../helpers/fake_http.dart';
 import '../../helpers/helpers.dart';
 
 class _MockCountryApi extends Mock implements CountryApi {}
@@ -70,5 +71,43 @@ void main() {
 
       expect(sub.read().error, isA<ServerFailure>());
     });
+  });
+
+  test('delete → DELETE /admin/countries/SN', () async {
+    final http = FakeHttpAdapter();
+    expect((await CountryRepository(CountryApi(fakeDio(http))).delete('SN')).isRight(), isTrue);
+    expect(http.lastCall, 'DELETE /admin/countries/SN');
+  });
+
+  test('suppression refusée → AsyncError avec le message du backend', () async {
+    final repository = _MockCountryRepository();
+    when(() => repository.delete(any())).thenAnswer((_) async => const Left(ServerFailure('Utilisé')));
+    final container = createContainer(overrides: [countryRepositoryProvider.overrideWithValue(repository)]);
+    final sub = container.listen(countryControllerProvider, (_, _) {});
+
+    await container.read(countryControllerProvider.notifier).delete('SN');
+
+    expect(sub.read().error, isA<ServerFailure>().having((f) => f.message, 'message', 'Utilisé'));
+  });
+
+  test('changer de zone filtre la liste et revient en page 1', () async {
+    final repository = _MockCountryRepository();
+    when(
+      () => repository.getAll(
+        search: any(named: 'search'),
+        zone: any(named: 'zone'),
+        page: any(named: 'page'),
+        limit: any(named: 'limit'),
+      ),
+    ).thenAnswer((_) async => const Right(Paginated()));
+    final container = createContainer(overrides: [countryRepositoryProvider.overrideWithValue(repository)]);
+    container.listen(countriesProvider, (_, _) {});
+    container.read(countryQueryProvider.notifier).goToPage(3);
+
+    container.read(countryZoneProvider.notifier).select('africa');
+    await container.read(countriesProvider.future);
+
+    expect(container.read(countryQueryProvider).page, 1);
+    verify(() => repository.getAll(zone: 'africa')).called(1);
   });
 }
