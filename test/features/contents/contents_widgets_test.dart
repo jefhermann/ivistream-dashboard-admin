@@ -115,7 +115,8 @@ void main() {
         child: MaterialApp(
           theme: ThemeData(extensions: AppTheme.light.extensions.values),
           locale: const Locale('fr'),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          // Comme dans `App` : la liste générée par gen-l10n dépend de la version de Flutter.
+          localizationsDelegates: const [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(body: child),
         ),
