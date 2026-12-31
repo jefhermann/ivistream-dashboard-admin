@@ -24,8 +24,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adsCreated => 'Campaign created';
 
   @override
-  String get adsDeactivated =>
-      'Campaign deactivated: it has already been shown, so its statistics are kept';
+  String get adsDeactivated => 'Campaign deactivated: it has already been shown, so its statistics are kept';
 
   @override
   String adsDeleteTitle(String title) {
@@ -33,8 +32,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get adsDeleteMessage =>
-      'If it has already been shown, it will only be deactivated.';
+  String get adsDeleteMessage => 'If it has already been shown, it will only be deactivated.';
 
   @override
   String get adsCampaign => 'Campaign';
@@ -281,12 +279,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get genresDeleteMessage => 'The genre will be permanently removed.';
 
   @override
-  String get personsDeleteMessage =>
-      'The person, their photo and their links to contents will be permanently deleted.';
+  String get personsDeleteMessage => 'The person, their photo and their links to contents will be permanently deleted.';
 
   @override
-  String get countriesDeleteMessage =>
-      'Permanent deletion. Not possible if a content or a producer uses this country.';
+  String get countriesDeleteMessage => 'Permanent deletion. Not possible if a content or a producer uses this country.';
 
   @override
   String get personsPhoto => 'Photo';
@@ -521,15 +517,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authSignOutConfirmTitle => 'Sign out?';
 
   @override
-  String get authSignOutConfirmMessage =>
-      'You will need to enter your credentials again to access the dashboard.';
+  String get authSignOutConfirmMessage => 'You will need to enter your credentials again to access the dashboard.';
 
   @override
   String get authSignedOut => 'You are signed out';
 
   @override
-  String get authSessionExpired =>
-      'Your session has expired, please sign in again';
+  String get authSessionExpired => 'Your session has expired, please sign in again';
 
   @override
   String get authShowPassword => 'Show password';
@@ -541,8 +535,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authHeroTitle => 'Run your streaming platform';
 
   @override
-  String get authHeroSubtitle =>
-      'Contents, producers, subscribers and revenues: all in one place.';
+  String get authHeroSubtitle => 'Contents, producers, subscribers and revenues: all in one place.';
 
   @override
   String get roleSuperAdmin => 'Super admin';
@@ -560,15 +553,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get roleAnalyst => 'Analyst';
 
   @override
-  String get errorNetwork =>
-      'Unable to connect. Check your network and try again.';
+  String get errorNetwork => 'Unable to connect. Check your network and try again.';
 
   @override
   String get errorUnauthorized => 'Session expired, please sign in again.';
 
   @override
-  String get errorServer =>
-      'The server encountered an error. Please try again later.';
+  String get errorServer => 'The server encountered an error. Please try again later.';
 
   @override
   String get errorUnknown => 'An unexpected error occurred.';
@@ -595,8 +586,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uploadPreparing => 'Preparing upload…';
 
   @override
-  String get uploadProcessing =>
-      'File sent — processing (a few minutes depending on size)…';
+  String get uploadProcessing => 'File sent — processing (a few minutes depending on size)…';
 
   @override
   String get uploadReady => 'Video ready';
@@ -608,8 +598,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uploadFailed => 'Upload failed';
 
   @override
-  String get uploadTooLong =>
-      'Processing is taking too long — check the status later.';
+  String get uploadTooLong => 'Processing is taking too long — check the status later.';
 
   @override
   String get uploadProcessingFailed => 'Video processing failed.';
@@ -657,6 +646,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navAds => 'Ads';
 
   @override
+  String get navPlans => 'Plans';
+
+  @override
   String get navVideoLibrary => 'Video library';
 
   @override
@@ -693,8 +685,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contentsArchive => 'Archive';
 
   @override
-  String get contentsArchiveMessage =>
-      'The content will no longer be visible to users.';
+  String get contentsArchiveMessage => 'The content will no longer be visible to users.';
 
   @override
   String contentsArchiveTitle(String title) {
@@ -747,8 +738,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get contentsEpisodeFillFirst =>
-      'Enter the episode number and title to upload the video.';
+  String get contentsEpisodeFillFirst => 'Enter the episode number and title to upload the video.';
 
   @override
   String get contentsEpisodeNumber => 'Episode number';
@@ -972,8 +962,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contentsScheduleDate => 'Release date';
 
   @override
-  String get contentsScheduleHint =>
-      'The content will be published automatically on this date.';
+  String get contentsScheduleHint => 'The content will be published automatically on this date.';
 
   @override
   String get contentsScheduleInvalid => 'Choose a future date';
@@ -999,26 +988,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contentsUnscheduled => 'Schedule cancelled';
 
   @override
-  String get contentsAvailabilityGlobalHint =>
-      'Available in every country. Edit the content to restrict it.';
+  String get contentsAvailabilityGlobalHint => 'Available in every country. Edit the content to restrict it.';
 
   @override
   String get contentsAddCountries => 'Add countries';
 
   @override
-  String get contentsNoCountry =>
-      'No country allowed: the content is not visible anywhere';
+  String get contentsNoCountry => 'No country allowed: the content is not visible anywhere';
 
   @override
   String get contentsRentalPrices => 'Rental prices by zone';
 
   @override
-  String get contentsRentalPricesHint =>
-      'Offered to users without a paid subscription, trial included. No price for their zone means no rental';
+  String get contentsRentalPricesHint => 'Offered to users without a paid subscription, trial included. No price for their zone means no rental';
 
   @override
-  String get contentsRentalPricesSeriesHint =>
-      'Series are rented by season, without a paid subscription (trial included). The price below applies to any season without its own price';
+  String get contentsRentalPricesSeriesHint => 'Series are rented by season, without a paid subscription (trial included). The price below applies to any season without its own price';
 
   @override
   String contentsSeasonPrices(int number) {
@@ -1026,8 +1011,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get contentsSeasonPricesEmptyHint =>
-      'Leave empty to use the series default price';
+  String get contentsSeasonPricesEmptyHint => 'Leave empty to use the series default price';
 
   @override
   String contentsPriceByDefault(String price) {
@@ -1065,8 +1049,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contentsAvailableAt => 'Available from';
 
   @override
-  String get contentsAvailableAtHint =>
-      'Leave empty for immediate availability';
+  String get contentsAvailableAtHint => 'Leave empty for immediate availability';
 
   @override
   String contentsAvailableFrom(String date) {
@@ -1089,8 +1072,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contentsMuxAssets => 'Mux account';
 
   @override
-  String get contentsLibrarySubtitle =>
-      'Videos ready to be reused and Mux assets to import';
+  String get contentsLibrarySubtitle => 'Videos ready to be reused and Mux assets to import';
 
   @override
   String get contentsLibraryEmpty => 'No video available';
@@ -1122,8 +1104,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contentsMarkers => 'Playback markers';
 
   @override
-  String get contentsMarkersHint =>
-      'Format m:ss or h:mm:ss. Leave empty to remove a marker.';
+  String get contentsMarkersHint => 'Format m:ss or h:mm:ss. Leave empty to remove a marker.';
 
   @override
   String get contentsMarkersInvalid => 'Expected format: m:ss or h:mm:ss';
@@ -1231,8 +1212,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get featuredRemoveMessage =>
-      'The content stays published, it is just no longer featured.';
+  String get featuredRemoveMessage => 'The content stays published, it is just no longer featured.';
 
   @override
   String get featuredContent => 'Content';
@@ -1283,11 +1263,156 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featuredFilterCurrent => 'Active and upcoming';
 
   @override
+  String get plansSubtitle => 'Offers sold to users, by duration and zone';
+
+  @override
+  String get plansNew => 'New plan';
+
+  @override
+  String get plansEdit => 'Edit plan';
+
+  @override
+  String get plansEmpty => 'No plan';
+
+  @override
+  String get plansCreated => 'Plan created';
+
+  @override
+  String get plansPlan => 'Plan';
+
+  @override
+  String get plansType => 'Type';
+
+  @override
+  String get plansPrice => 'Price';
+
+  @override
+  String get plansBenefits => 'Benefits';
+
+  @override
+  String get plansSubscribers => 'Subscribers';
+
+  @override
+  String plansTotalSubscriptions(int count) {
+    return '$count subscriptions in total';
+  }
+
+  @override
+  String plansScreensCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count screens',
+      one: '$count screen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get plansOfflineShort => 'offline';
+
+  @override
+  String get plansAllZones => 'All zones';
+
+  @override
+  String get plansOnSale => 'On sale';
+
+  @override
+  String get plansOffSale => 'Off sale';
+
+  @override
+  String get plansOnSaleHint => 'Current subscribers keep their access if the plan is withdrawn';
+
+  @override
+  String get plansAutomatic => 'Automatic';
+
+  @override
+  String get plansTypeBasic => 'Basic';
+
+  @override
+  String get plansTypePremium => 'Premium';
+
+  @override
+  String get plansTypeTrial => 'Trial';
+
+  @override
+  String get plansInterval => 'Duration';
+
+  @override
+  String get plansIntervalDaily => '1 day';
+
+  @override
+  String get plansIntervalWeekly => '1 week';
+
+  @override
+  String get plansIntervalMonthly => '1 month';
+
+  @override
+  String get plansIntervalQuarterly => '3 months';
+
+  @override
+  String get plansIntervalSemiannually => '6 months';
+
+  @override
+  String get plansIntervalAnnually => '1 year';
+
+  @override
+  String get plansDescription => 'Description';
+
+  @override
+  String get plansQuality => 'Maximum quality';
+
+  @override
+  String get plansMaxProfiles => 'Number of profiles';
+
+  @override
+  String get plansMaxScreens => 'Simultaneous screens';
+
+  @override
+  String get plansCountInvalid => 'Between 1 and 10';
+
+  @override
+  String get plansOffline => 'Offline downloads';
+
+  @override
+  String get plansPriceHint => 'Applies to new purchases only';
+
+  @override
+  String get plansUniqueHint => 'Only one plan on sale per type, duration and zone';
+
+  @override
+  String get plansLockedHint => 'Plan already subscribed to: type, duration and zone can no longer change';
+
+  @override
+  String get plansTrialHint => 'Trial plan assigned automatically: its offer and price are fixed';
+
+  @override
+  String plansForeignCurrency(String currency) {
+    return 'Price in $currency, wrongly charged as XOF. Withdraw this plan from sale and create one in XOF';
+  }
+
+  @override
+  String plansDeleteTitle(String name) {
+    return 'Delete “$name”?';
+  }
+
+  @override
+  String get plansDeleteMessage => 'This plan never had a subscriber: it will be permanently deleted.';
+
+  @override
+  String get plansWithdrawMessage => 'This plan has already been subscribed to: it will only be withdrawn from sale, without affecting its subscribers.';
+
+  @override
+  String get plansWithdraw => 'Withdraw from sale';
+
+  @override
+  String get plansWithdrawn => 'Plan withdrawn from sale';
+
+  @override
   String get producersTitle => 'Producers';
 
   @override
-  String get producersSubtitle =>
-      'Production companies, verification and teams';
+  String get producersSubtitle => 'Production companies, verification and teams';
 
   @override
   String get producersAdd => 'New producer';
@@ -1383,8 +1508,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get producersOwnerHint =>
-      'The owner is assigned through a dedicated access and replaces the current owner.';
+  String get producersOwnerHint => 'The owner is assigned through a dedicated access and replaces the current owner.';
 
   @override
   String get producersRoleOwner => 'Owner';
@@ -1536,8 +1660,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get revenuesDisputeTitle => 'Dispute this payout?';
 
   @override
-  String get revenuesDisputeMessage =>
-      'The payout will be on hold until the dispute is resolved.';
+  String get revenuesDisputeMessage => 'The payout will be on hold until the dispute is resolved.';
 
   @override
   String get revenuesPayTitle => 'Mark as paid';
@@ -1777,8 +1900,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get usersActivateMessage => 'The user will be able to sign in again.';
 
   @override
-  String get usersDeactivateMessage =>
-      'The user won\'t be able to sign in while the account is deactivated.';
+  String get usersDeactivateMessage => 'The user won\'t be able to sign in while the account is deactivated.';
 
   @override
   String get usersActivated => 'User activated';

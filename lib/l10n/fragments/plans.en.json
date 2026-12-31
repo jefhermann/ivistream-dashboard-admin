@@ -1,0 +1,74 @@
+{
+  "plansSubtitle": "Offers sold to users, by duration and zone",
+  "plansNew": "New plan",
+  "plansEdit": "Edit plan",
+  "plansEmpty": "No plan",
+  "plansCreated": "Plan created",
+  "plansPlan": "Plan",
+  "plansType": "Type",
+  "plansPrice": "Price",
+  "plansBenefits": "Benefits",
+  "plansSubscribers": "Subscribers",
+  "plansTotalSubscriptions": "{count} subscriptions in total",
+  "@plansTotalSubscriptions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plansScreensCount": "{count, plural, one{{count} screen} other{{count} screens}}",
+  "@plansScreensCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plansOfflineShort": "offline",
+  "plansAllZones": "All zones",
+  "plansOnSale": "On sale",
+  "plansOffSale": "Off sale",
+  "plansOnSaleHint": "Current subscribers keep their access if the plan is withdrawn",
+  "plansAutomatic": "Automatic",
+  "plansTypeBasic": "Basic",
+  "plansTypePremium": "Premium",
+  "plansTypeTrial": "Trial",
+  "plansInterval": "Duration",
+  "plansIntervalDaily": "1 day",
+  "plansIntervalWeekly": "1 week",
+  "plansIntervalMonthly": "1 month",
+  "plansIntervalQuarterly": "3 months",
+  "plansIntervalSemiannually": "6 months",
+  "plansIntervalAnnually": "1 year",
+  "plansDescription": "Description",
+  "plansQuality": "Maximum quality",
+  "plansMaxProfiles": "Number of profiles",
+  "plansMaxScreens": "Simultaneous screens",
+  "plansCountInvalid": "Between 1 and 10",
+  "plansOffline": "Offline downloads",
+  "plansPriceHint": "Applies to new purchases only",
+  "plansUniqueHint": "Only one plan on sale per type, duration and zone",
+  "plansLockedHint": "Plan already subscribed to: type, duration and zone can no longer change",
+  "plansTrialHint": "Trial plan assigned automatically: its offer and price are fixed",
+  "plansForeignCurrency": "Price in {currency}, wrongly charged as XOF. Withdraw this plan from sale and create one in XOF",
+  "@plansForeignCurrency": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "plansDeleteTitle": "Delete “{name}”?",
+  "@plansDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "plansDeleteMessage": "This plan never had a subscriber: it will be permanently deleted.",
+  "plansWithdrawMessage": "This plan has already been subscribed to: it will only be withdrawn from sale, without affecting its subscribers.",
+  "plansWithdraw": "Withdraw from sale",
+  "plansWithdrawn": "Plan withdrawn from sale"
+}

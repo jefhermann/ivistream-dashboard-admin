@@ -9,8 +9,7 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
-  String get adsSubtitle =>
-      'Publicités vidéo diffusées aux utilisateurs en période d\'essai';
+  String get adsSubtitle => 'Publicités vidéo diffusées aux utilisateurs en période d\'essai';
 
   @override
   String get adsNew => 'Nouvelle campagne';
@@ -25,8 +24,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get adsCreated => 'Campagne créée';
 
   @override
-  String get adsDeactivated =>
-      'Campagne désactivée : elle a déjà été diffusée, ses statistiques sont conservées';
+  String get adsDeactivated => 'Campagne désactivée : elle a déjà été diffusée, ses statistiques sont conservées';
 
   @override
   String adsDeleteTitle(String title) {
@@ -34,8 +32,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get adsDeleteMessage =>
-      'Si elle a déjà été diffusée, elle sera seulement désactivée.';
+  String get adsDeleteMessage => 'Si elle a déjà été diffusée, elle sera seulement désactivée.';
 
   @override
   String get adsCampaign => 'Campagne';
@@ -94,8 +91,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get adsSkippableAfter => 'Passable après (secondes)';
 
   @override
-  String get adsSkippableAfterHint =>
-      'Laissez vide pour empêcher de passer la publicité';
+  String get adsSkippableAfterHint => 'Laissez vide pour empêcher de passer la publicité';
 
   @override
   String get adsSkippableInvalid => 'Doit être inférieur à la durée';
@@ -119,8 +115,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get adsWeight => 'Poids';
 
   @override
-  String get adsWeightHint =>
-      'De 1 à 100 ; 2 = diffusée deux fois plus souvent que 1';
+  String get adsWeightHint => 'De 1 à 100 ; 2 = diffusée deux fois plus souvent que 1';
 
   @override
   String get genresTitle => 'Genres';
@@ -284,12 +279,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get genresDeleteMessage => 'Le genre sera retiré définitivement.';
 
   @override
-  String get personsDeleteMessage =>
-      'La personne, sa photo et ses liens avec les contenus seront supprimés définitivement.';
+  String get personsDeleteMessage => 'La personne, sa photo et ses liens avec les contenus seront supprimés définitivement.';
 
   @override
-  String get countriesDeleteMessage =>
-      'Suppression définitive. Impossible si le pays est utilisé par un contenu ou un producteur.';
+  String get countriesDeleteMessage => 'Suppression définitive. Impossible si le pays est utilisé par un contenu ou un producteur.';
 
   @override
   String get personsPhoto => 'Photo';
@@ -391,8 +384,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get commonNoData => 'Aucune donnée';
 
   @override
-  String get commonNoResults =>
-      'Aucun résultat ne correspond à votre recherche';
+  String get commonNoResults => 'Aucun résultat ne correspond à votre recherche';
 
   @override
   String get commonLoading => 'Chargement…';
@@ -451,8 +443,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get commonImageLoadFailed => 'Impossible de charger cette image';
 
   @override
-  String get commonSelectAtLeastOne =>
-      'Veuillez sélectionner au moins un élément';
+  String get commonSelectAtLeastOne => 'Veuillez sélectionner au moins un élément';
 
   @override
   String commonSearchIn(String label) {
@@ -508,8 +499,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get authTitle => 'Bienvenue';
 
   @override
-  String get authSubtitle =>
-      'Connectez-vous à l\'espace d\'administration IviStream';
+  String get authSubtitle => 'Connectez-vous à l\'espace d\'administration IviStream';
 
   @override
   String get authEmail => 'Adresse email';
@@ -527,15 +517,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get authSignOutConfirmTitle => 'Se déconnecter ?';
 
   @override
-  String get authSignOutConfirmMessage =>
-      'Vous devrez saisir à nouveau vos identifiants pour accéder au tableau de bord.';
+  String get authSignOutConfirmMessage => 'Vous devrez saisir à nouveau vos identifiants pour accéder au tableau de bord.';
 
   @override
   String get authSignedOut => 'Vous êtes déconnecté';
 
   @override
-  String get authSessionExpired =>
-      'Votre session a expiré, veuillez vous reconnecter';
+  String get authSessionExpired => 'Votre session a expiré, veuillez vous reconnecter';
 
   @override
   String get authShowPassword => 'Afficher le mot de passe';
@@ -547,8 +535,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get authHeroTitle => 'Pilotez votre plateforme de streaming';
 
   @override
-  String get authHeroSubtitle =>
-      'Contenus, producteurs, abonnés et revenus : tout au même endroit.';
+  String get authHeroSubtitle => 'Contenus, producteurs, abonnés et revenus : tout au même endroit.';
 
   @override
   String get roleSuperAdmin => 'Super admin';
@@ -566,15 +553,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get roleAnalyst => 'Analyste';
 
   @override
-  String get errorNetwork =>
-      'Connexion impossible. Vérifiez votre réseau et réessayez.';
+  String get errorNetwork => 'Connexion impossible. Vérifiez votre réseau et réessayez.';
 
   @override
   String get errorUnauthorized => 'Session expirée, veuillez vous reconnecter.';
 
   @override
-  String get errorServer =>
-      'Le serveur a rencontré une erreur. Réessayez plus tard.';
+  String get errorServer => 'Le serveur a rencontré une erreur. Réessayez plus tard.';
 
   @override
   String get errorUnknown => 'Une erreur inattendue est survenue.';
@@ -601,8 +586,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get uploadPreparing => 'Préparation de l\'envoi…';
 
   @override
-  String get uploadProcessing =>
-      'Fichier envoyé — traitement en cours (quelques minutes selon la taille)…';
+  String get uploadProcessing => 'Fichier envoyé — traitement en cours (quelques minutes selon la taille)…';
 
   @override
   String get uploadReady => 'Vidéo prête';
@@ -614,8 +598,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get uploadFailed => 'Échec de l\'envoi';
 
   @override
-  String get uploadTooLong =>
-      'Traitement trop long — vérifiez le statut plus tard.';
+  String get uploadTooLong => 'Traitement trop long — vérifiez le statut plus tard.';
 
   @override
   String get uploadProcessingFailed => 'Le traitement de la vidéo a échoué.';
@@ -663,6 +646,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get navAds => 'Publicités';
 
   @override
+  String get navPlans => 'Abonnements';
+
+  @override
   String get navVideoLibrary => 'Vidéothèque';
 
   @override
@@ -684,8 +670,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get contentsAddSeason => 'Ajouter une saison';
 
   @override
-  String get contentsAddSubtitle =>
-      'Renseignez les informations du film ou de la série';
+  String get contentsAddSubtitle => 'Renseignez les informations du film ou de la série';
 
   @override
   String get contentsAddTitle => 'Nouveau contenu';
@@ -700,8 +685,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get contentsArchive => 'Archiver';
 
   @override
-  String get contentsArchiveMessage =>
-      'Le contenu ne sera plus visible par les utilisateurs.';
+  String get contentsArchiveMessage => 'Le contenu ne sera plus visible par les utilisateurs.';
 
   @override
   String contentsArchiveTitle(String title) {
@@ -754,8 +738,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get contentsEpisodeFillFirst =>
-      'Renseignez le numéro et le titre de l\'épisode pour pouvoir envoyer la vidéo.';
+  String get contentsEpisodeFillFirst => 'Renseignez le numéro et le titre de l\'épisode pour pouvoir envoyer la vidéo.';
 
   @override
   String get contentsEpisodeNumber => 'Numéro d\'épisode';
@@ -817,8 +800,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get contentsPublish => 'Publier';
 
   @override
-  String get contentsPublishMessage =>
-      'Le contenu sera visible par les utilisateurs.';
+  String get contentsPublishMessage => 'Le contenu sera visible par les utilisateurs.';
 
   @override
   String contentsPublishTitle(String title) {
@@ -980,8 +962,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get contentsScheduleDate => 'Date de sortie';
 
   @override
-  String get contentsScheduleHint =>
-      'Le contenu sera publié automatiquement à cette date.';
+  String get contentsScheduleHint => 'Le contenu sera publié automatiquement à cette date.';
 
   @override
   String get contentsScheduleInvalid => 'Choisissez une date future';
@@ -1007,26 +988,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get contentsUnscheduled => 'Programmation annulée';
 
   @override
-  String get contentsAvailabilityGlobalHint =>
-      'Disponible dans tous les pays. Pour le restreindre, modifiez le contenu.';
+  String get contentsAvailabilityGlobalHint => 'Disponible dans tous les pays. Pour le restreindre, modifiez le contenu.';
 
   @override
   String get contentsAddCountries => 'Ajouter des pays';
 
   @override
-  String get contentsNoCountry =>
-      'Aucun pays autorisé : le contenu n\'est visible nulle part';
+  String get contentsNoCountry => 'Aucun pays autorisé : le contenu n\'est visible nulle part';
 
   @override
   String get contentsRentalPrices => 'Prix de location par zone';
 
   @override
-  String get contentsRentalPricesHint =>
-      'Proposés aux utilisateurs sans abonnement payant, essai compris. Sans prix pour leur zone, pas de location';
+  String get contentsRentalPricesHint => 'Proposés aux utilisateurs sans abonnement payant, essai compris. Sans prix pour leur zone, pas de location';
 
   @override
-  String get contentsRentalPricesSeriesHint =>
-      'Une série se loue par saison, sans abonnement payant (essai compris). Le prix ci-dessous vaut pour toute saison sans prix propre';
+  String get contentsRentalPricesSeriesHint => 'Une série se loue par saison, sans abonnement payant (essai compris). Le prix ci-dessous vaut pour toute saison sans prix propre';
 
   @override
   String contentsSeasonPrices(int number) {
@@ -1034,8 +1011,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get contentsSeasonPricesEmptyHint =>
-      'Laissez vide pour reprendre le prix par défaut de la série';
+  String get contentsSeasonPricesEmptyHint => 'Laissez vide pour reprendre le prix par défaut de la série';
 
   @override
   String contentsPriceByDefault(String price) {
@@ -1043,8 +1019,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get contentsRentalPricesEmptyHint =>
-      'Laissez vide pour retirer le prix';
+  String get contentsRentalPricesEmptyHint => 'Laissez vide pour retirer le prix';
 
   @override
   String get contentsRentalDuration => 'Durée de location';
@@ -1074,8 +1049,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get contentsAvailableAt => 'Disponible à partir du';
 
   @override
-  String get contentsAvailableAtHint =>
-      'Laissez vide pour une disponibilité immédiate';
+  String get contentsAvailableAtHint => 'Laissez vide pour une disponibilité immédiate';
 
   @override
   String contentsAvailableFrom(String date) {
@@ -1098,8 +1072,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get contentsMuxAssets => 'Compte Mux';
 
   @override
-  String get contentsLibrarySubtitle =>
-      'Vidéos prêtes à être réutilisées et assets Mux à importer';
+  String get contentsLibrarySubtitle => 'Vidéos prêtes à être réutilisées et assets Mux à importer';
 
   @override
   String get contentsLibraryEmpty => 'Aucune vidéo disponible';
@@ -1131,8 +1104,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get contentsMarkers => 'Marqueurs de lecture';
 
   @override
-  String get contentsMarkersHint =>
-      'Format m:ss ou h:mm:ss. Laissez vide pour retirer un marqueur.';
+  String get contentsMarkersHint => 'Format m:ss ou h:mm:ss. Laissez vide pour retirer un marqueur.';
 
   @override
   String get contentsMarkersInvalid => 'Format attendu : m:ss ou h:mm:ss';
@@ -1150,22 +1122,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get contentsCreditsStart => 'Début du générique de fin';
 
   @override
-  String get contentsIntroBothRequired =>
-      'Renseignez le début et la fin de l\'intro';
+  String get contentsIntroBothRequired => 'Renseignez le début et la fin de l\'intro';
 
   @override
   String get contentsIntroOrder => 'La fin doit être après le début';
 
   @override
-  String get contentsCreditsOrder =>
-      'Le générique doit commencer après l\'intro';
+  String get contentsCreditsOrder => 'Le générique doit commencer après l\'intro';
 
   @override
   String get dashboardTitle => 'Vue d\'ensemble';
 
   @override
-  String get dashboardSubtitle =>
-      'Les chiffres clés de la plateforme en temps réel';
+  String get dashboardSubtitle => 'Les chiffres clés de la plateforme en temps réel';
 
   @override
   String get dashboardUsers => 'Utilisateurs';
@@ -1220,8 +1189,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get dashboardActivationRate => 'Taux d\'activation';
 
   @override
-  String get featuredSubtitle =>
-      'Contenus mis en avant sur l\'accueil de l\'application';
+  String get featuredSubtitle => 'Contenus mis en avant sur l\'accueil de l\'application';
 
   @override
   String get featuredNew => 'Mettre à la une';
@@ -1244,8 +1212,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get featuredRemoveMessage =>
-      'Le contenu reste publié, il n\'est simplement plus mis en avant.';
+  String get featuredRemoveMessage => 'Le contenu reste publié, il n\'est simplement plus mis en avant.';
 
   @override
   String get featuredContent => 'Contenu';
@@ -1296,11 +1263,156 @@ class AppLocalizationsFr extends AppLocalizations {
   String get featuredFilterCurrent => 'En cours et à venir';
 
   @override
+  String get plansSubtitle => 'Offres vendues aux utilisateurs, par durée et par zone';
+
+  @override
+  String get plansNew => 'Nouveau plan';
+
+  @override
+  String get plansEdit => 'Modifier le plan';
+
+  @override
+  String get plansEmpty => 'Aucun plan';
+
+  @override
+  String get plansCreated => 'Plan créé';
+
+  @override
+  String get plansPlan => 'Plan';
+
+  @override
+  String get plansType => 'Type';
+
+  @override
+  String get plansPrice => 'Prix';
+
+  @override
+  String get plansBenefits => 'Avantages';
+
+  @override
+  String get plansSubscribers => 'Abonnés';
+
+  @override
+  String plansTotalSubscriptions(int count) {
+    return '$count abonnements au total';
+  }
+
+  @override
+  String plansScreensCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count écrans',
+      one: '$count écran',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get plansOfflineShort => 'hors ligne';
+
+  @override
+  String get plansAllZones => 'Toutes les zones';
+
+  @override
+  String get plansOnSale => 'En vente';
+
+  @override
+  String get plansOffSale => 'Retiré de la vente';
+
+  @override
+  String get plansOnSaleHint => 'Les abonnés actuels gardent leur accès si le plan est retiré';
+
+  @override
+  String get plansAutomatic => 'Automatique';
+
+  @override
+  String get plansTypeBasic => 'Basic';
+
+  @override
+  String get plansTypePremium => 'Premium';
+
+  @override
+  String get plansTypeTrial => 'Essai';
+
+  @override
+  String get plansInterval => 'Durée';
+
+  @override
+  String get plansIntervalDaily => '1 jour';
+
+  @override
+  String get plansIntervalWeekly => '1 semaine';
+
+  @override
+  String get plansIntervalMonthly => '1 mois';
+
+  @override
+  String get plansIntervalQuarterly => '3 mois';
+
+  @override
+  String get plansIntervalSemiannually => '6 mois';
+
+  @override
+  String get plansIntervalAnnually => '1 an';
+
+  @override
+  String get plansDescription => 'Description';
+
+  @override
+  String get plansQuality => 'Qualité maximale';
+
+  @override
+  String get plansMaxProfiles => 'Nombre de profils';
+
+  @override
+  String get plansMaxScreens => 'Écrans simultanés';
+
+  @override
+  String get plansCountInvalid => 'Entre 1 et 10';
+
+  @override
+  String get plansOffline => 'Téléchargement hors connexion';
+
+  @override
+  String get plansPriceHint => 'S\'applique aux nouveaux achats uniquement';
+
+  @override
+  String get plansUniqueHint => 'Un seul plan en vente par type, durée et zone';
+
+  @override
+  String get plansLockedHint => 'Plan déjà souscrit : type, durée et zone ne peuvent plus changer';
+
+  @override
+  String get plansTrialHint => 'Plan d\'essai attribué automatiquement : son offre et son prix sont fixes';
+
+  @override
+  String plansForeignCurrency(String currency) {
+    return 'Prix en $currency, facturé à tort comme des XOF. Retirez ce plan de la vente et créez-en un en XOF';
+  }
+
+  @override
+  String plansDeleteTitle(String name) {
+    return 'Supprimer « $name » ?';
+  }
+
+  @override
+  String get plansDeleteMessage => 'Ce plan n\'a jamais eu d\'abonné : il sera supprimé définitivement.';
+
+  @override
+  String get plansWithdrawMessage => 'Ce plan a déjà été souscrit : il sera seulement retiré de la vente, sans effet sur ses abonnés.';
+
+  @override
+  String get plansWithdraw => 'Retirer de la vente';
+
+  @override
+  String get plansWithdrawn => 'Plan retiré de la vente';
+
+  @override
   String get producersTitle => 'Producteurs';
 
   @override
-  String get producersSubtitle =>
-      'Maisons de production, vérification et équipes';
+  String get producersSubtitle => 'Maisons de production, vérification et équipes';
 
   @override
   String get producersAdd => 'Nouveau producteur';
@@ -1396,8 +1508,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get producersOwnerHint =>
-      'Le propriétaire est désigné via un accès dédié et remplace le propriétaire actuel.';
+  String get producersOwnerHint => 'Le propriétaire est désigné via un accès dédié et remplace le propriétaire actuel.';
 
   @override
   String get producersRoleOwner => 'Propriétaire';
@@ -1418,8 +1529,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get revenuesTitle => 'Revenus';
 
   @override
-  String get revenuesSubtitle =>
-      'Chiffre d\'affaires, répartition et reversements aux producteurs';
+  String get revenuesSubtitle => 'Chiffre d\'affaires, répartition et reversements aux producteurs';
 
   @override
   String get revenuesTabOverview => 'Vue d\'ensemble';
@@ -1503,8 +1613,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get revenuesColAmount => 'Montant';
 
   @override
-  String get revenuesNoPayouts =>
-      'Aucun reversement ne correspond à ces filtres';
+  String get revenuesNoPayouts => 'Aucun reversement ne correspond à ces filtres';
 
   @override
   String get revenuesFilterStatus => 'Statut';
@@ -1551,8 +1660,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get revenuesDisputeTitle => 'Contester ce reversement ?';
 
   @override
-  String get revenuesDisputeMessage =>
-      'Le reversement sera bloqué jusqu\'à résolution du litige.';
+  String get revenuesDisputeMessage => 'Le reversement sera bloqué jusqu\'à résolution du litige.';
 
   @override
   String get revenuesPayTitle => 'Marquer comme payé';
@@ -1740,8 +1848,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get usersTitle => 'Utilisateurs';
 
   @override
-  String get usersSubtitle =>
-      'Gérez les comptes abonnés, leurs essais et leurs accès';
+  String get usersSubtitle => 'Gérez les comptes abonnés, leurs essais et leurs accès';
 
   @override
   String get usersSearchHint => 'Rechercher par nom ou email…';
@@ -1790,12 +1897,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get usersActivateMessage =>
-      'L\'utilisateur pourra à nouveau se connecter.';
+  String get usersActivateMessage => 'L\'utilisateur pourra à nouveau se connecter.';
 
   @override
-  String get usersDeactivateMessage =>
-      'L\'utilisateur ne pourra plus se connecter tant que son compte est désactivé.';
+  String get usersDeactivateMessage => 'L\'utilisateur ne pourra plus se connecter tant que son compte est désactivé.';
 
   @override
   String get usersActivated => 'Utilisateur activé';

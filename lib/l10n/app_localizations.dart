@@ -62,8 +62,7 @@ import 'app_localizations_fr.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -83,16 +81,15 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        ...GlobalMaterialLocalizations.delegates,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    ...GlobalMaterialLocalizations.delegates,
+  ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('fr'),
+    Locale('fr')
   ];
 
   /// No description provided for @adsSubtitle.
@@ -1265,6 +1262,12 @@ abstract class AppLocalizations {
   /// **'Publicités'**
   String get navAds;
 
+  /// No description provided for @navPlans.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abonnements'**
+  String get navPlans;
+
   /// No description provided for @navVideoLibrary.
   ///
   /// In fr, this message translates to:
@@ -2423,6 +2426,270 @@ abstract class AppLocalizations {
   /// **'En cours et à venir'**
   String get featuredFilterCurrent;
 
+  /// No description provided for @plansSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Offres vendues aux utilisateurs, par durée et par zone'**
+  String get plansSubtitle;
+
+  /// No description provided for @plansNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau plan'**
+  String get plansNew;
+
+  /// No description provided for @plansEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le plan'**
+  String get plansEdit;
+
+  /// No description provided for @plansEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun plan'**
+  String get plansEmpty;
+
+  /// No description provided for @plansCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plan créé'**
+  String get plansCreated;
+
+  /// No description provided for @plansPlan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plan'**
+  String get plansPlan;
+
+  /// No description provided for @plansType.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type'**
+  String get plansType;
+
+  /// No description provided for @plansPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix'**
+  String get plansPrice;
+
+  /// No description provided for @plansBenefits.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avantages'**
+  String get plansBenefits;
+
+  /// No description provided for @plansSubscribers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abonnés'**
+  String get plansSubscribers;
+
+  /// No description provided for @plansTotalSubscriptions.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} abonnements au total'**
+  String plansTotalSubscriptions(int count);
+
+  /// No description provided for @plansScreensCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{{count} écran} other{{count} écrans}}'**
+  String plansScreensCount(int count);
+
+  /// No description provided for @plansOfflineShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'hors ligne'**
+  String get plansOfflineShort;
+
+  /// No description provided for @plansAllZones.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les zones'**
+  String get plansAllZones;
+
+  /// No description provided for @plansOnSale.
+  ///
+  /// In fr, this message translates to:
+  /// **'En vente'**
+  String get plansOnSale;
+
+  /// No description provided for @plansOffSale.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retiré de la vente'**
+  String get plansOffSale;
+
+  /// No description provided for @plansOnSaleHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les abonnés actuels gardent leur accès si le plan est retiré'**
+  String get plansOnSaleHint;
+
+  /// No description provided for @plansAutomatic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Automatique'**
+  String get plansAutomatic;
+
+  /// No description provided for @plansTypeBasic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Basic'**
+  String get plansTypeBasic;
+
+  /// No description provided for @plansTypePremium.
+  ///
+  /// In fr, this message translates to:
+  /// **'Premium'**
+  String get plansTypePremium;
+
+  /// No description provided for @plansTypeTrial.
+  ///
+  /// In fr, this message translates to:
+  /// **'Essai'**
+  String get plansTypeTrial;
+
+  /// No description provided for @plansInterval.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée'**
+  String get plansInterval;
+
+  /// No description provided for @plansIntervalDaily.
+  ///
+  /// In fr, this message translates to:
+  /// **'1 jour'**
+  String get plansIntervalDaily;
+
+  /// No description provided for @plansIntervalWeekly.
+  ///
+  /// In fr, this message translates to:
+  /// **'1 semaine'**
+  String get plansIntervalWeekly;
+
+  /// No description provided for @plansIntervalMonthly.
+  ///
+  /// In fr, this message translates to:
+  /// **'1 mois'**
+  String get plansIntervalMonthly;
+
+  /// No description provided for @plansIntervalQuarterly.
+  ///
+  /// In fr, this message translates to:
+  /// **'3 mois'**
+  String get plansIntervalQuarterly;
+
+  /// No description provided for @plansIntervalSemiannually.
+  ///
+  /// In fr, this message translates to:
+  /// **'6 mois'**
+  String get plansIntervalSemiannually;
+
+  /// No description provided for @plansIntervalAnnually.
+  ///
+  /// In fr, this message translates to:
+  /// **'1 an'**
+  String get plansIntervalAnnually;
+
+  /// No description provided for @plansDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description'**
+  String get plansDescription;
+
+  /// No description provided for @plansQuality.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qualité maximale'**
+  String get plansQuality;
+
+  /// No description provided for @plansMaxProfiles.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nombre de profils'**
+  String get plansMaxProfiles;
+
+  /// No description provided for @plansMaxScreens.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrans simultanés'**
+  String get plansMaxScreens;
+
+  /// No description provided for @plansCountInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entre 1 et 10'**
+  String get plansCountInvalid;
+
+  /// No description provided for @plansOffline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléchargement hors connexion'**
+  String get plansOffline;
+
+  /// No description provided for @plansPriceHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'S\'applique aux nouveaux achats uniquement'**
+  String get plansPriceHint;
+
+  /// No description provided for @plansUniqueHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un seul plan en vente par type, durée et zone'**
+  String get plansUniqueHint;
+
+  /// No description provided for @plansLockedHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plan déjà souscrit : type, durée et zone ne peuvent plus changer'**
+  String get plansLockedHint;
+
+  /// No description provided for @plansTrialHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plan d\'essai attribué automatiquement : son offre et son prix sont fixes'**
+  String get plansTrialHint;
+
+  /// No description provided for @plansForeignCurrency.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix en {currency}, facturé à tort comme des XOF. Retirez ce plan de la vente et créez-en un en XOF'**
+  String plansForeignCurrency(String currency);
+
+  /// No description provided for @plansDeleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer « {name} » ?'**
+  String plansDeleteTitle(String name);
+
+  /// No description provided for @plansDeleteMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce plan n\'a jamais eu d\'abonné : il sera supprimé définitivement.'**
+  String get plansDeleteMessage;
+
+  /// No description provided for @plansWithdrawMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce plan a déjà été souscrit : il sera seulement retiré de la vente, sans effet sur ses abonnés.'**
+  String get plansWithdrawMessage;
+
+  /// No description provided for @plansWithdraw.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer de la vente'**
+  String get plansWithdraw;
+
+  /// No description provided for @plansWithdrawn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plan retiré de la vente'**
+  String get plansWithdrawn;
+
   /// No description provided for @producersTitle.
   ///
   /// In fr, this message translates to:
@@ -3438,8 +3705,7 @@ abstract class AppLocalizations {
   String get usersNoSubscription;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -3448,26 +3714,25 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'fr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'fr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en':
-      return AppLocalizationsEn();
-    case 'fr':
-      return AppLocalizationsFr();
+    case 'en': return AppLocalizationsEn();
+    case 'fr': return AppLocalizationsFr();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
+    'that was used.'
   );
 }

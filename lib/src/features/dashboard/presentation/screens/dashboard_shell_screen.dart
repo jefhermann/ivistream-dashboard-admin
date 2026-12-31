@@ -23,6 +23,7 @@ const _tabs = <PageRouteInfo>[
   FeaturedRoute(),
   VideoLibraryRoute(),
   AdsRoute(),
+  PlansRoute(),
 ];
 
 final _sections = <NavSection>[
@@ -51,12 +52,30 @@ final _sections = <NavSection>[
     title: (l) => l.navSectionFinance,
     items: [
       NavDestination(index: 7, icon: LucideIcons.handCoins, label: (l) => l.navRevenues),
-      NavDestination(index: 11, icon: LucideIcons.megaphone, label: (l) => l.navAds),
+      NavDestination(
+        index: 12,
+        icon: LucideIcons.badgeCheck,
+        label: (l) => l.navPlans,
+        roles: const {AdminRole.superAdmin, AdminRole.financeManager, AdminRole.analyst, AdminRole.supportAgent},
+      ),
+      NavDestination(
+        index: 11,
+        icon: LucideIcons.megaphone,
+        label: (l) => l.navAds,
+        roles: const {AdminRole.superAdmin, AdminRole.contentManager, AdminRole.financeManager, AdminRole.analyst},
+      ),
     ],
   ),
   NavSection(
     title: (l) => l.navSectionAdmin,
-    items: [NavDestination(index: 8, icon: LucideIcons.shieldCheck, label: (l) => l.navTeam, superAdminOnly: true)],
+    items: [
+      NavDestination(
+        index: 8,
+        icon: LucideIcons.shieldCheck,
+        label: (l) => l.navTeam,
+        roles: const {AdminRole.superAdmin},
+      ),
+    ],
   ),
 ];
 
@@ -66,11 +85,11 @@ class DashboardShellScreen extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isSuperAdmin = ref.watch(currentAdminProvider.select((a) => a?.isSuperAdmin ?? false));
+    final role = ref.watch(currentAdminProvider.select((a) => a?.role));
     final collapsed = useState(false);
     final sections = [
       for (final s in _sections)
-        NavSection(title: s.title, items: s.items.where((i) => !i.superAdminOnly || isSuperAdmin).toList()),
+        NavSection(title: s.title, items: s.items.where((i) => i.roles?.contains(role) ?? true).toList()),
     ].where((s) => s.items.isNotEmpty).toList();
 
     ref.listen(authControllerProvider, (_, next) {

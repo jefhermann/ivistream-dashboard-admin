@@ -1,0 +1,74 @@
+{
+  "plansSubtitle": "Offres vendues aux utilisateurs, par durée et par zone",
+  "plansNew": "Nouveau plan",
+  "plansEdit": "Modifier le plan",
+  "plansEmpty": "Aucun plan",
+  "plansCreated": "Plan créé",
+  "plansPlan": "Plan",
+  "plansType": "Type",
+  "plansPrice": "Prix",
+  "plansBenefits": "Avantages",
+  "plansSubscribers": "Abonnés",
+  "plansTotalSubscriptions": "{count} abonnements au total",
+  "@plansTotalSubscriptions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plansScreensCount": "{count, plural, one{{count} écran} other{{count} écrans}}",
+  "@plansScreensCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plansOfflineShort": "hors ligne",
+  "plansAllZones": "Toutes les zones",
+  "plansOnSale": "En vente",
+  "plansOffSale": "Retiré de la vente",
+  "plansOnSaleHint": "Les abonnés actuels gardent leur accès si le plan est retiré",
+  "plansAutomatic": "Automatique",
+  "plansTypeBasic": "Basic",
+  "plansTypePremium": "Premium",
+  "plansTypeTrial": "Essai",
+  "plansInterval": "Durée",
+  "plansIntervalDaily": "1 jour",
+  "plansIntervalWeekly": "1 semaine",
+  "plansIntervalMonthly": "1 mois",
+  "plansIntervalQuarterly": "3 mois",
+  "plansIntervalSemiannually": "6 mois",
+  "plansIntervalAnnually": "1 an",
+  "plansDescription": "Description",
+  "plansQuality": "Qualité maximale",
+  "plansMaxProfiles": "Nombre de profils",
+  "plansMaxScreens": "Écrans simultanés",
+  "plansCountInvalid": "Entre 1 et 10",
+  "plansOffline": "Téléchargement hors connexion",
+  "plansPriceHint": "S'applique aux nouveaux achats uniquement",
+  "plansUniqueHint": "Un seul plan en vente par type, durée et zone",
+  "plansLockedHint": "Plan déjà souscrit : type, durée et zone ne peuvent plus changer",
+  "plansTrialHint": "Plan d'essai attribué automatiquement : son offre et son prix sont fixes",
+  "plansForeignCurrency": "Prix en {currency}, facturé à tort comme des XOF. Retirez ce plan de la vente et créez-en un en XOF",
+  "@plansForeignCurrency": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "plansDeleteTitle": "Supprimer « {name} » ?",
+  "@plansDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "plansDeleteMessage": "Ce plan n'a jamais eu d'abonné : il sera supprimé définitivement.",
+  "plansWithdrawMessage": "Ce plan a déjà été souscrit : il sera seulement retiré de la vente, sans effet sur ses abonnés.",
+  "plansWithdraw": "Retirer de la vente",
+  "plansWithdrawn": "Plan retiré de la vente"
+}
