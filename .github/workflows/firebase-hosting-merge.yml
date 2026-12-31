@@ -28,7 +28,7 @@ jobs:
         with:
           channel: 'stable'
           # material_ui / multi_dropdown 4 exigent Flutter 3.47+
-          flutter-version: '3.47.4'
+          flutter-version: '3.50.4'
           cache: true
 
       - run: flutter pub get
@@ -61,7 +61,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
-          flutter-version: '3.47.4'
+          flutter-version: '3.50.4'
           cache: true
 
       - run: flutter pub get
