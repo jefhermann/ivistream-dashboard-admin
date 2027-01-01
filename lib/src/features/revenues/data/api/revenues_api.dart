@@ -42,9 +42,6 @@ abstract class RevenuesApi {
   @PATCH('/admin/revenues/payouts/{id}/approve')
   Future<DataResponse<Object?>> approvePayout(@Path('id') String id);
 
-  @PATCH('/admin/revenues/payouts/{id}/pay')
-  Future<DataResponse<Object?>> markPaid(@Path('id') String id, @Body() Map<String, dynamic> body);
-
   @PATCH('/admin/revenues/payouts/{id}/dispute')
   Future<DataResponse<Object?>> disputePayout(@Path('id') String id);
 }

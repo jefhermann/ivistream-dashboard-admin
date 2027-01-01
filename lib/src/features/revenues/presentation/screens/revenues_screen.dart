@@ -467,7 +467,6 @@ class _PayoutMenu extends ConsumerWidget {
         item(PayoutAction.details, LucideIcons.eye, l10n.revenuesActionDetails),
         if (payout.canApprove)
           item(PayoutAction.approve, LucideIcons.circleCheck, l10n.revenuesActionApprove, color: AppColors.success),
-        if (payout.canPay) item(PayoutAction.pay, LucideIcons.banknote, l10n.revenuesActionPay, color: AppColors.brand),
         if (payout.canDispute)
           item(
             PayoutAction.dispute,

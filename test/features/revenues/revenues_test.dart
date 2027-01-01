@@ -43,13 +43,6 @@ void main() {
       verify(() => api.getPayouts(page: 1, limit: 20, status: 'approved')).called(1);
     });
 
-    test('markPaid ignore une référence vide', () async {
-      when(() => api.markPaid(any(), any())).thenAnswer((_) async => const DataResponse<Object?>());
-      await repository.markPaid('1', paymentRef: '  ');
-      final body = verify(() => api.markPaid('1', captureAny())).captured.single as Map<String, dynamic>;
-      expect(body, isEmpty);
-    });
-
     test('getOverview hasError → ServerFailure', () async {
       when(() => api.getOverview()).thenAnswer((_) async => backendError('KO'));
       expect((await repository.getOverview()).isLeft(), isTrue);
@@ -63,7 +56,6 @@ void main() {
 
   test('PayoutModel : actions autorisées selon le statut', () {
     expect(const PayoutModel(id: '1', producerId: 'p').canApprove, isTrue);
-    expect(const PayoutModel(id: '1', producerId: 'p', status: PayoutStatus.approved).canPay, isTrue);
     expect(const PayoutModel(id: '1', producerId: 'p', status: PayoutStatus.paid).canDispute, isFalse);
   });
 

@@ -750,7 +750,6 @@
   "revenuesStatusPaid": "Payé",
   "revenuesStatusDisputed": "Contesté",
   "revenuesActionApprove": "Approuver",
-  "revenuesActionPay": "Marquer payé",
   "revenuesActionDispute": "Contester",
   "revenuesActionDetails": "Voir le détail",
   "revenuesApproveTitle": "Approuver ce reversement ?",
@@ -767,21 +766,8 @@
   },
   "revenuesDisputeTitle": "Contester ce reversement ?",
   "revenuesDisputeMessage": "Le reversement sera bloqué jusqu'à résolution du litige.",
-  "revenuesPayTitle": "Marquer comme payé",
-  "revenuesPayMessage": "Confirmez le paiement de {amount} à {producer}.",
-  "@revenuesPayMessage": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      },
-      "producer": {
-        "type": "String"
-      }
-    }
-  },
-  "revenuesPaymentRef": "Référence du virement (optionnel)",
+  "revenuesPaymentRef": "Référence du virement",
   "revenuesApproved": "Reversement approuvé",
-  "revenuesPaid": "Reversement marqué comme payé",
   "revenuesDisputed": "Reversement contesté",
   "revenuesPayoutTitle": "Reversement — {producer}",
   "@revenuesPayoutTitle": {
@@ -922,7 +908,6 @@
   "revenuesShareHint": "S'applique aux mois pas encore figés",
   "revenuesShareLabel": "Part gardée par la plateforme (%)",
   "revenuesShareInvalid": "Nombre entre 0 et 100",
-  "revenuesPayWarning": "Attention : ce montant reste dans le solde retirable du producteur. Si vous l'avez payé hors de l'application, il pourra encore le retirer. Préférez l'écran Retraits.",
   "teamTitle": "Équipe admin",
   "teamSubtitle": "Gérez les accès au tableau de bord",
   "teamTabMembers": "Membres",

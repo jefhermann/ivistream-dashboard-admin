@@ -3131,12 +3131,6 @@ abstract class AppLocalizations {
   /// **'Approuver'**
   String get revenuesActionApprove;
 
-  /// No description provided for @revenuesActionPay.
-  ///
-  /// In fr, this message translates to:
-  /// **'Marquer payé'**
-  String get revenuesActionPay;
-
   /// No description provided for @revenuesActionDispute.
   ///
   /// In fr, this message translates to:
@@ -3173,22 +3167,10 @@ abstract class AppLocalizations {
   /// **'Le reversement sera bloqué jusqu\'à résolution du litige.'**
   String get revenuesDisputeMessage;
 
-  /// No description provided for @revenuesPayTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Marquer comme payé'**
-  String get revenuesPayTitle;
-
-  /// No description provided for @revenuesPayMessage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Confirmez le paiement de {amount} à {producer}.'**
-  String revenuesPayMessage(String amount, String producer);
-
   /// No description provided for @revenuesPaymentRef.
   ///
   /// In fr, this message translates to:
-  /// **'Référence du virement (optionnel)'**
+  /// **'Référence du virement'**
   String get revenuesPaymentRef;
 
   /// No description provided for @revenuesApproved.
@@ -3196,12 +3178,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Reversement approuvé'**
   String get revenuesApproved;
-
-  /// No description provided for @revenuesPaid.
-  ///
-  /// In fr, this message translates to:
-  /// **'Reversement marqué comme payé'**
-  String get revenuesPaid;
 
   /// No description provided for @revenuesDisputed.
   ///
@@ -3442,12 +3418,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Nombre entre 0 et 100'**
   String get revenuesShareInvalid;
-
-  /// No description provided for @revenuesPayWarning.
-  ///
-  /// In fr, this message translates to:
-  /// **'Attention : ce montant reste dans le solde retirable du producteur. Si vous l\'avez payé hors de l\'application, il pourra encore le retirer. Préférez l\'écran Retraits.'**
-  String get revenuesPayWarning;
 
   /// No description provided for @teamTitle.
   ///

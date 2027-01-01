@@ -1674,9 +1674,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get revenuesActionApprove => 'Approve';
 
   @override
-  String get revenuesActionPay => 'Mark as paid';
-
-  @override
   String get revenuesActionDispute => 'Dispute';
 
   @override
@@ -1698,21 +1695,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The payout will be on hold until the dispute is resolved.';
 
   @override
-  String get revenuesPayTitle => 'Mark as paid';
-
-  @override
-  String revenuesPayMessage(String amount, String producer) {
-    return 'Confirm the $amount payment to $producer.';
-  }
-
-  @override
-  String get revenuesPaymentRef => 'Transfer reference (optional)';
+  String get revenuesPaymentRef => 'Transfer reference';
 
   @override
   String get revenuesApproved => 'Payout approved';
-
-  @override
-  String get revenuesPaid => 'Payout marked as paid';
 
   @override
   String get revenuesDisputed => 'Payout disputed';
@@ -1882,10 +1868,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get revenuesShareInvalid => 'Number between 0 and 100';
-
-  @override
-  String get revenuesPayWarning =>
-      'Warning: this amount stays in the producer\'s withdrawable balance. If you paid it outside the app, they can still withdraw it. Prefer the Withdrawals screen.';
 
   @override
   String get teamTitle => 'Admin team';

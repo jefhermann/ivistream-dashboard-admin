@@ -45,10 +45,5 @@ class RevenuesRepository {
 
   Future<Result<Unit>> approve(String id) => safeApiCall(() => _api.approvePayout(id), (_) => unit);
 
-  Future<Result<Unit>> markPaid(String id, {String? paymentRef}) => safeApiCall(
-    () => _api.markPaid(id, {if (paymentRef != null && paymentRef.trim().isNotEmpty) 'paymentRef': paymentRef.trim()}),
-    (_) => unit,
-  );
-
   Future<Result<Unit>> dispute(String id) => safeApiCall(() => _api.disputePayout(id), (_) => unit);
 }

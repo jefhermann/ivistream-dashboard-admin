@@ -281,40 +281,6 @@ class _RevenuesApi implements RevenuesApi {
   }
 
   @override
-  Future<DataResponse<Object?>> markPaid(
-    String id,
-    Map<String, dynamic> body,
-  ) async {
-    final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    final _data = <String, dynamic>{};
-    _data.addAll(body);
-    final _options = _setStreamType<DataResponse<Object?>>(
-      Options(method: 'PATCH', headers: _headers, extra: _extra)
-          .compose(
-            _dio.options,
-            '/admin/revenues/payouts/${id}/pay',
-            queryParameters: queryParameters,
-            data: _data,
-          )
-          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
-    );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late DataResponse<Object?> _value;
-    try {
-      _value = DataResponse<Object?>.fromJson(
-        _result.data!,
-        (json) => json as Object?,
-      );
-    } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options, response: _result);
-      rethrow;
-    }
-    return _value;
-  }
-
-  @override
   Future<DataResponse<Object?>> disputePayout(String id) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};

@@ -750,7 +750,6 @@
   "revenuesStatusPaid": "Paid",
   "revenuesStatusDisputed": "Disputed",
   "revenuesActionApprove": "Approve",
-  "revenuesActionPay": "Mark as paid",
   "revenuesActionDispute": "Dispute",
   "revenuesActionDetails": "View details",
   "revenuesApproveTitle": "Approve this payout?",
@@ -767,21 +766,8 @@
   },
   "revenuesDisputeTitle": "Dispute this payout?",
   "revenuesDisputeMessage": "The payout will be on hold until the dispute is resolved.",
-  "revenuesPayTitle": "Mark as paid",
-  "revenuesPayMessage": "Confirm the {amount} payment to {producer}.",
-  "@revenuesPayMessage": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      },
-      "producer": {
-        "type": "String"
-      }
-    }
-  },
-  "revenuesPaymentRef": "Transfer reference (optional)",
+  "revenuesPaymentRef": "Transfer reference",
   "revenuesApproved": "Payout approved",
-  "revenuesPaid": "Payout marked as paid",
   "revenuesDisputed": "Payout disputed",
   "revenuesPayoutTitle": "Payout — {producer}",
   "@revenuesPayoutTitle": {
@@ -922,7 +908,6 @@
   "revenuesShareHint": "Applies to months not yet finalized",
   "revenuesShareLabel": "Share kept by the platform (%)",
   "revenuesShareInvalid": "Number between 0 and 100",
-  "revenuesPayWarning": "Warning: this amount stays in the producer's withdrawable balance. If you paid it outside the app, they can still withdraw it. Prefer the Withdrawals screen.",
   "teamTitle": "Admin team",
   "teamSubtitle": "Manage access to the dashboard",
   "teamTabMembers": "Members",

@@ -1,4 +1,3 @@
-import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,7 +9,7 @@ import 'package:ivistream_dashboard_admin/src/features/revenues/presentation/wid
 import 'package:ivistream_dashboard_admin/src/shared/shared.dart';
 
 /// Actions disponibles sur un reversement.
-enum PayoutAction { details, approve, pay, dispute }
+enum PayoutAction { details, approve, dispute }
 
 /// Exécute [action] (avec confirmation) via le controller. Les erreurs sont
 /// affichées par le `ref.listen` de l'écran.
@@ -37,14 +36,6 @@ Future<void> runPayoutAction(BuildContext context, WidgetRef ref, PayoutModel pa
       if (!ok) return;
       await controller.approve(payout.id);
       if (context.mounted && !ref.read(revenuesControllerProvider).hasError) context.showSuccess(l10n.revenuesApproved);
-    case PayoutAction.pay:
-      final ref0 = await showDialog<String>(
-        context: context,
-        builder: (_) => _MarkPaidDialog(message: l10n.revenuesPayMessage(amount, producer)),
-      );
-      if (ref0 == null) return;
-      await controller.markPaid(payout.id, paymentRef: ref0);
-      if (context.mounted && !ref.read(revenuesControllerProvider).hasError) context.showSuccess(l10n.revenuesPaid);
     case PayoutAction.dispute:
       final ok = await showConfirmDialog(
         context,
@@ -56,49 +47,6 @@ Future<void> runPayoutAction(BuildContext context, WidgetRef ref, PayoutModel pa
       if (!ok) return;
       await controller.dispute(payout.id);
       if (context.mounted && !ref.read(revenuesControllerProvider).hasError) context.showSuccess(l10n.revenuesDisputed);
-  }
-}
-
-/// Saisie de la référence de virement. Renvoie la référence (éventuellement
-/// vide) si confirmé, `null` si annulé.
-class _MarkPaidDialog extends HookWidget {
-  const _MarkPaidDialog({required this.message});
-
-  final String message;
-
-  @override
-  Widget build(BuildContext context) {
-    final controller = useTextEditingController();
-    final l10n = context.l10n;
-    return FormDialog(
-      title: l10n.revenuesPayTitle,
-      icon: LucideIcons.banknote,
-      maxWidth: 460,
-      actions: [
-        AppButton.secondary(label: l10n.commonCancel, onPressed: () => Navigator.of(context).pop()),
-        AppButton(
-          label: l10n.commonConfirm,
-          icon: LucideIcons.check,
-          onPressed: () => Navigator.of(context).pop(controller.text.trim()),
-        ),
-      ],
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(message, style: context.textTheme.bodyMedium),
-          const SizedBox(height: 12),
-          Text(l10n.revenuesPayWarning, style: context.textTheme.bodySmall?.copyWith(color: context.colors.error)),
-          const SizedBox(height: 16),
-          AppTextField(
-            controller: controller,
-            label: l10n.revenuesPaymentRef,
-            prefixIcon: LucideIcons.hash,
-            autofocus: true,
-            onSubmitted: (v) => Navigator.of(context).pop(v.trim()),
-          ),
-        ],
-      ),
-    );
   }
 }
 
@@ -133,13 +81,6 @@ class PayoutDetailsDialog extends ConsumerWidget {
             icon: LucideIcons.circleCheck,
             isLoading: isBusy,
             onPressed: () => runPayoutAction(context, ref, payout, PayoutAction.approve),
-          ),
-        if (payout != null && payout.canPay)
-          AppButton(
-            label: l10n.revenuesActionPay,
-            icon: LucideIcons.banknote,
-            isLoading: isBusy,
-            onPressed: () => runPayoutAction(context, ref, payout, PayoutAction.pay),
           ),
       ],
       child: switch (payoutAsync) {

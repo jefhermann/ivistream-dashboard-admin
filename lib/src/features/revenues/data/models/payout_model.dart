@@ -86,7 +86,6 @@ class PayoutModel {
   String? get producerName => producer?['name']?.toString();
 
   bool get canApprove => status == PayoutStatus.pending || status == PayoutStatus.calculated;
-  bool get canPay => status == PayoutStatus.approved;
   bool get canDispute => status != PayoutStatus.paid && status != PayoutStatus.disputed;
 
   Map<String, dynamic> toJson() => {

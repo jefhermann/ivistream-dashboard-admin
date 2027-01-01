@@ -1689,9 +1689,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get revenuesActionApprove => 'Approuver';
 
   @override
-  String get revenuesActionPay => 'Marquer payé';
-
-  @override
   String get revenuesActionDispute => 'Contester';
 
   @override
@@ -1713,21 +1710,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le reversement sera bloqué jusqu\'à résolution du litige.';
 
   @override
-  String get revenuesPayTitle => 'Marquer comme payé';
-
-  @override
-  String revenuesPayMessage(String amount, String producer) {
-    return 'Confirmez le paiement de $amount à $producer.';
-  }
-
-  @override
-  String get revenuesPaymentRef => 'Référence du virement (optionnel)';
+  String get revenuesPaymentRef => 'Référence du virement';
 
   @override
   String get revenuesApproved => 'Reversement approuvé';
-
-  @override
-  String get revenuesPaid => 'Reversement marqué comme payé';
 
   @override
   String get revenuesDisputed => 'Reversement contesté';
@@ -1898,10 +1884,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get revenuesShareInvalid => 'Nombre entre 0 et 100';
-
-  @override
-  String get revenuesPayWarning =>
-      'Attention : ce montant reste dans le solde retirable du producteur. Si vous l\'avez payé hors de l\'application, il pourra encore le retirer. Préférez l\'écran Retraits.';
 
   @override
   String get teamTitle => 'Équipe admin';
