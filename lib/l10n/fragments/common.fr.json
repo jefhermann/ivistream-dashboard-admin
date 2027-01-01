@@ -141,5 +141,7 @@
   "navPlans": "Abonnements",
   "navVideoLibrary": "Vidéothèque",
   "contentStatusScheduled": "Programmé",
-  "navWithdrawals": "Retraits"
+  "navWithdrawals": "Retraits",
+  "commonImageFormat": "Format non accepté : choisissez une image JPEG, PNG ou WebP",
+  "commonImageTooLarge": "Image trop lourde (5 Mo maximum)"
 }

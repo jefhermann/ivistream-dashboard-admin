@@ -286,6 +286,8 @@
   "navVideoLibrary": "Vidéothèque",
   "contentStatusScheduled": "Programmé",
   "navWithdrawals": "Retraits",
+  "commonImageFormat": "Format non accepté : choisissez une image JPEG, PNG ou WebP",
+  "commonImageTooLarge": "Image trop lourde (5 Mo maximum)",
   "contentsAccess": "Accès",
   "contentsActors": "Acteurs",
   "contentsAddEpisode": "Ajouter un épisode",
@@ -690,7 +692,7 @@
   "producersAddMember": "Ajouter un membre",
   "producersMemberLastName": "Nom",
   "producersMemberFirstName": "Prénoms",
-  "producersMemberAdded": "Membre ajouté",
+  "producersMemberAdded": "Invitation envoyée",
   "producersMemberRemoved": "Membre retiré",
   "producersRemoveMember": "Retirer le membre",
   "producersRemoveMemberTitle": "Retirer ce membre ?",
@@ -708,6 +710,17 @@
   "producersRoleAccountant": "Comptable",
   "producersRoleViewer": "Lecteur",
   "producersLogoUrl": "URL du logo",
+  "producersInviteLinkTitle": "Email non envoyé",
+  "producersInviteLinkMessage": "L'invitation est créée, mais l'email n'est pas parti. Transmettez ce lien à {email} : il ne sera plus affiché.",
+  "@producersInviteLinkMessage": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "producersInviteLinkCopy": "Copier le lien",
+  "producersInviteLinkCopied": "Lien copié",
   "revenuesTitle": "Revenus",
   "revenuesSubtitle": "Chiffre d'affaires, répartition et reversements aux producteurs",
   "revenuesTabOverview": "Vue d'ensemble",

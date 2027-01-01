@@ -70,6 +70,30 @@ void main() {
       expect(expired, isTrue);
     });
 
+    for (final status in [429, 500]) {
+      test('refresh en $status → erreur propagée sans déconnexion', () async {
+        final adapter = _FakeAdapter((o) => _json(o.path == '/admin/refresh' ? status : 401));
+        var expired = false;
+        final dio = _dio(adapter, onExpired: () => expired = true);
+
+        await expectLater(
+          dio.get<dynamic>('/admin/users'),
+          throwsA(isA<DioException>().having((e) => e.response?.statusCode, 'statut', status)),
+        );
+        expect(expired, isFalse);
+      });
+    }
+
+    test('401 après un refresh réussi (compte désactivé) → onSessionExpired', () async {
+      final adapter = _FakeAdapter((o) => _json(o.path == '/admin/refresh' ? 200 : 401));
+      var expired = false;
+      final dio = _dio(adapter, onExpired: () => expired = true);
+
+      await expectLater(dio.get<dynamic>('/admin/users'), throwsA(isA<DioException>()));
+      expect(expired, isTrue);
+      expect(adapter.calls.length, 3);
+    });
+
     test('requêtes concurrentes → un seul refresh', () async {
       var refreshCount = 0;
       var refreshed = false;

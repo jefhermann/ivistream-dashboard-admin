@@ -4,6 +4,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:ivistream_dashboard_admin/src/app/router/app_router.gr.dart';
+import 'package:ivistream_dashboard_admin/src/features/auth/auth.dart';
 import 'package:ivistream_dashboard_admin/src/features/contents/application/application.dart';
 import 'package:ivistream_dashboard_admin/src/features/contents/data/data.dart';
 import 'package:ivistream_dashboard_admin/src/features/contents/presentation/widgets/widgets.dart';
@@ -134,13 +135,13 @@ class _Aside extends StatelessWidget {
   }
 }
 
-class _Sections extends StatelessWidget {
+class _Sections extends ConsumerWidget {
   const _Sections({required this.content});
 
   final AdminContentModel content;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final id = content.id ?? '';
     final sections = <Widget>[
       ContentStatsSection(contentId: id),
@@ -150,7 +151,7 @@ class _Sections extends StatelessWidget {
       ContentPromoVideosSection(contentId: id),
       ContentAvailabilitySection(content: content),
       ContentPricesSection(content: content),
-      ContentRevenueSection(contentId: id),
+      if (ref.watch(currentAdminProvider)?.role.canReadFinance ?? false) ContentRevenueSection(contentId: id),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

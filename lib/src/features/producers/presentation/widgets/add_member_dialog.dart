@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:ivistream_dashboard_admin/src/features/producers/application/application.dart';
 import 'package:ivistream_dashboard_admin/src/features/producers/data/data.dart';
+import 'package:ivistream_dashboard_admin/src/features/producers/presentation/widgets/invite_link_dialog.dart';
 import 'package:ivistream_dashboard_admin/src/features/producers/presentation/widgets/producer_labels.dart';
 import 'package:ivistream_dashboard_admin/src/shared/shared.dart';
 
@@ -31,18 +32,30 @@ class AddMemberDialog extends HookConsumerWidget {
 
     Future<void> submit() async {
       if (!(formKey.currentState?.validate() ?? false)) return;
-      await ref
+      final email = emailController.text.trim();
+      final inviteUrl = await ref
           .read(producersControllerProvider.notifier)
           .addMember(
             producerId: producerId,
-            email: emailController.text,
+            email: email,
             role: role.value,
             firstName: firstNameController.text,
             lastName: lastNameController.text,
           );
       if (!context.mounted || ref.read(producersControllerProvider).hasError) return;
-      context.showSuccess(l10n.producersMemberAdded);
-      Navigator.of(context).pop();
+      if (inviteUrl == null) {
+        context.showSuccess(l10n.producersMemberAdded);
+        Navigator.of(context).pop();
+        return;
+      }
+      final navigator = Navigator.of(context)..pop();
+      if (!navigator.mounted) return;
+      await showDialog<void>(
+        context: navigator.context,
+        // Le lien serait perdu en cas de clic à côté.
+        barrierDismissible: false,
+        builder: (_) => InviteLinkDialog(email: email, url: inviteUrl),
+      );
     }
 
     return FormDialog(

@@ -141,5 +141,7 @@
   "navPlans": "Plans",
   "navVideoLibrary": "Video library",
   "contentStatusScheduled": "Scheduled",
-  "navWithdrawals": "Withdrawals"
+  "navWithdrawals": "Withdrawals",
+  "commonImageFormat": "Unsupported format: choose a JPEG, PNG or WebP image",
+  "commonImageTooLarge": "Image too large (5 MB maximum)"
 }

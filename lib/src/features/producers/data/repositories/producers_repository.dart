@@ -23,7 +23,8 @@ class ProducersRepository {
   Future<Result<Unit>> update(String id, ProducerRequestModel body) =>
       safeApiCall(() => _api.updateProducer(id, body), (_) => unit);
 
-  Future<Result<Unit>> addMember({
+  /// Renvoie le lien d'invitation si l'email n'a pas pu partir, sinon `null`.
+  Future<Result<String?>> addMember({
     required String producerId,
     required String email,
     required ProducerMemberRole role,
@@ -38,7 +39,10 @@ class ProducersRepository {
       () => role == ProducerMemberRole.owner
           ? _api.setOwner(producerId, {...identity, 'ownerEmail': email.trim()})
           : _api.addMember(producerId, {...identity, 'email': email.trim(), 'role': role.name}),
-      (_) => unit,
+      (r) => switch (r.item) {
+        {'email_sent': false, 'invite_url': final String url} => url,
+        _ => null,
+      },
     );
   }
 

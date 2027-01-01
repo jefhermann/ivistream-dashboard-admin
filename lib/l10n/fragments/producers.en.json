@@ -39,7 +39,7 @@
   "producersAddMember": "Add a member",
   "producersMemberLastName": "Last name",
   "producersMemberFirstName": "First name",
-  "producersMemberAdded": "Member added",
+  "producersMemberAdded": "Invitation sent",
   "producersMemberRemoved": "Member removed",
   "producersRemoveMember": "Remove member",
   "producersRemoveMemberTitle": "Remove this member?",
@@ -56,5 +56,16 @@
   "producersRoleManager": "Manager",
   "producersRoleAccountant": "Accountant",
   "producersRoleViewer": "Viewer",
-  "producersLogoUrl": "Logo URL"
+  "producersLogoUrl": "Logo URL",
+  "producersInviteLinkTitle": "Email not sent",
+  "producersInviteLinkMessage": "The invitation was created, but the email could not be sent. Share this link with {email}: it will not be shown again.",
+  "@producersInviteLinkMessage": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "producersInviteLinkCopy": "Copy link",
+  "producersInviteLinkCopied": "Link copied"
 }

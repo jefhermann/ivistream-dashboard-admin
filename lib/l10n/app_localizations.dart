@@ -1289,6 +1289,18 @@ abstract class AppLocalizations {
   /// **'Retraits'**
   String get navWithdrawals;
 
+  /// No description provided for @commonImageFormat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Format non accepté : choisissez une image JPEG, PNG ou WebP'**
+  String get commonImageFormat;
+
+  /// No description provided for @commonImageTooLarge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Image trop lourde (5 Mo maximum)'**
+  String get commonImageTooLarge;
+
   /// No description provided for @contentsAccess.
   ///
   /// In fr, this message translates to:
@@ -2858,7 +2870,7 @@ abstract class AppLocalizations {
   /// No description provided for @producersMemberAdded.
   ///
   /// In fr, this message translates to:
-  /// **'Membre ajouté'**
+  /// **'Invitation envoyée'**
   String get producersMemberAdded;
 
   /// No description provided for @producersMemberRemoved.
@@ -2920,6 +2932,30 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'URL du logo'**
   String get producersLogoUrl;
+
+  /// No description provided for @producersInviteLinkTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Email non envoyé'**
+  String get producersInviteLinkTitle;
+
+  /// No description provided for @producersInviteLinkMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'invitation est créée, mais l\'email n\'est pas parti. Transmettez ce lien à {email} : il ne sera plus affiché.'**
+  String producersInviteLinkMessage(String email);
+
+  /// No description provided for @producersInviteLinkCopy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier le lien'**
+  String get producersInviteLinkCopy;
+
+  /// No description provided for @producersInviteLinkCopied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien copié'**
+  String get producersInviteLinkCopied;
 
   /// No description provided for @revenuesTitle.
   ///

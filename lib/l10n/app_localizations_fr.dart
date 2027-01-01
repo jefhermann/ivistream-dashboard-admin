@@ -675,6 +675,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get navWithdrawals => 'Retraits';
 
   @override
+  String get commonImageFormat =>
+      'Format non accepté : choisissez une image JPEG, PNG ou WebP';
+
+  @override
+  String get commonImageTooLarge => 'Image trop lourde (5 Mo maximum)';
+
+  @override
   String get contentsAccess => 'Accès';
 
   @override
@@ -1537,7 +1544,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get producersMemberFirstName => 'Prénoms';
 
   @override
-  String get producersMemberAdded => 'Membre ajouté';
+  String get producersMemberAdded => 'Invitation envoyée';
 
   @override
   String get producersMemberRemoved => 'Membre retiré';
@@ -1571,6 +1578,20 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get producersLogoUrl => 'URL du logo';
+
+  @override
+  String get producersInviteLinkTitle => 'Email non envoyé';
+
+  @override
+  String producersInviteLinkMessage(String email) {
+    return 'L\'invitation est créée, mais l\'email n\'est pas parti. Transmettez ce lien à $email : il ne sera plus affiché.';
+  }
+
+  @override
+  String get producersInviteLinkCopy => 'Copier le lien';
+
+  @override
+  String get producersInviteLinkCopied => 'Lien copié';
 
   @override
   String get revenuesTitle => 'Revenus';

@@ -10,6 +10,12 @@ enum AdminRole {
 
   final String apiValue;
 
+  /// Lecture autorisée par l'API.
+  bool get canReadUsers => this == superAdmin || this == supportAgent;
+  bool get canReadContents => this == superAdmin || this == contentManager;
+  bool get canReadFinance => this == superAdmin || this == financeManager || this == analyst;
+  bool get canReadStats => this != supportAgent;
+
   static AdminRole fromApi(String? value) =>
       AdminRole.values.firstWhere((r) => r.apiValue == value, orElse: () => AdminRole.analyst);
 }

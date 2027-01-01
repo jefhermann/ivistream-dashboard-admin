@@ -23,19 +23,24 @@ class ProducersController extends AsyncNotifier<void> {
       ..invalidate(producerDetailsProvider(id));
   });
 
-  Future<void> addMember({
+  /// Renvoie le lien à transmettre si l'email d'invitation n'est pas parti.
+  Future<String?> addMember({
     required String producerId,
     required String email,
     required ProducerMemberRole role,
     String? firstName,
     String? lastName,
-  }) => _run(() async {
-    final result = await ref
-        .read(producersRepositoryProvider)
-        .addMember(producerId: producerId, email: email, role: role, firstName: firstName, lastName: lastName);
-    result.getOrThrow();
-    ref.invalidate(producerDetailsProvider(producerId));
-  });
+  }) async {
+    String? inviteUrl;
+    await _run(() async {
+      final result = await ref
+          .read(producersRepositoryProvider)
+          .addMember(producerId: producerId, email: email, role: role, firstName: firstName, lastName: lastName);
+      inviteUrl = result.getOrThrow();
+      ref.invalidate(producerDetailsProvider(producerId));
+    });
+    return inviteUrl;
+  }
 
   Future<void> removeMember(String producerId, String memberId) => _run(() async {
     (await ref.read(producersRepositoryProvider).removeMember(producerId, memberId)).getOrThrow();

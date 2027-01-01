@@ -4,6 +4,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:ivistream_dashboard_admin/src/app/theme/theme.dart';
+import 'package:ivistream_dashboard_admin/src/features/auth/auth.dart';
 import 'package:ivistream_dashboard_admin/src/features/dashboard/application/application.dart';
 import 'package:ivistream_dashboard_admin/src/features/dashboard/data/data.dart';
 import 'package:ivistream_dashboard_admin/src/shared/shared.dart';
@@ -15,14 +16,21 @@ class DashboardScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final stats = ref.watch(adminStatsProvider);
+    // L'API réserve chaque bloc à certains rôles.
+    final role = ref.watch(currentAdminProvider)?.role;
+    final canReadStats = role?.canReadStats ?? false;
+    final recent = [
+      if (role?.canReadUsers ?? false) const _RecentUsersCard(),
+      if (role?.canReadContents ?? false) const _RecentContentsCard(),
+    ];
+    final stats = canReadStats ? ref.watch(adminStatsProvider) : null;
 
     Future<void> refresh() async {
       ref
         ..invalidate(adminStatsProvider)
         ..invalidate(recentUsersProvider)
         ..invalidate(recentContentsProvider);
-      await ref.read(adminStatsProvider.future);
+      if (canReadStats) await ref.read(adminStatsProvider.future);
     }
 
     return PageBody(
@@ -33,17 +41,18 @@ class DashboardScreen extends ConsumerWidget {
           subtitle: l10n.dashboardSubtitle,
           actions: [AppButton.secondary(label: l10n.commonRefresh, icon: LucideIcons.refreshCw, onPressed: refresh)],
         ),
-        switch (stats) {
-          AsyncValue(:final value?) => _StatsGrid(stats: value),
-          AsyncValue(:final error?) => ErrorView(
-            error: error,
-            compact: true,
-            onRetry: () => ref.invalidate(adminStatsProvider),
-          ),
-          _ => const LoadingView(),
-        },
-        if (stats.value case final s?) _RatesRow(stats: s),
-        const ResponsiveGrid(minItemWidth: 420, maxColumns: 2, children: [_RecentUsersCard(), _RecentContentsCard()]),
+        if (stats != null)
+          switch (stats) {
+            AsyncValue(:final value?) => _StatsGrid(stats: value),
+            AsyncValue(:final error?) => ErrorView(
+              error: error,
+              compact: true,
+              onRetry: () => ref.invalidate(adminStatsProvider),
+            ),
+            _ => const LoadingView(),
+          },
+        if (stats?.value case final s?) _RatesRow(stats: s),
+        if (recent.isNotEmpty) ResponsiveGrid(minItemWidth: 420, maxColumns: 2, children: recent),
       ],
     );
   }

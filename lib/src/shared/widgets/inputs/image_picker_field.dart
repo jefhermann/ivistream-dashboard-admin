@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:ivistream_dashboard_admin/src/shared/extensions/extensions.dart';
+import 'package:ivistream_dashboard_admin/src/shared/models/image_upload.dart';
 
 /// Sélecteur d'image (poster, bannière, photo…) intégré à un `Form`.
 class ImagePickerField extends StatefulWidget {
@@ -43,6 +44,9 @@ class _ImagePickerFieldState extends State<ImagePickerField> {
       final file = await _picker.pickImage(source: ImageSource.gallery, imageQuality: 85, maxWidth: widget.maxWidth);
       if (file == null) return;
       final bytes = await file.readAsBytes();
+      if (!mounted) return;
+      if (ImageUpload.detectType(bytes) == null) return context.showError(context.l10n.commonImageFormat);
+      if (bytes.length > ImageUpload.maxBytes) return context.showError(context.l10n.commonImageTooLarge);
       setState(() {
         _bytes = bytes;
         _removedRemote = false;

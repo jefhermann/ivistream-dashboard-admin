@@ -39,7 +39,7 @@
   "producersAddMember": "Ajouter un membre",
   "producersMemberLastName": "Nom",
   "producersMemberFirstName": "Prénoms",
-  "producersMemberAdded": "Membre ajouté",
+  "producersMemberAdded": "Invitation envoyée",
   "producersMemberRemoved": "Membre retiré",
   "producersRemoveMember": "Retirer le membre",
   "producersRemoveMemberTitle": "Retirer ce membre ?",
@@ -56,5 +56,16 @@
   "producersRoleManager": "Manager",
   "producersRoleAccountant": "Comptable",
   "producersRoleViewer": "Lecteur",
-  "producersLogoUrl": "URL du logo"
+  "producersLogoUrl": "URL du logo",
+  "producersInviteLinkTitle": "Email non envoyé",
+  "producersInviteLinkMessage": "L'invitation est créée, mais l'email n'est pas parti. Transmettez ce lien à {email} : il ne sera plus affiché.",
+  "@producersInviteLinkMessage": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "producersInviteLinkCopy": "Copier le lien",
+  "producersInviteLinkCopied": "Lien copié"
 }

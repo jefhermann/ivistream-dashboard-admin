@@ -286,6 +286,8 @@
   "navVideoLibrary": "Video library",
   "contentStatusScheduled": "Scheduled",
   "navWithdrawals": "Withdrawals",
+  "commonImageFormat": "Unsupported format: choose a JPEG, PNG or WebP image",
+  "commonImageTooLarge": "Image too large (5 MB maximum)",
   "contentsAccess": "Access",
   "contentsActors": "Actors",
   "contentsAddEpisode": "Add an episode",
@@ -690,7 +692,7 @@
   "producersAddMember": "Add a member",
   "producersMemberLastName": "Last name",
   "producersMemberFirstName": "First name",
-  "producersMemberAdded": "Member added",
+  "producersMemberAdded": "Invitation sent",
   "producersMemberRemoved": "Member removed",
   "producersRemoveMember": "Remove member",
   "producersRemoveMemberTitle": "Remove this member?",
@@ -708,6 +710,17 @@
   "producersRoleAccountant": "Accountant",
   "producersRoleViewer": "Viewer",
   "producersLogoUrl": "Logo URL",
+  "producersInviteLinkTitle": "Email not sent",
+  "producersInviteLinkMessage": "The invitation was created, but the email could not be sent. Share this link with {email}: it will not be shown again.",
+  "@producersInviteLinkMessage": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "producersInviteLinkCopy": "Copy link",
+  "producersInviteLinkCopied": "Link copied",
   "revenuesTitle": "Revenues",
   "revenuesSubtitle": "Turnover, breakdown and producer payouts",
   "revenuesTabOverview": "Overview",
