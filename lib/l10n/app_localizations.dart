@@ -62,7 +62,8 @@ import 'app_localizations_fr.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,7 +71,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -81,15 +83,16 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    ...GlobalMaterialLocalizations.delegates,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('fr')
+    Locale('fr'),
   ];
 
   /// No description provided for @adsSubtitle.
@@ -1279,6 +1282,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Programmé'**
   String get contentStatusScheduled;
+
+  /// No description provided for @navWithdrawals.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retraits'**
+  String get navWithdrawals;
 
   /// No description provided for @contentsAccess.
   ///
@@ -3278,6 +3287,168 @@ abstract class AppLocalizations {
   /// **'{pct} — {amount}'**
   String revenuesPlatformPct(String pct, String amount);
 
+  /// No description provided for @revenuesEstimatedPart.
+  ///
+  /// In fr, this message translates to:
+  /// **'dont {amount} estimés'**
+  String revenuesEstimatedPart(String amount);
+
+  /// No description provided for @revenuesMonthsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois par mois'**
+  String get revenuesMonthsTitle;
+
+  /// No description provided for @revenuesMonthsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un mois terminé doit être figé pour que les producteurs puissent retirer leur part'**
+  String get revenuesMonthsSubtitle;
+
+  /// No description provided for @revenuesColMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois'**
+  String get revenuesColMonth;
+
+  /// No description provided for @revenuesEstimated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Estimé'**
+  String get revenuesEstimated;
+
+  /// No description provided for @revenuesFinalized.
+  ///
+  /// In fr, this message translates to:
+  /// **'Figé'**
+  String get revenuesFinalized;
+
+  /// No description provided for @revenuesMonthDetails.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenus de {month}'**
+  String revenuesMonthDetails(String month);
+
+  /// No description provided for @revenuesMonthUnallocated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abonnements non attribués'**
+  String get revenuesMonthUnallocated;
+
+  /// No description provided for @revenuesMonthUnallocatedHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune minute vue par des abonnés : ce montant reste à la plateforme'**
+  String get revenuesMonthUnallocatedHint;
+
+  /// No description provided for @revenuesMonthLines.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par producteur'**
+  String get revenuesMonthLines;
+
+  /// No description provided for @revenuesMonthNoLines.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune part producteur ce mois-ci'**
+  String get revenuesMonthNoLines;
+
+  /// No description provided for @revenuesMonthFinalizedHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Calcul actuel. Les montants figés sont dans l\'onglet Reversements.'**
+  String get revenuesMonthFinalizedHint;
+
+  /// No description provided for @revenuesFinalize.
+  ///
+  /// In fr, this message translates to:
+  /// **'Figer ce mois'**
+  String get revenuesFinalize;
+
+  /// No description provided for @revenuesRecompute.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recalculer ce mois'**
+  String get revenuesRecompute;
+
+  /// No description provided for @revenuesFinalizeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Figer {month} ?'**
+  String revenuesFinalizeTitle(String month);
+
+  /// No description provided for @revenuesFinalizeSummary.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun reversement ne sera créé} =1{1 reversement sera créé} other{{count} reversements seront créés}}, pour un total de {amount}.'**
+  String revenuesFinalizeSummary(int count, String amount);
+
+  /// No description provided for @revenuesFinalizeKept.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 reversement déjà approuvé, payé ou contesté ne change pas.} other{{count} reversements déjà approuvés, payés ou contestés ne changent pas.}}'**
+  String revenuesFinalizeKept(int count);
+
+  /// No description provided for @revenuesFinalizeRemoved.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 ancien reversement sera supprimé.} other{{count} anciens reversements seront supprimés.}}'**
+  String revenuesFinalizeRemoved(int count);
+
+  /// No description provided for @revenuesFinalizeEffect.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ces montants deviennent retirables par les producteurs.'**
+  String get revenuesFinalizeEffect;
+
+  /// No description provided for @revenuesFinalizeDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reversements calculés'**
+  String get revenuesFinalizeDone;
+
+  /// No description provided for @revenuesColEstimated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dont estimé'**
+  String get revenuesColEstimated;
+
+  /// No description provided for @revenuesColSharePct.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taux plateforme'**
+  String get revenuesColSharePct;
+
+  /// No description provided for @revenuesShareEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le taux plateforme'**
+  String get revenuesShareEdit;
+
+  /// No description provided for @revenuesShareHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'S\'applique aux mois pas encore figés'**
+  String get revenuesShareHint;
+
+  /// No description provided for @revenuesShareLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Part gardée par la plateforme (%)'**
+  String get revenuesShareLabel;
+
+  /// No description provided for @revenuesShareInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nombre entre 0 et 100'**
+  String get revenuesShareInvalid;
+
+  /// No description provided for @revenuesPayWarning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Attention : ce montant reste dans le solde retirable du producteur. Si vous l\'avez payé hors de l\'application, il pourra encore le retirer. Préférez l\'écran Retraits.'**
+  String get revenuesPayWarning;
+
   /// No description provided for @teamTitle.
   ///
   /// In fr, this message translates to:
@@ -3703,9 +3874,495 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Aucun abonnement actif'**
   String get usersNoSubscription;
+
+  /// No description provided for @withdrawalsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demandes des producteurs et transferts Mobile Money'**
+  String get withdrawalsSubtitle;
+
+  /// No description provided for @withdrawalsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun retrait ne correspond à ces filtres'**
+  String get withdrawalsEmpty;
+
+  /// No description provided for @withdrawalsProducer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Producteur'**
+  String get withdrawalsProducer;
+
+  /// No description provided for @withdrawalsAmountLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant'**
+  String get withdrawalsAmountLabel;
+
+  /// No description provided for @withdrawalsAmount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant ({currency})'**
+  String withdrawalsAmount(String currency);
+
+  /// No description provided for @withdrawalsAmountRange.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entre {min} et {max}'**
+  String withdrawalsAmountRange(String min, String max);
+
+  /// No description provided for @withdrawalsAmountInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant entier, entre le minimum et le solde disponible'**
+  String get withdrawalsAmountInvalid;
+
+  /// No description provided for @withdrawalsAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte de réception'**
+  String get withdrawalsAccount;
+
+  /// No description provided for @withdrawalsAccountHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte Mobile Money du producteur'**
+  String get withdrawalsAccountHint;
+
+  /// No description provided for @withdrawalsEditAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le compte de réception'**
+  String get withdrawalsEditAccount;
+
+  /// No description provided for @withdrawalsNoAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non renseigné'**
+  String get withdrawalsNoAccount;
+
+  /// No description provided for @withdrawalsAccountRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renseignez le compte de réception du producteur avant de lui verser de l\'argent.'**
+  String get withdrawalsAccountRequired;
+
+  /// No description provided for @withdrawalsTooLow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde disponible insuffisant : le minimum est de {min}. Seuls les mois figés sont retirables.'**
+  String withdrawalsTooLow(String min);
+
+  /// No description provided for @withdrawalsMethod.
+  ///
+  /// In fr, this message translates to:
+  /// **'Opérateur'**
+  String get withdrawalsMethod;
+
+  /// No description provided for @withdrawalsPhoneInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Format international attendu, ex. +2250700000101'**
+  String get withdrawalsPhoneInvalid;
+
+  /// No description provided for @withdrawalsHolder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du titulaire (optionnel)'**
+  String get withdrawalsHolder;
+
+  /// No description provided for @withdrawalsHolderInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'2 caractères minimum'**
+  String get withdrawalsHolderInvalid;
+
+  /// No description provided for @withdrawalsAvailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Disponible'**
+  String get withdrawalsAvailable;
+
+  /// No description provided for @withdrawalsCredited.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parts des mois figés'**
+  String get withdrawalsCredited;
+
+  /// No description provided for @withdrawalsReserved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retraits en cours'**
+  String get withdrawalsReserved;
+
+  /// No description provided for @withdrawalsWithdrawn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déjà versé'**
+  String get withdrawalsWithdrawn;
+
+  /// No description provided for @withdrawalsDirect.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reversement direct'**
+  String get withdrawalsDirect;
+
+  /// No description provided for @withdrawalsDirectHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans demande du producteur : l\'argent part aussitôt'**
+  String get withdrawalsDirectHint;
+
+  /// No description provided for @withdrawalsNoteOptional.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note (optionnel)'**
+  String get withdrawalsNoteOptional;
+
+  /// No description provided for @withdrawalsNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note'**
+  String get withdrawalsNote;
+
+  /// No description provided for @withdrawalsSendTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer l\'argent ?'**
+  String get withdrawalsSendTitle;
+
+  /// No description provided for @withdrawalsSendMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} seront envoyés à {name} sur {method} {phone}. Un transfert parti ne peut plus être annulé.'**
+  String withdrawalsSendMessage(
+    String amount,
+    String name,
+    String method,
+    String phone,
+  );
+
+  /// No description provided for @withdrawalsSendNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer'**
+  String get withdrawalsSendNow;
+
+  /// No description provided for @withdrawalsTheProducer.
+  ///
+  /// In fr, this message translates to:
+  /// **'ce producteur'**
+  String get withdrawalsTheProducer;
+
+  /// No description provided for @withdrawalsApproveTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider et envoyer l\'argent ?'**
+  String get withdrawalsApproveTitle;
+
+  /// No description provided for @withdrawalsResendTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Relancer le transfert ?'**
+  String get withdrawalsResendTitle;
+
+  /// No description provided for @withdrawalsApprove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider et envoyer'**
+  String get withdrawalsApprove;
+
+  /// No description provided for @withdrawalsResend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Relancer l\'envoi'**
+  String get withdrawalsResend;
+
+  /// No description provided for @withdrawalsReject.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser'**
+  String get withdrawalsReject;
+
+  /// No description provided for @withdrawalsRefresh.
+  ///
+  /// In fr, this message translates to:
+  /// **'Relever l\'état'**
+  String get withdrawalsRefresh;
+
+  /// No description provided for @withdrawalsResolve.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résoudre manuellement'**
+  String get withdrawalsResolve;
+
+  /// No description provided for @withdrawalsCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler le retrait'**
+  String get withdrawalsCancel;
+
+  /// No description provided for @withdrawalsSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Transfert envoyé, en attente de confirmation de l\'opérateur'**
+  String get withdrawalsSent;
+
+  /// No description provided for @withdrawalsReceived.
+  ///
+  /// In fr, this message translates to:
+  /// **'Transfert reçu par le producteur'**
+  String get withdrawalsReceived;
+
+  /// No description provided for @withdrawalsSendFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le transfert n\'a pas abouti : {reason}'**
+  String withdrawalsSendFailed(String reason);
+
+  /// No description provided for @withdrawalsRejected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande refusée'**
+  String get withdrawalsRejected;
+
+  /// No description provided for @withdrawalsCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retrait annulé, montant rendu au solde'**
+  String get withdrawalsCancelled;
+
+  /// No description provided for @withdrawalsResolved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retrait résolu'**
+  String get withdrawalsResolved;
+
+  /// No description provided for @withdrawalsUncertain.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'issue du dernier envoi est inconnue : l\'argent est peut-être parti. Vérifiez chez le fournisseur, puis résolvez manuellement.'**
+  String get withdrawalsUncertain;
+
+  /// No description provided for @withdrawalsUnknownTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse du serveur non reçue'**
+  String get withdrawalsUnknownTitle;
+
+  /// No description provided for @withdrawalsUnknownMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le reversement a peut-être été créé et envoyé. Vérifiez la liste des retraits avant de recommencer, sinon le producteur pourrait être payé deux fois.'**
+  String get withdrawalsUnknownMessage;
+
+  /// No description provided for @withdrawalsCancelTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler ce retrait ?'**
+  String get withdrawalsCancelTitle;
+
+  /// No description provided for @withdrawalsCancelMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le montant sera rendu au solde du producteur.'**
+  String get withdrawalsCancelMessage;
+
+  /// No description provided for @withdrawalsRejectTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser la demande'**
+  String get withdrawalsRejectTitle;
+
+  /// No description provided for @withdrawalsRejectHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le montant est rendu au solde du producteur'**
+  String get withdrawalsRejectHint;
+
+  /// No description provided for @withdrawalsReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Motif du refus'**
+  String get withdrawalsReason;
+
+  /// No description provided for @withdrawalsTextTooShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'3 caractères minimum'**
+  String get withdrawalsTextTooShort;
+
+  /// No description provided for @withdrawalsResolveHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Après vérification chez le fournisseur de paiement'**
+  String get withdrawalsResolveHint;
+
+  /// No description provided for @withdrawalsOutcome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résultat constaté'**
+  String get withdrawalsOutcome;
+
+  /// No description provided for @withdrawalsOutcomeSucceeded.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'argent a été reçu'**
+  String get withdrawalsOutcomeSucceeded;
+
+  /// No description provided for @withdrawalsOutcomeFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'argent n\'est pas parti'**
+  String get withdrawalsOutcomeFailed;
+
+  /// No description provided for @withdrawalsOutcomeFailedHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le montant redeviendra disponible : si l\'argent était en fait parti, le producteur pourrait être payé deux fois.'**
+  String get withdrawalsOutcomeFailedHint;
+
+  /// No description provided for @withdrawalsComment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce qui a été vérifié'**
+  String get withdrawalsComment;
+
+  /// No description provided for @withdrawalsReferenceOptional.
+  ///
+  /// In fr, this message translates to:
+  /// **'Référence opérateur (optionnel)'**
+  String get withdrawalsReferenceOptional;
+
+  /// No description provided for @withdrawalsReference.
+  ///
+  /// In fr, this message translates to:
+  /// **'Référence opérateur'**
+  String get withdrawalsReference;
+
+  /// No description provided for @withdrawalsDetailsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retrait — {producer}'**
+  String withdrawalsDetailsTitle(String producer);
+
+  /// No description provided for @withdrawalsFee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Frais (plateforme)'**
+  String get withdrawalsFee;
+
+  /// No description provided for @withdrawalsOrigin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Origine'**
+  String get withdrawalsOrigin;
+
+  /// No description provided for @withdrawalsByAdmin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reversement direct'**
+  String get withdrawalsByAdmin;
+
+  /// No description provided for @withdrawalsByProducer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande du producteur'**
+  String get withdrawalsByProducer;
+
+  /// No description provided for @withdrawalsRequestedAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créé le'**
+  String get withdrawalsRequestedAt;
+
+  /// No description provided for @withdrawalsReviewedAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Traité le'**
+  String get withdrawalsReviewedAt;
+
+  /// No description provided for @withdrawalsSentAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyé le'**
+  String get withdrawalsSentAt;
+
+  /// No description provided for @withdrawalsCompletedAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminé le'**
+  String get withdrawalsCompletedAt;
+
+  /// No description provided for @withdrawalsProvider.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fournisseur'**
+  String get withdrawalsProvider;
+
+  /// No description provided for @withdrawalsLastMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernier message'**
+  String get withdrawalsLastMessage;
+
+  /// No description provided for @withdrawalsProviderBalance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde du compte de transferts ({provider}) : {balance}'**
+  String withdrawalsProviderBalance(String provider, String balance);
+
+  /// No description provided for @withdrawalsProviderUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde du compte de transferts indisponible : {reason}'**
+  String withdrawalsProviderUnavailable(String reason);
+
+  /// No description provided for @withdrawalsStatusRequested.
+  ///
+  /// In fr, this message translates to:
+  /// **'À valider'**
+  String get withdrawalsStatusRequested;
+
+  /// No description provided for @withdrawalsStatusApproved.
+  ///
+  /// In fr, this message translates to:
+  /// **'À envoyer'**
+  String get withdrawalsStatusApproved;
+
+  /// No description provided for @withdrawalsStatusProcessing.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours'**
+  String get withdrawalsStatusProcessing;
+
+  /// No description provided for @withdrawalsStatusSucceeded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Versé'**
+  String get withdrawalsStatusSucceeded;
+
+  /// No description provided for @withdrawalsStatusFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échoué'**
+  String get withdrawalsStatusFailed;
+
+  /// No description provided for @withdrawalsStatusRejected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refusé'**
+  String get withdrawalsStatusRejected;
+
+  /// No description provided for @withdrawalsStatusCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annulé'**
+  String get withdrawalsStatusCancelled;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -3714,25 +4371,26 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'fr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'fr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
-
-
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en': return AppLocalizationsEn();
-    case 'fr': return AppLocalizationsFr();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'fr':
+      return AppLocalizationsFr();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
+    'that was used.',
   );
 }

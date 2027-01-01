@@ -1,0 +1,153 @@
+{
+  "withdrawalsSubtitle": "Producer requests and Mobile Money transfers",
+  "withdrawalsEmpty": "No withdrawal matches these filters",
+  "withdrawalsProducer": "Producer",
+  "withdrawalsAmountLabel": "Amount",
+  "withdrawalsAmount": "Amount ({currency})",
+  "@withdrawalsAmount": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawalsAmountRange": "Between {min} and {max}",
+  "@withdrawalsAmountRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawalsAmountInvalid": "Whole amount, between the minimum and the available balance",
+  "withdrawalsAccount": "Receiving account",
+  "withdrawalsAccountHint": "Producer's Mobile Money account",
+  "withdrawalsEditAccount": "Edit receiving account",
+  "withdrawalsNoAccount": "Not set",
+  "withdrawalsAccountRequired": "Set the producer's receiving account before sending money.",
+  "withdrawalsTooLow": "Available balance too low: the minimum is {min}. Only finalized months can be withdrawn.",
+  "@withdrawalsTooLow": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawalsMethod": "Operator",
+  "withdrawalsPhoneInvalid": "International format expected, e.g. +2250700000101",
+  "withdrawalsHolder": "Account holder (optional)",
+  "withdrawalsHolderInvalid": "At least 2 characters",
+  "withdrawalsAvailable": "Available",
+  "withdrawalsCredited": "Finalized months",
+  "withdrawalsReserved": "Pending withdrawals",
+  "withdrawalsWithdrawn": "Already paid out",
+  "withdrawalsDirect": "Direct payout",
+  "withdrawalsDirectHint": "Without a producer request: money is sent immediately",
+  "withdrawalsNoteOptional": "Note (optional)",
+  "withdrawalsNote": "Note",
+  "withdrawalsSendTitle": "Send the money?",
+  "withdrawalsSendMessage": "{amount} will be sent to {name} on {method} {phone}. A transfer cannot be cancelled once sent.",
+  "@withdrawalsSendMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "method": {
+        "type": "String"
+      },
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawalsSendNow": "Send",
+  "withdrawalsTheProducer": "this producer",
+  "withdrawalsApproveTitle": "Approve and send the money?",
+  "withdrawalsResendTitle": "Retry the transfer?",
+  "withdrawalsApprove": "Approve and send",
+  "withdrawalsResend": "Retry sending",
+  "withdrawalsReject": "Reject",
+  "withdrawalsRefresh": "Check status",
+  "withdrawalsResolve": "Resolve manually",
+  "withdrawalsCancel": "Cancel withdrawal",
+  "withdrawalsSent": "Transfer sent, awaiting operator confirmation",
+  "withdrawalsReceived": "Transfer received by the producer",
+  "withdrawalsSendFailed": "The transfer did not go through: {reason}",
+  "@withdrawalsSendFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawalsRejected": "Request rejected",
+  "withdrawalsCancelled": "Withdrawal cancelled, amount returned to the balance",
+  "withdrawalsResolved": "Withdrawal resolved",
+  "withdrawalsUncertain": "The outcome of the last attempt is unknown: the money may have been sent. Check with the provider, then resolve manually.",
+  "withdrawalsUnknownTitle": "No response from the server",
+  "withdrawalsUnknownMessage": "The payout may have been created and sent. Check the withdrawals list before trying again, otherwise the producer could be paid twice.",
+  "withdrawalsCancelTitle": "Cancel this withdrawal?",
+  "withdrawalsCancelMessage": "The amount will be returned to the producer's balance.",
+  "withdrawalsRejectTitle": "Reject the request",
+  "withdrawalsRejectHint": "The amount is returned to the producer's balance",
+  "withdrawalsReason": "Rejection reason",
+  "withdrawalsTextTooShort": "At least 3 characters",
+  "withdrawalsResolveHint": "After checking with the payment provider",
+  "withdrawalsOutcome": "Observed outcome",
+  "withdrawalsOutcomeSucceeded": "The money was received",
+  "withdrawalsOutcomeFailed": "The money was not sent",
+  "withdrawalsOutcomeFailedHint": "The amount will become available again: if the money had in fact been sent, the producer could be paid twice.",
+  "withdrawalsComment": "What was checked",
+  "withdrawalsReferenceOptional": "Operator reference (optional)",
+  "withdrawalsReference": "Operator reference",
+  "withdrawalsDetailsTitle": "Withdrawal — {producer}",
+  "@withdrawalsDetailsTitle": {
+    "placeholders": {
+      "producer": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawalsFee": "Fees (platform)",
+  "withdrawalsOrigin": "Origin",
+  "withdrawalsByAdmin": "Direct payout",
+  "withdrawalsByProducer": "Producer request",
+  "withdrawalsRequestedAt": "Created on",
+  "withdrawalsReviewedAt": "Reviewed on",
+  "withdrawalsSentAt": "Sent on",
+  "withdrawalsCompletedAt": "Completed on",
+  "withdrawalsProvider": "Provider",
+  "withdrawalsLastMessage": "Last message",
+  "withdrawalsProviderBalance": "Transfer account balance ({provider}): {balance}",
+  "@withdrawalsProviderBalance": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "balance": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawalsProviderUnavailable": "Transfer account balance unavailable: {reason}",
+  "@withdrawalsProviderUnavailable": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawalsStatusRequested": "To review",
+  "withdrawalsStatusApproved": "To send",
+  "withdrawalsStatusProcessing": "Processing",
+  "withdrawalsStatusSucceeded": "Paid",
+  "withdrawalsStatusFailed": "Failed",
+  "withdrawalsStatusRejected": "Rejected",
+  "withdrawalsStatusCancelled": "Cancelled"
+}

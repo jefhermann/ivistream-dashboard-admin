@@ -11,3 +11,4 @@ export 'producers/producers.dart';
 export 'revenues/revenues.dart';
 export 'team/team.dart';
 export 'users/users.dart';
+export 'withdrawals/withdrawals.dart';

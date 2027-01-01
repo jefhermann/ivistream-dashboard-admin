@@ -21,6 +21,24 @@ final FutureProvider<List<ProducerRevenueModel>> producerRevenuesProvider =
       (ref) async => (await ref.watch(revenuesRepositoryProvider).getProducerRevenues()).getOrThrow(),
     );
 
+final FutureProviderFamily<MonthRevenueModel, String> monthRevenueProvider = FutureProvider.autoDispose
+    .family<MonthRevenueModel, String>(
+      (ref, month) async => (await ref.watch(revenuesRepositoryProvider).getMonth(month)).getOrThrow(),
+    );
+
+/// Producteurs ayant des revenus, filtrés par nom. L'API refuse la liste
+/// générale des producteurs (`/admin/producers`) au responsable financier.
+final FutureProviderFamily<List<ProducerRevenueModel>, String> revenueProducerSearchProvider = FutureProvider
+    .autoDispose
+    .family<List<ProducerRevenueModel>, String>((ref, query) async {
+      final q = query.trim().toLowerCase();
+      final producers = await ref.watch(producerRevenuesProvider.future);
+      return [
+        for (final p in producers)
+          if ((p.producerName ?? '').toLowerCase().contains(q)) p,
+      ];
+    });
+
 /// Filtres de la liste des reversements.
 @immutable
 class PayoutsFilter {

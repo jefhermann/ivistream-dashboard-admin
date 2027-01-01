@@ -10,6 +10,7 @@ class RevenueOverviewModel {
     this.monthly = const [],
     this.pendingPayoutsCount = 0,
     this.pendingPayoutsAmount = 0,
+    this.estimatedProducerAmount = 0,
     this.currency = 'XOF',
   });
 
@@ -27,6 +28,7 @@ class RevenueOverviewModel {
         .toList(),
     pendingPayoutsCount: (json['pending_payouts_count'] as num?)?.toInt() ?? 0,
     pendingPayoutsAmount: _double(json['pending_payouts_amount']),
+    estimatedProducerAmount: _double(json['estimated_producer_amount']),
     currency: json['currency']?.toString() ?? 'XOF',
   );
 
@@ -39,6 +41,9 @@ class RevenueOverviewModel {
   final List<MonthlyRevenueModel> monthly;
   final int pendingPayoutsCount;
   final double pendingPayoutsAmount;
+
+  /// Part producteurs des mois pas encore figés (incluse dans [totalProducer]).
+  final double estimatedProducerAmount;
   final String currency;
 
   Map<String, dynamic> toJson() => {
@@ -49,6 +54,7 @@ class RevenueOverviewModel {
     'monthly': monthly.map((m) => m.toJson()).toList(),
     'pending_payouts_count': pendingPayoutsCount,
     'pending_payouts_amount': pendingPayoutsAmount,
+    'estimated_producer_amount': estimatedProducerAmount,
     'currency': currency,
   };
 
@@ -60,6 +66,7 @@ class RevenueOverviewModel {
     monthly: monthly,
     pendingPayoutsCount: pendingPayoutsCount,
     pendingPayoutsAmount: pendingPayoutsAmount,
+    estimatedProducerAmount: estimatedProducerAmount,
     currency: currency ?? this.currency,
   );
 }
@@ -90,6 +97,9 @@ class MonthlyRevenueModel {
     this.subscription = 0,
     this.rental = 0,
     this.advertising = 0,
+    this.producerAmount = 0,
+    this.platformAmount = 0,
+    this.isEstimated = false,
   });
 
   factory MonthlyRevenueModel.fromJson(Map<String, dynamic> json) => MonthlyRevenueModel(
@@ -98,6 +108,9 @@ class MonthlyRevenueModel {
     subscription: _double(json['subscription']),
     rental: _double(json['rental']),
     advertising: _double(json['advertising']),
+    producerAmount: _double(json['producer_amount']),
+    platformAmount: _double(json['platform_amount']),
+    isEstimated: json['estimated'] as bool? ?? false,
   );
 
   /// Format `YYYY-MM`.
@@ -106,6 +119,11 @@ class MonthlyRevenueModel {
   final double subscription;
   final double rental;
   final double advertising;
+  final double producerAmount;
+  final double platformAmount;
+
+  /// Mois pas encore figé : les parts peuvent changer.
+  final bool isEstimated;
 
   Map<String, dynamic> toJson() => {
     'month': month,
@@ -113,6 +131,9 @@ class MonthlyRevenueModel {
     'subscription': subscription,
     'rental': rental,
     'advertising': advertising,
+    'producer_amount': producerAmount,
+    'platform_amount': platformAmount,
+    'estimated': isEstimated,
   };
 
   MonthlyRevenueModel copyWith({double? gross}) => MonthlyRevenueModel(
@@ -121,5 +142,8 @@ class MonthlyRevenueModel {
     subscription: subscription,
     rental: rental,
     advertising: advertising,
+    producerAmount: producerAmount,
+    platformAmount: platformAmount,
+    isEstimated: isEstimated,
   );
 }

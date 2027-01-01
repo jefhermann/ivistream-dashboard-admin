@@ -16,6 +16,17 @@ abstract class RevenuesApi {
   @GET('/admin/revenues/producers')
   Future<DataResponse<ProducerRevenueModel>> getProducerRevenues();
 
+  /// Calcul à la volée, rien n'est écrit.
+  @GET('/admin/revenues/months/{month}')
+  Future<DataResponse<MonthRevenueModel>> getMonth(@Path('month') String month);
+
+  /// Fige (ou simule avec `dryRun`) les reversements d'un mois terminé.
+  @POST('/admin/revenues/payouts/compute')
+  Future<DataResponse<PayoutComputationModel>> computePayouts(@Body() Map<String, dynamic> body);
+
+  @PUT('/admin/revenues/producers/{id}/share')
+  Future<DataResponse<Object?>> setPlatformShare(@Path('id') String producerId, @Body() Map<String, dynamic> body);
+
   @GET('/admin/revenues/payouts')
   Future<DataResponse<PayoutModel>> getPayouts({
     @Query('page') required int page,

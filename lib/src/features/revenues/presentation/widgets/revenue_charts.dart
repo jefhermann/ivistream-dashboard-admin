@@ -17,15 +17,14 @@ class MonthlyRevenueChart extends StatelessWidget {
 
   double _value(MonthlyRevenueModel m, String source) => switch (source) {
     'subscription' => m.subscription,
-    'rental' => m.rental,
-    _ => m.advertising,
+    _ => m.rental,
   };
 
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
     final l10n = context.l10n;
-    final maxY = monthly.fold<double>(0, (acc, m) => math.max(acc, m.subscription + m.rental + m.advertising));
+    final maxY = monthly.fold<double>(0, (acc, m) => math.max(acc, m.subscription + m.rental));
     final top = maxY <= 0 ? 1.0 : maxY * 1.15;
     final labelStyle = context.textTheme.labelSmall?.copyWith(color: palette.textMuted);
 

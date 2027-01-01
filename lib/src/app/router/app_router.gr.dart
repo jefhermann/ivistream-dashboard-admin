@@ -10,7 +10,7 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
-import 'package:auto_route/auto_route.dart' as _i20;
+import 'package:auto_route/auto_route.dart' as _i21;
 import 'package:ivistream_dashboard_admin/src/features/ads/presentation/screens/ads_screen.dart'
     as _i3;
 import 'package:ivistream_dashboard_admin/src/features/auth/presentation/screens/auth_screen.dart'
@@ -49,17 +49,19 @@ import 'package:ivistream_dashboard_admin/src/features/team/presentation/screens
     as _i2;
 import 'package:ivistream_dashboard_admin/src/features/users/presentation/screens/users_screen.dart'
     as _i18;
-import 'package:material_ui/material_ui.dart' as _i21;
+import 'package:ivistream_dashboard_admin/src/features/withdrawals/presentation/screens/withdrawals_screen.dart'
+    as _i20;
+import 'package:material_ui/material_ui.dart' as _i22;
 
 /// generated route for
 /// [_i1.AddContentScreen]
-class AddContentRoute extends _i20.PageRouteInfo<void> {
-  const AddContentRoute({List<_i20.PageRouteInfo>? children})
+class AddContentRoute extends _i21.PageRouteInfo<void> {
+  const AddContentRoute({List<_i21.PageRouteInfo>? children})
     : super(AddContentRoute.name, initialChildren: children);
 
   static const String name = 'AddContentRoute';
 
-  static _i20.PageInfo page = _i20.PageInfo(
+  static _i21.PageInfo page = _i21.PageInfo(
     name,
     builder: (data) {
       return const _i1.AddContentScreen();
@@ -69,13 +71,13 @@ class AddContentRoute extends _i20.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i2.AdminTeamScreen]
-class AdminTeamRoute extends _i20.PageRouteInfo<void> {
-  const AdminTeamRoute({List<_i20.PageRouteInfo>? children})
+class AdminTeamRoute extends _i21.PageRouteInfo<void> {
+  const AdminTeamRoute({List<_i21.PageRouteInfo>? children})
     : super(AdminTeamRoute.name, initialChildren: children);
 
   static const String name = 'AdminTeamRoute';
 
-  static _i20.PageInfo page = _i20.PageInfo(
+  static _i21.PageInfo page = _i21.PageInfo(
     name,
     builder: (data) {
       return const _i2.AdminTeamScreen();
@@ -85,13 +87,13 @@ class AdminTeamRoute extends _i20.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i3.AdsScreen]
-class AdsRoute extends _i20.PageRouteInfo<void> {
-  const AdsRoute({List<_i20.PageRouteInfo>? children})
+class AdsRoute extends _i21.PageRouteInfo<void> {
+  const AdsRoute({List<_i21.PageRouteInfo>? children})
     : super(AdsRoute.name, initialChildren: children);
 
   static const String name = 'AdsRoute';
 
-  static _i20.PageInfo page = _i20.PageInfo(
+  static _i21.PageInfo page = _i21.PageInfo(
     name,
     builder: (data) {
       return const _i3.AdsScreen();
@@ -101,13 +103,13 @@ class AdsRoute extends _i20.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i4.AuthScreen]
-class AuthRoute extends _i20.PageRouteInfo<void> {
-  const AuthRoute({List<_i20.PageRouteInfo>? children})
+class AuthRoute extends _i21.PageRouteInfo<void> {
+  const AuthRoute({List<_i21.PageRouteInfo>? children})
     : super(AuthRoute.name, initialChildren: children);
 
   static const String name = 'AuthRoute';
 
-  static _i20.PageInfo page = _i20.PageInfo(
+  static _i21.PageInfo page = _i21.PageInfo(
     name,
     builder: (data) {
       return const _i4.AuthScreen();
@@ -117,11 +119,11 @@ class AuthRoute extends _i20.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i5.ContentDetailScreen]
-class ContentDetailRoute extends _i20.PageRouteInfo<ContentDetailRouteArgs> {
+class ContentDetailRoute extends _i21.PageRouteInfo<ContentDetailRouteArgs> {
   ContentDetailRoute({
     required String contentId,
-    _i21.Key? key,
-    List<_i20.PageRouteInfo>? children,
+    _i22.Key? key,
+    List<_i21.PageRouteInfo>? children,
   }) : super(
          ContentDetailRoute.name,
          args: ContentDetailRouteArgs(contentId: contentId, key: key),
@@ -131,7 +133,7 @@ class ContentDetailRoute extends _i20.PageRouteInfo<ContentDetailRouteArgs> {
 
   static const String name = 'ContentDetailRoute';
 
-  static _i20.PageInfo page = _i20.PageInfo(
+  static _i21.PageInfo page = _i21.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -150,7 +152,7 @@ class ContentDetailRouteArgs {
 
   final String contentId;
 
-  final _i21.Key? key;
+  final _i22.Key? key;
 
   @override
   String toString() {
@@ -170,13 +172,13 @@ class ContentDetailRouteArgs {
 
 /// generated route for
 /// [_i6.ContentGenderScreen]
-class ContentGenderRoute extends _i20.PageRouteInfo<void> {
-  const ContentGenderRoute({List<_i20.PageRouteInfo>? children})
+class ContentGenderRoute extends _i21.PageRouteInfo<void> {
+  const ContentGenderRoute({List<_i21.PageRouteInfo>? children})
     : super(ContentGenderRoute.name, initialChildren: children);
 
   static const String name = 'ContentGenderRoute';
 
-  static _i20.PageInfo page = _i20.PageInfo(
+  static _i21.PageInfo page = _i21.PageInfo(
     name,
     builder: (data) {
       return const _i6.ContentGenderScreen();
@@ -186,13 +188,13 @@ class ContentGenderRoute extends _i20.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i7.ContentsScreen]
-class ContentsRoute extends _i20.PageRouteInfo<void> {
-  const ContentsRoute({List<_i20.PageRouteInfo>? children})
+class ContentsRoute extends _i21.PageRouteInfo<void> {
+  const ContentsRoute({List<_i21.PageRouteInfo>? children})
     : super(ContentsRoute.name, initialChildren: children);
 
   static const String name = 'ContentsRoute';
 
-  static _i20.PageInfo page = _i20.PageInfo(
+  static _i21.PageInfo page = _i21.PageInfo(
     name,
     builder: (data) {
       return const _i7.ContentsScreen();
@@ -202,13 +204,13 @@ class ContentsRoute extends _i20.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i8.ContentsShellScreen]
-class ContentsShellRoute extends _i20.PageRouteInfo<void> {
-  const ContentsShellRoute({List<_i20.PageRouteInfo>? children})
+class ContentsShellRoute extends _i21.PageRouteInfo<void> {
+  const ContentsShellRoute({List<_i21.PageRouteInfo>? children})
     : super(ContentsShellRoute.name, initialChildren: children);
 
   static const String name = 'ContentsShellRoute';
 
-  static _i20.PageInfo page = _i20.PageInfo(
+  static _i21.PageInfo page = _i21.PageInfo(
     name,
     builder: (data) {
       return const _i8.ContentsShellScreen();
@@ -218,13 +220,13 @@ class ContentsShellRoute extends _i20.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i9.CountryScreen]
-class CountryRoute extends _i20.PageRouteInfo<void> {
-  const CountryRoute({List<_i20.PageRouteInfo>? children})
+class CountryRoute extends _i21.PageRouteInfo<void> {
+  const CountryRoute({List<_i21.PageRouteInfo>? children})
     : super(CountryRoute.name, initialChildren: children);
 
   static const String name = 'CountryRoute';
 
-  static _i20.PageInfo page = _i20.PageInfo(
+  static _i21.PageInfo page = _i21.PageInfo(
     name,
     builder: (data) {
       return const _i9.CountryScreen();
@@ -234,13 +236,13 @@ class CountryRoute extends _i20.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i10.DashboardScreen]
-class DashboardRoute extends _i20.PageRouteInfo<void> {
-  const DashboardRoute({List<_i20.PageRouteInfo>? children})
+class DashboardRoute extends _i21.PageRouteInfo<void> {
+  const DashboardRoute({List<_i21.PageRouteInfo>? children})
     : super(DashboardRoute.name, initialChildren: children);
 
   static const String name = 'DashboardRoute';
 
-  static _i20.PageInfo page = _i20.PageInfo(
+  static _i21.PageInfo page = _i21.PageInfo(
     name,
     builder: (data) {
       return const _i10.DashboardScreen();
@@ -250,13 +252,13 @@ class DashboardRoute extends _i20.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i11.DashboardShellScreen]
-class DashboardShellRoute extends _i20.PageRouteInfo<void> {
-  const DashboardShellRoute({List<_i20.PageRouteInfo>? children})
+class DashboardShellRoute extends _i21.PageRouteInfo<void> {
+  const DashboardShellRoute({List<_i21.PageRouteInfo>? children})
     : super(DashboardShellRoute.name, initialChildren: children);
 
   static const String name = 'DashboardShellRoute';
 
-  static _i20.PageInfo page = _i20.PageInfo(
+  static _i21.PageInfo page = _i21.PageInfo(
     name,
     builder: (data) {
       return const _i11.DashboardShellScreen();
@@ -266,11 +268,11 @@ class DashboardShellRoute extends _i20.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i12.EditContentScreen]
-class EditContentRoute extends _i20.PageRouteInfo<EditContentRouteArgs> {
+class EditContentRoute extends _i21.PageRouteInfo<EditContentRouteArgs> {
   EditContentRoute({
     required String contentId,
-    _i21.Key? key,
-    List<_i20.PageRouteInfo>? children,
+    _i22.Key? key,
+    List<_i21.PageRouteInfo>? children,
   }) : super(
          EditContentRoute.name,
          args: EditContentRouteArgs(contentId: contentId, key: key),
@@ -280,7 +282,7 @@ class EditContentRoute extends _i20.PageRouteInfo<EditContentRouteArgs> {
 
   static const String name = 'EditContentRoute';
 
-  static _i20.PageInfo page = _i20.PageInfo(
+  static _i21.PageInfo page = _i21.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -298,7 +300,7 @@ class EditContentRouteArgs {
 
   final String contentId;
 
-  final _i21.Key? key;
+  final _i22.Key? key;
 
   @override
   String toString() {
@@ -318,13 +320,13 @@ class EditContentRouteArgs {
 
 /// generated route for
 /// [_i13.FeaturedScreen]
-class FeaturedRoute extends _i20.PageRouteInfo<void> {
-  const FeaturedRoute({List<_i20.PageRouteInfo>? children})
+class FeaturedRoute extends _i21.PageRouteInfo<void> {
+  const FeaturedRoute({List<_i21.PageRouteInfo>? children})
     : super(FeaturedRoute.name, initialChildren: children);
 
   static const String name = 'FeaturedRoute';
 
-  static _i20.PageInfo page = _i20.PageInfo(
+  static _i21.PageInfo page = _i21.PageInfo(
     name,
     builder: (data) {
       return const _i13.FeaturedScreen();
@@ -334,13 +336,13 @@ class FeaturedRoute extends _i20.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i14.PersonScreen]
-class PersonRoute extends _i20.PageRouteInfo<void> {
-  const PersonRoute({List<_i20.PageRouteInfo>? children})
+class PersonRoute extends _i21.PageRouteInfo<void> {
+  const PersonRoute({List<_i21.PageRouteInfo>? children})
     : super(PersonRoute.name, initialChildren: children);
 
   static const String name = 'PersonRoute';
 
-  static _i20.PageInfo page = _i20.PageInfo(
+  static _i21.PageInfo page = _i21.PageInfo(
     name,
     builder: (data) {
       return const _i14.PersonScreen();
@@ -350,13 +352,13 @@ class PersonRoute extends _i20.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i15.PlansScreen]
-class PlansRoute extends _i20.PageRouteInfo<void> {
-  const PlansRoute({List<_i20.PageRouteInfo>? children})
+class PlansRoute extends _i21.PageRouteInfo<void> {
+  const PlansRoute({List<_i21.PageRouteInfo>? children})
     : super(PlansRoute.name, initialChildren: children);
 
   static const String name = 'PlansRoute';
 
-  static _i20.PageInfo page = _i20.PageInfo(
+  static _i21.PageInfo page = _i21.PageInfo(
     name,
     builder: (data) {
       return const _i15.PlansScreen();
@@ -366,13 +368,13 @@ class PlansRoute extends _i20.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i16.ProducersScreen]
-class ProducersRoute extends _i20.PageRouteInfo<void> {
-  const ProducersRoute({List<_i20.PageRouteInfo>? children})
+class ProducersRoute extends _i21.PageRouteInfo<void> {
+  const ProducersRoute({List<_i21.PageRouteInfo>? children})
     : super(ProducersRoute.name, initialChildren: children);
 
   static const String name = 'ProducersRoute';
 
-  static _i20.PageInfo page = _i20.PageInfo(
+  static _i21.PageInfo page = _i21.PageInfo(
     name,
     builder: (data) {
       return const _i16.ProducersScreen();
@@ -382,13 +384,13 @@ class ProducersRoute extends _i20.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i17.RevenuesScreen]
-class RevenuesRoute extends _i20.PageRouteInfo<void> {
-  const RevenuesRoute({List<_i20.PageRouteInfo>? children})
+class RevenuesRoute extends _i21.PageRouteInfo<void> {
+  const RevenuesRoute({List<_i21.PageRouteInfo>? children})
     : super(RevenuesRoute.name, initialChildren: children);
 
   static const String name = 'RevenuesRoute';
 
-  static _i20.PageInfo page = _i20.PageInfo(
+  static _i21.PageInfo page = _i21.PageInfo(
     name,
     builder: (data) {
       return const _i17.RevenuesScreen();
@@ -398,13 +400,13 @@ class RevenuesRoute extends _i20.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i18.UsersScreen]
-class UsersRoute extends _i20.PageRouteInfo<void> {
-  const UsersRoute({List<_i20.PageRouteInfo>? children})
+class UsersRoute extends _i21.PageRouteInfo<void> {
+  const UsersRoute({List<_i21.PageRouteInfo>? children})
     : super(UsersRoute.name, initialChildren: children);
 
   static const String name = 'UsersRoute';
 
-  static _i20.PageInfo page = _i20.PageInfo(
+  static _i21.PageInfo page = _i21.PageInfo(
     name,
     builder: (data) {
       return const _i18.UsersScreen();
@@ -414,16 +416,32 @@ class UsersRoute extends _i20.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i19.VideoLibraryScreen]
-class VideoLibraryRoute extends _i20.PageRouteInfo<void> {
-  const VideoLibraryRoute({List<_i20.PageRouteInfo>? children})
+class VideoLibraryRoute extends _i21.PageRouteInfo<void> {
+  const VideoLibraryRoute({List<_i21.PageRouteInfo>? children})
     : super(VideoLibraryRoute.name, initialChildren: children);
 
   static const String name = 'VideoLibraryRoute';
 
-  static _i20.PageInfo page = _i20.PageInfo(
+  static _i21.PageInfo page = _i21.PageInfo(
     name,
     builder: (data) {
       return const _i19.VideoLibraryScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [_i20.WithdrawalsScreen]
+class WithdrawalsRoute extends _i21.PageRouteInfo<void> {
+  const WithdrawalsRoute({List<_i21.PageRouteInfo>? children})
+    : super(WithdrawalsRoute.name, initialChildren: children);
+
+  static const String name = 'WithdrawalsRoute';
+
+  static _i21.PageInfo page = _i21.PageInfo(
+    name,
+    builder: (data) {
+      return const _i20.WithdrawalsScreen();
     },
   );
 }

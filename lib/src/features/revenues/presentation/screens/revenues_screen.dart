@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:multi_dropdown/multi_dropdown.dart';
 
 import 'package:ivistream_dashboard_admin/src/app/theme/theme.dart';
-import 'package:ivistream_dashboard_admin/src/features/producers/producers.dart';
+import 'package:ivistream_dashboard_admin/src/features/auth/auth.dart';
 import 'package:ivistream_dashboard_admin/src/features/revenues/application/application.dart';
 import 'package:ivistream_dashboard_admin/src/features/revenues/data/data.dart';
 import 'package:ivistream_dashboard_admin/src/features/revenues/presentation/widgets/widgets.dart';
@@ -18,9 +18,11 @@ class RevenuesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    // L'API refuse la liste des reversements à l'analyste.
+    final canManage = ref.watch(canManageFinanceProvider);
 
     ref.listen(revenuesControllerProvider, (_, next) {
-      if (next.hasError) context.showError(next.error!.toLocalizedMessage(context));
+      if (next.hasError && !next.isLoading) context.showError(next.error!.toLocalizedMessage(context));
     });
 
     Future<void> refresh() async {
@@ -32,7 +34,7 @@ class RevenuesScreen extends ConsumerWidget {
     }
 
     return DefaultTabController(
-      length: 3,
+      length: canManage ? 3 : 2,
       child: Builder(
         builder: (context) {
           final tabController = DefaultTabController.of(context);
@@ -57,7 +59,8 @@ class RevenuesScreen extends ConsumerWidget {
                     tabs: [
                       Tab(icon: const Icon(LucideIcons.chartColumn, size: 18), text: l10n.revenuesTabOverview),
                       Tab(icon: const Icon(LucideIcons.building2, size: 18), text: l10n.revenuesTabProducers),
-                      Tab(icon: const Icon(LucideIcons.receipt, size: 18), text: l10n.revenuesTabPayouts),
+                      if (canManage)
+                        Tab(icon: const Icon(LucideIcons.receipt, size: 18), text: l10n.revenuesTabPayouts),
                     ],
                   ),
                 ),
@@ -95,6 +98,9 @@ class _KpiRow extends ConsumerWidget {
             icon: LucideIcons.building2,
             label: l10n.revenuesProducerShare,
             value: AmountUtil.money(value.totalProducer, value.currency),
+            subtitle: value.estimatedProducerAmount > 0
+                ? l10n.revenuesEstimatedPart(AmountUtil.money(value.estimatedProducerAmount, value.currency))
+                : null,
             color: AppColors.success,
           ),
           StatCard(
@@ -145,15 +151,66 @@ class _OverviewTab extends ConsumerWidget {
       child: RevenueSourceDonut(bySource: overview.bySource, currency: overview.currency),
     );
 
-    if (!context.isDesktop) {
-      return Column(children: [monthly, const SizedBox(height: 16), donut]);
-    }
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Expanded(flex: 3, child: monthly),
-        const SizedBox(width: 16),
-        Expanded(flex: 2, child: donut),
+        if (context.isDesktop)
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(flex: 3, child: monthly),
+              const SizedBox(width: 16),
+              Expanded(flex: 2, child: donut),
+            ],
+          )
+        else ...[
+          monthly,
+          const SizedBox(height: 16),
+          donut,
+        ],
+        if (overview.monthly.isNotEmpty) ...[const SizedBox(height: 16), _MonthsTable(overview: overview)],
+      ],
+    );
+  }
+}
+
+/// Un mois par ligne, du plus récent au plus ancien ; le détail permet de figer.
+class _MonthsTable extends StatelessWidget {
+  const _MonthsTable({required this.overview});
+
+  final RevenueOverviewModel overview;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    String money(num v) => AmountUtil.money(v, overview.currency);
+    return AppTable<MonthlyRevenueModel>(
+      toolbar: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l10n.revenuesMonthsTitle, style: context.textTheme.titleMedium),
+          Text(l10n.revenuesMonthsSubtitle, style: context.textTheme.bodySmall),
+        ],
+      ),
+      items: overview.monthly.reversed.toList(),
+      minWidth: 720,
+      onRowTap: (m) => showDialog<void>(
+        context: context,
+        builder: (_) => MonthDialog(month: m.month),
+      ),
+      columns: [
+        TableColumnDef(label: l10n.revenuesColMonth, flex: 2, cell: (m) => Text(l10n.revenueMonth(m.month))),
+        TableColumnDef(
+          label: l10n.revenuesColGross,
+          flex: 2,
+          cell: (m) => Text(money(m.gross), style: const TextStyle(fontWeight: FontWeight.w700)),
+        ),
+        TableColumnDef(label: l10n.revenuesProducerShare, flex: 2, cell: (m) => Text(money(m.producerAmount))),
+        TableColumnDef(label: l10n.revenuesPlatformShare, flex: 2, cell: (m) => Text(money(m.platformAmount))),
+        TableColumnDef(
+          label: l10n.commonStatus,
+          cell: (m) => MonthStatusBadge(isEstimated: m.isEstimated),
+        ),
       ],
     );
   }
@@ -173,7 +230,18 @@ class _ProducersTab extends ConsumerWidget {
       AsyncValue(:final value?) => AppTable<ProducerRevenueModel>(
         items: [...value]..sort((a, b) => b.totalGross.compareTo(a.totalGross)),
         emptyMessage: l10n.revenuesNoProducers,
-        minWidth: 720,
+        minWidth: 900,
+        actionWidth: 90,
+        actionBuilder: ref.watch(canManageFinanceProvider)
+            ? (p) => IconButton(
+                tooltip: l10n.revenuesShareEdit,
+                icon: const Icon(LucideIcons.percent, size: 18),
+                onPressed: () => showDialog<void>(
+                  context: context,
+                  builder: (_) => PlatformShareDialog(producer: p),
+                ),
+              )
+            : null,
         columns: [
           TableColumnDef(
             label: l10n.revenuesColProducer,
@@ -215,6 +283,18 @@ class _ProducersTab extends ConsumerWidget {
             alignment: Alignment.centerRight,
             cell: (p) => Text(money(p.totalPlatform)),
           ),
+          TableColumnDef(
+            label: l10n.revenuesColEstimated,
+            flex: 2,
+            alignment: Alignment.centerRight,
+            cell: (p) => Text(money(p.estimatedProducerAmount)),
+          ),
+          TableColumnDef(
+            label: l10n.revenuesColSharePct,
+            flex: 2,
+            alignment: Alignment.centerRight,
+            cell: (p) => Text(AmountUtil.percent(p.platformSharePct)),
+          ),
         ],
       ),
       AsyncValue(:final error?) => ErrorView(
@@ -248,6 +328,7 @@ class _PayoutsTab extends ConsumerWidget {
           child: DropdownButtonFormField<PayoutStatus?>(
             key: ValueKey(filter.status),
             initialValue: filter.status,
+            isExpanded: true,
             decoration: InputDecoration(
               labelText: l10n.revenuesFilterStatus,
               prefixIcon: const Icon(LucideIcons.listFilter, size: 18),
@@ -268,8 +349,11 @@ class _PayoutsTab extends ConsumerWidget {
             singleSelect: true,
             isRequired: false,
             onSearch: (q) async {
-              final producers = await ref.read(producerSearchProvider(q).future);
-              return [for (final p in producers) DropdownItem(label: p.name, value: p.id)];
+              final producers = await ref.read(revenueProducerSearchProvider(q).future);
+              return [
+                for (final p in producers)
+                  DropdownItem(label: p.producerName ?? l10n.commonUnknown, value: p.producerId),
+              ];
             },
             onSelectionChange: (ids) => filterNotifier.setProducer(ids.firstOrNull),
           ),

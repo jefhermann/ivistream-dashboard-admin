@@ -141,5 +141,77 @@
         "type": "String"
       }
     }
-  }
+  },
+  "revenuesEstimatedPart": "including {amount} estimated",
+  "@revenuesEstimatedPart": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "revenuesMonthsTitle": "Month by month",
+  "revenuesMonthsSubtitle": "A finished month must be finalized before producers can withdraw their share",
+  "revenuesColMonth": "Month",
+  "revenuesEstimated": "Estimated",
+  "revenuesFinalized": "Finalized",
+  "revenuesMonthDetails": "Revenue for {month}",
+  "@revenuesMonthDetails": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "revenuesMonthUnallocated": "Unallocated subscriptions",
+  "revenuesMonthUnallocatedHint": "No minutes watched by subscribers: this amount stays with the platform",
+  "revenuesMonthLines": "By producer",
+  "revenuesMonthNoLines": "No producer share this month",
+  "revenuesMonthFinalizedHint": "Current calculation. Finalized amounts are in the Payouts tab.",
+  "revenuesFinalize": "Finalize this month",
+  "revenuesRecompute": "Recompute this month",
+  "revenuesFinalizeTitle": "Finalize {month}?",
+  "@revenuesFinalizeTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "revenuesFinalizeSummary": "{count, plural, =0{No payout will be created} =1{1 payout will be created} other{{count} payouts will be created}}, for a total of {amount}.",
+  "@revenuesFinalizeSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "revenuesFinalizeKept": "{count, plural, =1{1 payout already approved, paid or disputed is unchanged.} other{{count} payouts already approved, paid or disputed are unchanged.}}",
+  "@revenuesFinalizeKept": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "revenuesFinalizeRemoved": "{count, plural, =1{1 previous payout will be removed.} other{{count} previous payouts will be removed.}}",
+  "@revenuesFinalizeRemoved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "revenuesFinalizeEffect": "These amounts become available for withdrawal by producers.",
+  "revenuesFinalizeDone": "Payouts computed",
+  "revenuesColEstimated": "Estimated part",
+  "revenuesColSharePct": "Platform rate",
+  "revenuesShareEdit": "Edit platform rate",
+  "revenuesShareHint": "Applies to months not yet finalized",
+  "revenuesShareLabel": "Share kept by the platform (%)",
+  "revenuesShareInvalid": "Number between 0 and 100",
+  "revenuesPayWarning": "Warning: this amount stays in the producer's withdrawable balance. If you paid it outside the app, they can still withdraw it. Prefer the Withdrawals screen."
 }

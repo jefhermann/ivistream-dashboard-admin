@@ -10,12 +10,7 @@ final plansApiProvider = Provider<PlansApi>((ref) => PlansApi(ref.watch(dioProvi
 final plansRepositoryProvider = Provider<PlansRepository>((ref) => PlansRepository(ref.watch(plansApiProvider)));
 
 /// Rôles autorisés par l'API à modifier les plans (analyste et support consultent).
-final canManagePlansProvider = Provider<bool>(
-  (ref) => switch (ref.watch(currentAdminProvider)?.role) {
-    AdminRole.superAdmin || AdminRole.financeManager => true,
-    _ => false,
-  },
-);
+final canManagePlansProvider = Provider<bool>((ref) => ref.watch(canManageFinanceProvider));
 
 /// Filtres de la liste ; `null` = tous.
 typedef PlansFilter = ({String? zone, bool? active});

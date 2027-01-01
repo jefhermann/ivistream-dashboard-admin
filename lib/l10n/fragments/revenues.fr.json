@@ -141,5 +141,77 @@
         "type": "String"
       }
     }
-  }
+  },
+  "revenuesEstimatedPart": "dont {amount} estimés",
+  "@revenuesEstimatedPart": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "revenuesMonthsTitle": "Mois par mois",
+  "revenuesMonthsSubtitle": "Un mois terminé doit être figé pour que les producteurs puissent retirer leur part",
+  "revenuesColMonth": "Mois",
+  "revenuesEstimated": "Estimé",
+  "revenuesFinalized": "Figé",
+  "revenuesMonthDetails": "Revenus de {month}",
+  "@revenuesMonthDetails": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "revenuesMonthUnallocated": "Abonnements non attribués",
+  "revenuesMonthUnallocatedHint": "Aucune minute vue par des abonnés : ce montant reste à la plateforme",
+  "revenuesMonthLines": "Par producteur",
+  "revenuesMonthNoLines": "Aucune part producteur ce mois-ci",
+  "revenuesMonthFinalizedHint": "Calcul actuel. Les montants figés sont dans l'onglet Reversements.",
+  "revenuesFinalize": "Figer ce mois",
+  "revenuesRecompute": "Recalculer ce mois",
+  "revenuesFinalizeTitle": "Figer {month} ?",
+  "@revenuesFinalizeTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "revenuesFinalizeSummary": "{count, plural, =0{Aucun reversement ne sera créé} =1{1 reversement sera créé} other{{count} reversements seront créés}}, pour un total de {amount}.",
+  "@revenuesFinalizeSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "revenuesFinalizeKept": "{count, plural, =1{1 reversement déjà approuvé, payé ou contesté ne change pas.} other{{count} reversements déjà approuvés, payés ou contestés ne changent pas.}}",
+  "@revenuesFinalizeKept": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "revenuesFinalizeRemoved": "{count, plural, =1{1 ancien reversement sera supprimé.} other{{count} anciens reversements seront supprimés.}}",
+  "@revenuesFinalizeRemoved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "revenuesFinalizeEffect": "Ces montants deviennent retirables par les producteurs.",
+  "revenuesFinalizeDone": "Reversements calculés",
+  "revenuesColEstimated": "Dont estimé",
+  "revenuesColSharePct": "Taux plateforme",
+  "revenuesShareEdit": "Modifier le taux plateforme",
+  "revenuesShareHint": "S'applique aux mois pas encore figés",
+  "revenuesShareLabel": "Part gardée par la plateforme (%)",
+  "revenuesShareInvalid": "Nombre entre 0 et 100",
+  "revenuesPayWarning": "Attention : ce montant reste dans le solde retirable du producteur. Si vous l'avez payé hors de l'application, il pourra encore le retirer. Préférez l'écran Retraits."
 }

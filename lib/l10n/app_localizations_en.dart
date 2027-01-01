@@ -24,7 +24,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adsCreated => 'Campaign created';
 
   @override
-  String get adsDeactivated => 'Campaign deactivated: it has already been shown, so its statistics are kept';
+  String get adsDeactivated =>
+      'Campaign deactivated: it has already been shown, so its statistics are kept';
 
   @override
   String adsDeleteTitle(String title) {
@@ -32,7 +33,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get adsDeleteMessage => 'If it has already been shown, it will only be deactivated.';
+  String get adsDeleteMessage =>
+      'If it has already been shown, it will only be deactivated.';
 
   @override
   String get adsCampaign => 'Campaign';
@@ -279,10 +281,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get genresDeleteMessage => 'The genre will be permanently removed.';
 
   @override
-  String get personsDeleteMessage => 'The person, their photo and their links to contents will be permanently deleted.';
+  String get personsDeleteMessage =>
+      'The person, their photo and their links to contents will be permanently deleted.';
 
   @override
-  String get countriesDeleteMessage => 'Permanent deletion. Not possible if a content or a producer uses this country.';
+  String get countriesDeleteMessage =>
+      'Permanent deletion. Not possible if a content or a producer uses this country.';
 
   @override
   String get personsPhoto => 'Photo';
@@ -517,13 +521,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authSignOutConfirmTitle => 'Sign out?';
 
   @override
-  String get authSignOutConfirmMessage => 'You will need to enter your credentials again to access the dashboard.';
+  String get authSignOutConfirmMessage =>
+      'You will need to enter your credentials again to access the dashboard.';
 
   @override
   String get authSignedOut => 'You are signed out';
 
   @override
-  String get authSessionExpired => 'Your session has expired, please sign in again';
+  String get authSessionExpired =>
+      'Your session has expired, please sign in again';
 
   @override
   String get authShowPassword => 'Show password';
@@ -535,7 +541,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authHeroTitle => 'Run your streaming platform';
 
   @override
-  String get authHeroSubtitle => 'Contents, producers, subscribers and revenues: all in one place.';
+  String get authHeroSubtitle =>
+      'Contents, producers, subscribers and revenues: all in one place.';
 
   @override
   String get roleSuperAdmin => 'Super admin';
@@ -553,13 +560,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get roleAnalyst => 'Analyst';
 
   @override
-  String get errorNetwork => 'Unable to connect. Check your network and try again.';
+  String get errorNetwork =>
+      'Unable to connect. Check your network and try again.';
 
   @override
   String get errorUnauthorized => 'Session expired, please sign in again.';
 
   @override
-  String get errorServer => 'The server encountered an error. Please try again later.';
+  String get errorServer =>
+      'The server encountered an error. Please try again later.';
 
   @override
   String get errorUnknown => 'An unexpected error occurred.';
@@ -586,7 +595,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uploadPreparing => 'Preparing upload…';
 
   @override
-  String get uploadProcessing => 'File sent — processing (a few minutes depending on size)…';
+  String get uploadProcessing =>
+      'File sent — processing (a few minutes depending on size)…';
 
   @override
   String get uploadReady => 'Video ready';
@@ -598,7 +608,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uploadFailed => 'Upload failed';
 
   @override
-  String get uploadTooLong => 'Processing is taking too long — check the status later.';
+  String get uploadTooLong =>
+      'Processing is taking too long — check the status later.';
 
   @override
   String get uploadProcessingFailed => 'Video processing failed.';
@@ -655,6 +666,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contentStatusScheduled => 'Scheduled';
 
   @override
+  String get navWithdrawals => 'Withdrawals';
+
+  @override
   String get contentsAccess => 'Access';
 
   @override
@@ -685,7 +699,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contentsArchive => 'Archive';
 
   @override
-  String get contentsArchiveMessage => 'The content will no longer be visible to users.';
+  String get contentsArchiveMessage =>
+      'The content will no longer be visible to users.';
 
   @override
   String contentsArchiveTitle(String title) {
@@ -738,7 +753,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get contentsEpisodeFillFirst => 'Enter the episode number and title to upload the video.';
+  String get contentsEpisodeFillFirst =>
+      'Enter the episode number and title to upload the video.';
 
   @override
   String get contentsEpisodeNumber => 'Episode number';
@@ -962,7 +978,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contentsScheduleDate => 'Release date';
 
   @override
-  String get contentsScheduleHint => 'The content will be published automatically on this date.';
+  String get contentsScheduleHint =>
+      'The content will be published automatically on this date.';
 
   @override
   String get contentsScheduleInvalid => 'Choose a future date';
@@ -988,22 +1005,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contentsUnscheduled => 'Schedule cancelled';
 
   @override
-  String get contentsAvailabilityGlobalHint => 'Available in every country. Edit the content to restrict it.';
+  String get contentsAvailabilityGlobalHint =>
+      'Available in every country. Edit the content to restrict it.';
 
   @override
   String get contentsAddCountries => 'Add countries';
 
   @override
-  String get contentsNoCountry => 'No country allowed: the content is not visible anywhere';
+  String get contentsNoCountry =>
+      'No country allowed: the content is not visible anywhere';
 
   @override
   String get contentsRentalPrices => 'Rental prices by zone';
 
   @override
-  String get contentsRentalPricesHint => 'Offered to users without a paid subscription, trial included. No price for their zone means no rental';
+  String get contentsRentalPricesHint =>
+      'Offered to users without a paid subscription, trial included. No price for their zone means no rental';
 
   @override
-  String get contentsRentalPricesSeriesHint => 'Series are rented by season, without a paid subscription (trial included). The price below applies to any season without its own price';
+  String get contentsRentalPricesSeriesHint =>
+      'Series are rented by season, without a paid subscription (trial included). The price below applies to any season without its own price';
 
   @override
   String contentsSeasonPrices(int number) {
@@ -1011,7 +1032,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get contentsSeasonPricesEmptyHint => 'Leave empty to use the series default price';
+  String get contentsSeasonPricesEmptyHint =>
+      'Leave empty to use the series default price';
 
   @override
   String contentsPriceByDefault(String price) {
@@ -1049,7 +1071,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contentsAvailableAt => 'Available from';
 
   @override
-  String get contentsAvailableAtHint => 'Leave empty for immediate availability';
+  String get contentsAvailableAtHint =>
+      'Leave empty for immediate availability';
 
   @override
   String contentsAvailableFrom(String date) {
@@ -1072,7 +1095,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contentsMuxAssets => 'Mux account';
 
   @override
-  String get contentsLibrarySubtitle => 'Videos ready to be reused and Mux assets to import';
+  String get contentsLibrarySubtitle =>
+      'Videos ready to be reused and Mux assets to import';
 
   @override
   String get contentsLibraryEmpty => 'No video available';
@@ -1104,7 +1128,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contentsMarkers => 'Playback markers';
 
   @override
-  String get contentsMarkersHint => 'Format m:ss or h:mm:ss. Leave empty to remove a marker.';
+  String get contentsMarkersHint =>
+      'Format m:ss or h:mm:ss. Leave empty to remove a marker.';
 
   @override
   String get contentsMarkersInvalid => 'Expected format: m:ss or h:mm:ss';
@@ -1212,7 +1237,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get featuredRemoveMessage => 'The content stays published, it is just no longer featured.';
+  String get featuredRemoveMessage =>
+      'The content stays published, it is just no longer featured.';
 
   @override
   String get featuredContent => 'Content';
@@ -1321,7 +1347,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get plansOffSale => 'Off sale';
 
   @override
-  String get plansOnSaleHint => 'Current subscribers keep their access if the plan is withdrawn';
+  String get plansOnSaleHint =>
+      'Current subscribers keep their access if the plan is withdrawn';
 
   @override
   String get plansAutomatic => 'Automatic';
@@ -1378,13 +1405,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get plansPriceHint => 'Applies to new purchases only';
 
   @override
-  String get plansUniqueHint => 'Only one plan on sale per type, duration and zone';
+  String get plansUniqueHint =>
+      'Only one plan on sale per type, duration and zone';
 
   @override
-  String get plansLockedHint => 'Plan already subscribed to: type, duration and zone can no longer change';
+  String get plansLockedHint =>
+      'Plan already subscribed to: type, duration and zone can no longer change';
 
   @override
-  String get plansTrialHint => 'Trial plan assigned automatically: its offer and price are fixed';
+  String get plansTrialHint =>
+      'Trial plan assigned automatically: its offer and price are fixed';
 
   @override
   String plansForeignCurrency(String currency) {
@@ -1397,10 +1427,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get plansDeleteMessage => 'This plan never had a subscriber: it will be permanently deleted.';
+  String get plansDeleteMessage =>
+      'This plan never had a subscriber: it will be permanently deleted.';
 
   @override
-  String get plansWithdrawMessage => 'This plan has already been subscribed to: it will only be withdrawn from sale, without affecting its subscribers.';
+  String get plansWithdrawMessage =>
+      'This plan has already been subscribed to: it will only be withdrawn from sale, without affecting its subscribers.';
 
   @override
   String get plansWithdraw => 'Withdraw from sale';
@@ -1412,7 +1444,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get producersTitle => 'Producers';
 
   @override
-  String get producersSubtitle => 'Production companies, verification and teams';
+  String get producersSubtitle =>
+      'Production companies, verification and teams';
 
   @override
   String get producersAdd => 'New producer';
@@ -1508,7 +1541,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get producersOwnerHint => 'The owner is assigned through a dedicated access and replaces the current owner.';
+  String get producersOwnerHint =>
+      'The owner is assigned through a dedicated access and replaces the current owner.';
 
   @override
   String get producersRoleOwner => 'Owner';
@@ -1660,7 +1694,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get revenuesDisputeTitle => 'Dispute this payout?';
 
   @override
-  String get revenuesDisputeMessage => 'The payout will be on hold until the dispute is resolved.';
+  String get revenuesDisputeMessage =>
+      'The payout will be on hold until the dispute is resolved.';
 
   @override
   String get revenuesPayTitle => 'Mark as paid';
@@ -1734,6 +1769,123 @@ class AppLocalizationsEn extends AppLocalizations {
   String revenuesPlatformPct(String pct, String amount) {
     return '$pct — $amount';
   }
+
+  @override
+  String revenuesEstimatedPart(String amount) {
+    return 'including $amount estimated';
+  }
+
+  @override
+  String get revenuesMonthsTitle => 'Month by month';
+
+  @override
+  String get revenuesMonthsSubtitle =>
+      'A finished month must be finalized before producers can withdraw their share';
+
+  @override
+  String get revenuesColMonth => 'Month';
+
+  @override
+  String get revenuesEstimated => 'Estimated';
+
+  @override
+  String get revenuesFinalized => 'Finalized';
+
+  @override
+  String revenuesMonthDetails(String month) {
+    return 'Revenue for $month';
+  }
+
+  @override
+  String get revenuesMonthUnallocated => 'Unallocated subscriptions';
+
+  @override
+  String get revenuesMonthUnallocatedHint =>
+      'No minutes watched by subscribers: this amount stays with the platform';
+
+  @override
+  String get revenuesMonthLines => 'By producer';
+
+  @override
+  String get revenuesMonthNoLines => 'No producer share this month';
+
+  @override
+  String get revenuesMonthFinalizedHint =>
+      'Current calculation. Finalized amounts are in the Payouts tab.';
+
+  @override
+  String get revenuesFinalize => 'Finalize this month';
+
+  @override
+  String get revenuesRecompute => 'Recompute this month';
+
+  @override
+  String revenuesFinalizeTitle(String month) {
+    return 'Finalize $month?';
+  }
+
+  @override
+  String revenuesFinalizeSummary(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payouts will be created',
+      one: '1 payout will be created',
+      zero: 'No payout will be created',
+    );
+    return '$_temp0, for a total of $amount.';
+  }
+
+  @override
+  String revenuesFinalizeKept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payouts already approved, paid or disputed are unchanged.',
+      one: '1 payout already approved, paid or disputed is unchanged.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String revenuesFinalizeRemoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count previous payouts will be removed.',
+      one: '1 previous payout will be removed.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get revenuesFinalizeEffect =>
+      'These amounts become available for withdrawal by producers.';
+
+  @override
+  String get revenuesFinalizeDone => 'Payouts computed';
+
+  @override
+  String get revenuesColEstimated => 'Estimated part';
+
+  @override
+  String get revenuesColSharePct => 'Platform rate';
+
+  @override
+  String get revenuesShareEdit => 'Edit platform rate';
+
+  @override
+  String get revenuesShareHint => 'Applies to months not yet finalized';
+
+  @override
+  String get revenuesShareLabel => 'Share kept by the platform (%)';
+
+  @override
+  String get revenuesShareInvalid => 'Number between 0 and 100';
+
+  @override
+  String get revenuesPayWarning =>
+      'Warning: this amount stays in the producer\'s withdrawable balance. If you paid it outside the app, they can still withdraw it. Prefer the Withdrawals screen.';
 
   @override
   String get teamTitle => 'Admin team';
@@ -1900,7 +2052,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get usersActivateMessage => 'The user will be able to sign in again.';
 
   @override
-  String get usersDeactivateMessage => 'The user won\'t be able to sign in while the account is deactivated.';
+  String get usersDeactivateMessage =>
+      'The user won\'t be able to sign in while the account is deactivated.';
 
   @override
   String get usersActivated => 'User activated';
@@ -1975,4 +2128,277 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get usersNoSubscription => 'No active subscription';
+
+  @override
+  String get withdrawalsSubtitle =>
+      'Producer requests and Mobile Money transfers';
+
+  @override
+  String get withdrawalsEmpty => 'No withdrawal matches these filters';
+
+  @override
+  String get withdrawalsProducer => 'Producer';
+
+  @override
+  String get withdrawalsAmountLabel => 'Amount';
+
+  @override
+  String withdrawalsAmount(String currency) {
+    return 'Amount ($currency)';
+  }
+
+  @override
+  String withdrawalsAmountRange(String min, String max) {
+    return 'Between $min and $max';
+  }
+
+  @override
+  String get withdrawalsAmountInvalid =>
+      'Whole amount, between the minimum and the available balance';
+
+  @override
+  String get withdrawalsAccount => 'Receiving account';
+
+  @override
+  String get withdrawalsAccountHint => 'Producer\'s Mobile Money account';
+
+  @override
+  String get withdrawalsEditAccount => 'Edit receiving account';
+
+  @override
+  String get withdrawalsNoAccount => 'Not set';
+
+  @override
+  String get withdrawalsAccountRequired =>
+      'Set the producer\'s receiving account before sending money.';
+
+  @override
+  String withdrawalsTooLow(String min) {
+    return 'Available balance too low: the minimum is $min. Only finalized months can be withdrawn.';
+  }
+
+  @override
+  String get withdrawalsMethod => 'Operator';
+
+  @override
+  String get withdrawalsPhoneInvalid =>
+      'International format expected, e.g. +2250700000101';
+
+  @override
+  String get withdrawalsHolder => 'Account holder (optional)';
+
+  @override
+  String get withdrawalsHolderInvalid => 'At least 2 characters';
+
+  @override
+  String get withdrawalsAvailable => 'Available';
+
+  @override
+  String get withdrawalsCredited => 'Finalized months';
+
+  @override
+  String get withdrawalsReserved => 'Pending withdrawals';
+
+  @override
+  String get withdrawalsWithdrawn => 'Already paid out';
+
+  @override
+  String get withdrawalsDirect => 'Direct payout';
+
+  @override
+  String get withdrawalsDirectHint =>
+      'Without a producer request: money is sent immediately';
+
+  @override
+  String get withdrawalsNoteOptional => 'Note (optional)';
+
+  @override
+  String get withdrawalsNote => 'Note';
+
+  @override
+  String get withdrawalsSendTitle => 'Send the money?';
+
+  @override
+  String withdrawalsSendMessage(
+    String amount,
+    String name,
+    String method,
+    String phone,
+  ) {
+    return '$amount will be sent to $name on $method $phone. A transfer cannot be cancelled once sent.';
+  }
+
+  @override
+  String get withdrawalsSendNow => 'Send';
+
+  @override
+  String get withdrawalsTheProducer => 'this producer';
+
+  @override
+  String get withdrawalsApproveTitle => 'Approve and send the money?';
+
+  @override
+  String get withdrawalsResendTitle => 'Retry the transfer?';
+
+  @override
+  String get withdrawalsApprove => 'Approve and send';
+
+  @override
+  String get withdrawalsResend => 'Retry sending';
+
+  @override
+  String get withdrawalsReject => 'Reject';
+
+  @override
+  String get withdrawalsRefresh => 'Check status';
+
+  @override
+  String get withdrawalsResolve => 'Resolve manually';
+
+  @override
+  String get withdrawalsCancel => 'Cancel withdrawal';
+
+  @override
+  String get withdrawalsSent => 'Transfer sent, awaiting operator confirmation';
+
+  @override
+  String get withdrawalsReceived => 'Transfer received by the producer';
+
+  @override
+  String withdrawalsSendFailed(String reason) {
+    return 'The transfer did not go through: $reason';
+  }
+
+  @override
+  String get withdrawalsRejected => 'Request rejected';
+
+  @override
+  String get withdrawalsCancelled =>
+      'Withdrawal cancelled, amount returned to the balance';
+
+  @override
+  String get withdrawalsResolved => 'Withdrawal resolved';
+
+  @override
+  String get withdrawalsUncertain =>
+      'The outcome of the last attempt is unknown: the money may have been sent. Check with the provider, then resolve manually.';
+
+  @override
+  String get withdrawalsUnknownTitle => 'No response from the server';
+
+  @override
+  String get withdrawalsUnknownMessage =>
+      'The payout may have been created and sent. Check the withdrawals list before trying again, otherwise the producer could be paid twice.';
+
+  @override
+  String get withdrawalsCancelTitle => 'Cancel this withdrawal?';
+
+  @override
+  String get withdrawalsCancelMessage =>
+      'The amount will be returned to the producer\'s balance.';
+
+  @override
+  String get withdrawalsRejectTitle => 'Reject the request';
+
+  @override
+  String get withdrawalsRejectHint =>
+      'The amount is returned to the producer\'s balance';
+
+  @override
+  String get withdrawalsReason => 'Rejection reason';
+
+  @override
+  String get withdrawalsTextTooShort => 'At least 3 characters';
+
+  @override
+  String get withdrawalsResolveHint =>
+      'After checking with the payment provider';
+
+  @override
+  String get withdrawalsOutcome => 'Observed outcome';
+
+  @override
+  String get withdrawalsOutcomeSucceeded => 'The money was received';
+
+  @override
+  String get withdrawalsOutcomeFailed => 'The money was not sent';
+
+  @override
+  String get withdrawalsOutcomeFailedHint =>
+      'The amount will become available again: if the money had in fact been sent, the producer could be paid twice.';
+
+  @override
+  String get withdrawalsComment => 'What was checked';
+
+  @override
+  String get withdrawalsReferenceOptional => 'Operator reference (optional)';
+
+  @override
+  String get withdrawalsReference => 'Operator reference';
+
+  @override
+  String withdrawalsDetailsTitle(String producer) {
+    return 'Withdrawal — $producer';
+  }
+
+  @override
+  String get withdrawalsFee => 'Fees (platform)';
+
+  @override
+  String get withdrawalsOrigin => 'Origin';
+
+  @override
+  String get withdrawalsByAdmin => 'Direct payout';
+
+  @override
+  String get withdrawalsByProducer => 'Producer request';
+
+  @override
+  String get withdrawalsRequestedAt => 'Created on';
+
+  @override
+  String get withdrawalsReviewedAt => 'Reviewed on';
+
+  @override
+  String get withdrawalsSentAt => 'Sent on';
+
+  @override
+  String get withdrawalsCompletedAt => 'Completed on';
+
+  @override
+  String get withdrawalsProvider => 'Provider';
+
+  @override
+  String get withdrawalsLastMessage => 'Last message';
+
+  @override
+  String withdrawalsProviderBalance(String provider, String balance) {
+    return 'Transfer account balance ($provider): $balance';
+  }
+
+  @override
+  String withdrawalsProviderUnavailable(String reason) {
+    return 'Transfer account balance unavailable: $reason';
+  }
+
+  @override
+  String get withdrawalsStatusRequested => 'To review';
+
+  @override
+  String get withdrawalsStatusApproved => 'To send';
+
+  @override
+  String get withdrawalsStatusProcessing => 'Processing';
+
+  @override
+  String get withdrawalsStatusSucceeded => 'Paid';
+
+  @override
+  String get withdrawalsStatusFailed => 'Failed';
+
+  @override
+  String get withdrawalsStatusRejected => 'Rejected';
+
+  @override
+  String get withdrawalsStatusCancelled => 'Cancelled';
 }

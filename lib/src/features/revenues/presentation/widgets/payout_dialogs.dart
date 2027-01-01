@@ -86,6 +86,8 @@ class _MarkPaidDialog extends HookWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(message, style: context.textTheme.bodyMedium),
+          const SizedBox(height: 12),
+          Text(l10n.revenuesPayWarning, style: context.textTheme.bodySmall?.copyWith(color: context.colors.error)),
           const SizedBox(height: 16),
           AppTextField(
             controller: controller,

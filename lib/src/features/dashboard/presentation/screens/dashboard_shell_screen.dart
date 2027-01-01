@@ -24,7 +24,13 @@ const _tabs = <PageRouteInfo>[
   VideoLibraryRoute(),
   AdsRoute(),
   PlansRoute(),
+  WithdrawalsRoute(),
 ];
+
+// Rôles acceptés par l'API pour lire chaque écran.
+const Set<AdminRole> _contentRoles = {AdminRole.superAdmin, AdminRole.contentManager};
+const Set<AdminRole> _supportRoles = {AdminRole.superAdmin, AdminRole.supportAgent};
+const Set<AdminRole> _financeRoles = {AdminRole.superAdmin, AdminRole.financeManager, AdminRole.analyst};
 
 final _sections = <NavSection>[
   NavSection(
@@ -33,25 +39,26 @@ final _sections = <NavSection>[
   NavSection(
     title: (l) => l.navSectionCatalog,
     items: [
-      NavDestination(index: 2, icon: LucideIcons.clapperboard, label: (l) => l.navContents),
-      NavDestination(index: 9, icon: LucideIcons.sparkles, label: (l) => l.navFeatured),
-      NavDestination(index: 10, icon: LucideIcons.library, label: (l) => l.navVideoLibrary),
-      NavDestination(index: 3, icon: LucideIcons.tags, label: (l) => l.navGenres),
-      NavDestination(index: 5, icon: LucideIcons.contact, label: (l) => l.navPersons),
-      NavDestination(index: 6, icon: LucideIcons.earth, label: (l) => l.navCountries),
+      NavDestination(index: 2, icon: LucideIcons.clapperboard, label: (l) => l.navContents, roles: _contentRoles),
+      NavDestination(index: 9, icon: LucideIcons.sparkles, label: (l) => l.navFeatured, roles: _contentRoles),
+      NavDestination(index: 10, icon: LucideIcons.library, label: (l) => l.navVideoLibrary, roles: _contentRoles),
+      NavDestination(index: 3, icon: LucideIcons.tags, label: (l) => l.navGenres, roles: _contentRoles),
+      NavDestination(index: 5, icon: LucideIcons.contact, label: (l) => l.navPersons, roles: _contentRoles),
+      NavDestination(index: 6, icon: LucideIcons.earth, label: (l) => l.navCountries, roles: _contentRoles),
     ],
   ),
   NavSection(
     title: (l) => l.navSectionCommunity,
     items: [
-      NavDestination(index: 1, icon: LucideIcons.users, label: (l) => l.navUsers),
-      NavDestination(index: 4, icon: LucideIcons.building2, label: (l) => l.navProducers),
+      NavDestination(index: 1, icon: LucideIcons.users, label: (l) => l.navUsers, roles: _supportRoles),
+      NavDestination(index: 4, icon: LucideIcons.building2, label: (l) => l.navProducers, roles: _contentRoles),
     ],
   ),
   NavSection(
     title: (l) => l.navSectionFinance,
     items: [
-      NavDestination(index: 7, icon: LucideIcons.handCoins, label: (l) => l.navRevenues),
+      NavDestination(index: 7, icon: LucideIcons.handCoins, label: (l) => l.navRevenues, roles: _financeRoles),
+      NavDestination(index: 13, icon: LucideIcons.banknote, label: (l) => l.navWithdrawals, roles: _financeRoles),
       NavDestination(
         index: 12,
         icon: LucideIcons.badgeCheck,

@@ -1,0 +1,153 @@
+{
+  "withdrawalsSubtitle": "Demandes des producteurs et transferts Mobile Money",
+  "withdrawalsEmpty": "Aucun retrait ne correspond à ces filtres",
+  "withdrawalsProducer": "Producteur",
+  "withdrawalsAmountLabel": "Montant",
+  "withdrawalsAmount": "Montant ({currency})",
+  "@withdrawalsAmount": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawalsAmountRange": "Entre {min} et {max}",
+  "@withdrawalsAmountRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawalsAmountInvalid": "Montant entier, entre le minimum et le solde disponible",
+  "withdrawalsAccount": "Compte de réception",
+  "withdrawalsAccountHint": "Compte Mobile Money du producteur",
+  "withdrawalsEditAccount": "Modifier le compte de réception",
+  "withdrawalsNoAccount": "Non renseigné",
+  "withdrawalsAccountRequired": "Renseignez le compte de réception du producteur avant de lui verser de l'argent.",
+  "withdrawalsTooLow": "Solde disponible insuffisant : le minimum est de {min}. Seuls les mois figés sont retirables.",
+  "@withdrawalsTooLow": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawalsMethod": "Opérateur",
+  "withdrawalsPhoneInvalid": "Format international attendu, ex. +2250700000101",
+  "withdrawalsHolder": "Nom du titulaire (optionnel)",
+  "withdrawalsHolderInvalid": "2 caractères minimum",
+  "withdrawalsAvailable": "Disponible",
+  "withdrawalsCredited": "Parts des mois figés",
+  "withdrawalsReserved": "Retraits en cours",
+  "withdrawalsWithdrawn": "Déjà versé",
+  "withdrawalsDirect": "Reversement direct",
+  "withdrawalsDirectHint": "Sans demande du producteur : l'argent part aussitôt",
+  "withdrawalsNoteOptional": "Note (optionnel)",
+  "withdrawalsNote": "Note",
+  "withdrawalsSendTitle": "Envoyer l'argent ?",
+  "withdrawalsSendMessage": "{amount} seront envoyés à {name} sur {method} {phone}. Un transfert parti ne peut plus être annulé.",
+  "@withdrawalsSendMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "method": {
+        "type": "String"
+      },
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawalsSendNow": "Envoyer",
+  "withdrawalsTheProducer": "ce producteur",
+  "withdrawalsApproveTitle": "Valider et envoyer l'argent ?",
+  "withdrawalsResendTitle": "Relancer le transfert ?",
+  "withdrawalsApprove": "Valider et envoyer",
+  "withdrawalsResend": "Relancer l'envoi",
+  "withdrawalsReject": "Refuser",
+  "withdrawalsRefresh": "Relever l'état",
+  "withdrawalsResolve": "Résoudre manuellement",
+  "withdrawalsCancel": "Annuler le retrait",
+  "withdrawalsSent": "Transfert envoyé, en attente de confirmation de l'opérateur",
+  "withdrawalsReceived": "Transfert reçu par le producteur",
+  "withdrawalsSendFailed": "Le transfert n'a pas abouti : {reason}",
+  "@withdrawalsSendFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawalsRejected": "Demande refusée",
+  "withdrawalsCancelled": "Retrait annulé, montant rendu au solde",
+  "withdrawalsResolved": "Retrait résolu",
+  "withdrawalsUncertain": "L'issue du dernier envoi est inconnue : l'argent est peut-être parti. Vérifiez chez le fournisseur, puis résolvez manuellement.",
+  "withdrawalsUnknownTitle": "Réponse du serveur non reçue",
+  "withdrawalsUnknownMessage": "Le reversement a peut-être été créé et envoyé. Vérifiez la liste des retraits avant de recommencer, sinon le producteur pourrait être payé deux fois.",
+  "withdrawalsCancelTitle": "Annuler ce retrait ?",
+  "withdrawalsCancelMessage": "Le montant sera rendu au solde du producteur.",
+  "withdrawalsRejectTitle": "Refuser la demande",
+  "withdrawalsRejectHint": "Le montant est rendu au solde du producteur",
+  "withdrawalsReason": "Motif du refus",
+  "withdrawalsTextTooShort": "3 caractères minimum",
+  "withdrawalsResolveHint": "Après vérification chez le fournisseur de paiement",
+  "withdrawalsOutcome": "Résultat constaté",
+  "withdrawalsOutcomeSucceeded": "L'argent a été reçu",
+  "withdrawalsOutcomeFailed": "L'argent n'est pas parti",
+  "withdrawalsOutcomeFailedHint": "Le montant redeviendra disponible : si l'argent était en fait parti, le producteur pourrait être payé deux fois.",
+  "withdrawalsComment": "Ce qui a été vérifié",
+  "withdrawalsReferenceOptional": "Référence opérateur (optionnel)",
+  "withdrawalsReference": "Référence opérateur",
+  "withdrawalsDetailsTitle": "Retrait — {producer}",
+  "@withdrawalsDetailsTitle": {
+    "placeholders": {
+      "producer": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawalsFee": "Frais (plateforme)",
+  "withdrawalsOrigin": "Origine",
+  "withdrawalsByAdmin": "Reversement direct",
+  "withdrawalsByProducer": "Demande du producteur",
+  "withdrawalsRequestedAt": "Créé le",
+  "withdrawalsReviewedAt": "Traité le",
+  "withdrawalsSentAt": "Envoyé le",
+  "withdrawalsCompletedAt": "Terminé le",
+  "withdrawalsProvider": "Fournisseur",
+  "withdrawalsLastMessage": "Dernier message",
+  "withdrawalsProviderBalance": "Solde du compte de transferts ({provider}) : {balance}",
+  "@withdrawalsProviderBalance": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "balance": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawalsProviderUnavailable": "Solde du compte de transferts indisponible : {reason}",
+  "@withdrawalsProviderUnavailable": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawalsStatusRequested": "À valider",
+  "withdrawalsStatusApproved": "À envoyer",
+  "withdrawalsStatusProcessing": "En cours",
+  "withdrawalsStatusSucceeded": "Versé",
+  "withdrawalsStatusFailed": "Échoué",
+  "withdrawalsStatusRejected": "Refusé",
+  "withdrawalsStatusCancelled": "Annulé"
+}

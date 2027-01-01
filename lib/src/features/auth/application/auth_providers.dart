@@ -25,5 +25,13 @@ class CurrentAdminNotifier extends Notifier<AdminModel?> {
 
 final currentAdminProvider = NotifierProvider<CurrentAdminNotifier, AdminModel?>(CurrentAdminNotifier.new);
 
+/// Rôles autorisés par l'API à agir sur les finances (plans, reversements, retraits).
+final canManageFinanceProvider = Provider<bool>(
+  (ref) => switch (ref.watch(currentAdminProvider)?.role) {
+    AdminRole.superAdmin || AdminRole.financeManager => true,
+    _ => false,
+  },
+);
+
 /// Actions d'authentification (connexion, déconnexion, restauration).
 final authControllerProvider = AsyncNotifierProvider<AuthController, void>(AuthController.new);

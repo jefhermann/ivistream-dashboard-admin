@@ -15,6 +15,17 @@ class RevenuesRepository {
   Future<Result<List<ProducerRevenueModel>>> getProducerRevenues() =>
       safeApiCall(_api.getProducerRevenues, (r) => r.items ?? const []);
 
+  Future<Result<MonthRevenueModel>> getMonth(String month) =>
+      safeApiCall(() => _api.getMonth(month), (r) => r.item ?? MonthRevenueModel(month: month));
+
+  Future<Result<PayoutComputationModel>> computePayouts(String month, {required bool dryRun}) => safeApiCall(
+    () => _api.computePayouts({'month': month, 'dryRun': dryRun}),
+    (r) => r.item ?? const PayoutComputationModel(),
+  );
+
+  Future<Result<Unit>> setPlatformShare(String producerId, num pct) =>
+      safeApiCall(() => _api.setPlatformShare(producerId, {'platformSharePct': pct}), (_) => unit);
+
   Future<Result<Paginated<PayoutModel>>> getPayouts({
     int page = 1,
     int limit = 20,
